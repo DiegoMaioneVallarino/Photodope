@@ -1,0 +1,111 @@
+{
+  "build": "B029",
+  "backend": "cpu-reference",
+  "gpuExecuted": false,
+  "region": {
+    "x": -16,
+    "y": -8,
+    "width": 96,
+    "height": 64
+  },
+  "frames": [
+    {
+      "index": "0",
+      "seconds": {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    },
+    {
+      "index": "1",
+      "seconds": {
+        "numerator": "1",
+        "denominator": "2"
+      }
+    },
+    {
+      "index": "2",
+      "seconds": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    {
+      "index": "3",
+      "seconds": {
+        "numerator": "3",
+        "denominator": "2"
+      }
+    }
+  ],
+  "full": {
+    "evaluated": 16,
+    "reused": 0,
+    "evicted": 0,
+    "roots": 4,
+    "outputBytes": 393216,
+    "retainedBytes": 1572864,
+    "entries": 16
+  },
+  "warm": {
+    "evaluated": 0,
+    "reused": 16,
+    "evicted": 0,
+    "roots": 4,
+    "outputBytes": 393216,
+    "retainedBytes": 1572864,
+    "entries": 16
+  },
+  "tiled": {
+    "evaluated": 104,
+    "reused": 88,
+    "evicted": 0,
+    "roots": 48,
+    "outputBytes": 393216,
+    "retainedBytes": 1572864,
+    "entries": 104
+  },
+  "globalOnlyTiled": {
+    "evaluated": 8,
+    "reused": 88,
+    "evicted": 0,
+    "roots": 48,
+    "outputBytes": 393216,
+    "retainedBytes": 786432,
+    "entries": 8
+  },
+  "dirtyNotification": {
+    "direct": 1,
+    "transitive": 2,
+    "removed": 3,
+    "releasedBytes": 294912
+  },
+  "afterDirty": {
+    "evaluated": 3,
+    "reused": 13,
+    "evicted": 0,
+    "roots": 4,
+    "outputBytes": 393216,
+    "retainedBytes": 1572864,
+    "entries": 16
+  },
+  "perFrameAfterDirty": [
+    {
+      "evaluated": 0,
+      "reused": 4
+    },
+    {
+      "evaluated": 3,
+      "reused": 1
+    },
+    {
+      "evaluated": 0,
+      "reused": 4
+    },
+    {
+      "evaluated": 0,
+      "reused": 4
+    }
+  ],
+  "byteEqual": true
+}

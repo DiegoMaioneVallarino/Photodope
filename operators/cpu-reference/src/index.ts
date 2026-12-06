@@ -17,9 +17,10 @@ const definitions=[
   {id:'cpu.checker',inputs:[],parameters:[vec('a'),vec('b'),num('size',1,1024)]},
   {id:'cpu.box-blur',inputs:['input'],parameters:[num('radius',0,CPU_LIMITS.radius)]},
   {id:'cpu.over',inputs:['background','foreground'],parameters:[]},
+  {id:'cpu.global-mean',inputs:['input'],parameters:[]},
 ];
 const signatures=definitions.map(d=>({id:d.id,version:1,inputs:d.inputs.map(image),outputs:[image('image')]}));
-const contracts={version:1,operators:definitions.map(d=>({id:d.id,version:1,mode:'tile',determinism:'pure',backends:['cpu'],parameters:d.parameters,resources:[],outputs:[{port:'image',inputs:d.inputs.map(port=>({port,spatial:d.id==='cpu.box-blur'?{kind:'halo',radius:{kind:'parameter',id:'radius'}}:{kind:'same'},offsets:[{numerator:'0',denominator:'1'}]})),outputBytesPerPixel:16}],fixedScratchBytes:0,scratchBytesPerPixel:d.id==='cpu.box-blur'?32:0}))};
+const contracts={version:1,operators:definitions.map(d=>({id:d.id,version:1,mode:d.id==='cpu.global-mean'?'frame':'tile',determinism:'pure',backends:['cpu'],parameters:d.parameters,resources:[],outputs:[{port:'image',inputs:d.inputs.map(port=>({port,spatial:d.id==='cpu.box-blur'?{kind:'halo',radius:{kind:'parameter',id:'radius'}}:d.id==='cpu.global-mean'?{kind:'full'}:{kind:'same'},offsets:[{numerator:'0',denominator:'1'}]})),outputBytesPerPixel:16}],fixedScratchBytes:0,scratchBytesPerPixel:d.id==='cpu.box-blur'?32:0}))};
 const catalog=new ContractCatalog(contracts,new OperatorCatalog(signatures));
 // Only the host-owned catalog can select executable implementations.
 export const CPU_SIGNATURES_JSON=JSON.stringify(signatures);
@@ -44,6 +45,14 @@ function blur(task:EvaluationTask,out:DataView,r:Rect){const a=input(task,'input
 export function evaluateCpu(task:EvaluationTask):Uint8Array{
   const id=verifyTask(task),r=task.plan.request.region,p=task.plan.parameters,b=task.domain.bounds,bytes=new Uint8Array(count(r)*16),out=view(bytes);
   if(id==='cpu.box-blur'){blur(task,out,r);return bytes;}
+  // Full-frame reduction: average premultiplied channels, including alpha.
+  // Output is an image so it can feed existing tile operators without a new port type.
+  if(id==='cpu.global-mean'){
+    const a=input(task,'input'),sum=[0,0,0,0],n=count(b);
+    for(let y=b.y;y<b.y+b.height;y++)for(let x=b.x;x<b.x+b.width;x++)for(let c=0;c<4;c++)sum[c]+=pixel(a,x,y,c);
+    const mean=sum.map(v=>v/n);for(let i=0;i<bytes.length;i+=16)write(out,i,mean);
+    return bytes;
+  }
   if(id==='cpu.over'){const bg=input(task,'background'),fg=input(task,'foreground');for(let y=r.y;y<r.y+r.height;y++)for(let x=r.x;x<r.x+r.width;x++){const k=1-pixel(fg,x,y,3);write(out,index(r,x,y),[0,1,2,3].map(c=>pixel(fg,x,y,c)+pixel(bg,x,y,c)*k));}return bytes;}
   const a=color(id==='cpu.solid'?p.color:id==='cpu.gradient'?p.start:p.a),z=id==='cpu.solid'?a:color(id==='cpu.gradient'?p.end:p.b);
   for(let y=r.y;y<r.y+r.height;y++)for(let x=r.x;x<r.x+r.width;x++){let v=a;if(id==='cpu.gradient'){const t=p.vertical?(y-b.y)/Math.max(1,b.height-1):(x-b.x)/Math.max(1,b.width-1);v=a.map((n,c)=>n+(z[c]-n)*t);}else if(id==='cpu.checker'){const size=Math.ceil(p.size as number);v=(Math.floor((x-b.x)/size)+Math.floor((y-b.y)/size))%2===0?a:z;}write(out,index(r,x,y),v);}

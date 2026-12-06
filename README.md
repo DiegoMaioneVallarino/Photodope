@@ -1,6 +1,6 @@
-# Photodope v0.28.0 — GPU Tile Evaluation
+# Photodope v0.29.0 — Full Frame Evaluation
 
-B028 / 216 · Shared Graphics Runtime · compute ABI model passed; native acceptance pending.
+B029 / 216 · Shared Graphics Runtime · mixed-mode CPU sequence execution passed; native acceptance pending.
 
 ## Update
 
@@ -34,7 +34,7 @@ npm run headless -- recover-preview fixtures/headless-preview.jsonl
 npm run headless -- verify-resource fixtures/graph-document-v1.json sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad fixtures/headless-resource.bin
 ```
 
-JSON CLI (read-only except explicit render-cpu), product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. `check-ports` reports exact type compatibility and required inputs (exit 2 for incompatibility); `compile-compatible` rejects incompatible graphs and emits checked, still non-executable IR. No implicit conversions. `plan-operator` resolves one selected output request into spatial and temporal input requests, sampled parameters and declared memory estimates. It is one-hop planning, not execution. `plan-dependencies` expands the complete reachable request DAG, deduplicates exact requests, promotes frame operators to full bounds, and emits topologically ordered tasks with consumer dependency links. See `docs/ARCHITECTURE_B016.md`. It does not render or cache pixels. Exact time now lives in the kernel with the existing public facade retained. See `docs/ARCHITECTURE_B015.md`. The CPU reference subset is now executable through render-cpu; the planning commands remain non-executable. No native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract; see `docs/ARCHITECTURE_B014.md` for compatibility policy and CLI diagnostics.
+JSON CLI (read-only except explicit render commands), product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. `check-ports` reports exact type compatibility and required inputs (exit 2 for incompatibility); `compile-compatible` rejects incompatible graphs and emits checked, still non-executable IR. No implicit conversions. `plan-operator` resolves one selected output request into spatial and temporal input requests, sampled parameters and declared memory estimates. It is one-hop planning, not execution. `plan-dependencies` expands the complete reachable request DAG, deduplicates exact requests, promotes frame operators to full bounds, and emits topologically ordered tasks with consumer dependency links. See `docs/ARCHITECTURE_B016.md`. It does not render or cache pixels. Exact time now lives in the kernel with the existing public facade retained. See `docs/ARCHITECTURE_B015.md`. The CPU reference subset is now executable through render-cpu; the planning commands remain non-executable. No native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract; see `docs/ARCHITECTURE_B014.md` for compatibility policy and CLI diagnostics.
 
 ## Incremental evaluation
 
@@ -126,3 +126,12 @@ The first command exercises the TypeScript accounting model; the second requires
 ## GPU tile evaluation (B028)
 
 `npm run demo:gpu-tile` compares 288 isolated model tasks to CPU reference results. `npm run probe:gpu-tile` invokes the native WGSL diagnostic on 48 tasks and compares readbacks. Requires Cargo and compatible hardware. Native compilation and execution are unverified here; CPU remains the only registered backend. See `docs/ARCHITECTURE_B028.md`.
+
+## Full frame and sequence evaluation (B029)
+
+```cmd
+npm run demo:full-frame
+npm run headless -- render-cpu-sequence fixtures/full-frame-graph-v1.json fixtures/full-frame-sequence-v1.json sequence-output
+```
+
+`cpu.global-mean@1` is the first full-frame CPU operator. `CpuFrameSession` schedules frame, region or tiled sequences using exact rational times, shared compilation and the existing incremental cache. The four-frame fixture matches tiled output byte-for-byte; PNG export writes a new directory and exact-time manifest. 23 new tests, 603 cumulative Node tests, 26 Python cases, strict reference TS, 48-case CPU conformance and B028 ABI-model regression passed. No new native GPU implementation; native and full platform acceptance remain pending. See `docs/ARCHITECTURE_B029.md` for limits and failure semantics.

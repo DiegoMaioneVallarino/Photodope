@@ -1,5 +1,5 @@
 /** B012: product-neutral reference host. No filesystem, UI or renderer dependencies. */
-import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies, planGraphTiles, planGraphFrames, planGraphTileEvaluations } from '@graphics/graph-compiler';
+import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies, planGraphTiles, planGraphFrames, planGraphTileEvaluations, planGraphFrameEvaluations } from '@graphics/graph-compiler';
 import { decodeDocument, snapshotJson } from '@graphics/graph-document';
 import { ParameterGraph } from '@graphics/parameters';
 import { Rational, TimePoint, TimeRange } from '@graphics/temporal';
@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', gpuRendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', gpuRendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -130,7 +130,7 @@ export class CpuSpatialSession {
 /** B023: actual scheduled CPU dispatch; GPU is not registered in this host. */
 import {BackendCatalog,scheduleEvaluation} from '@graphics/evaluation-scheduler';
 import type {ScheduleOptions} from '@graphics/evaluation-scheduler';
-const cpuBackends=new BackendCatalog([{id:'cpu-reference',revision:'1',kind:'cpu',operators:CPU_OPERATORS,modes:['tile'],maxTaskBytes:64*1024*1024}]);
+const cpuBackends=new BackendCatalog([{id:'cpu-reference',revision:'1',kind:'cpu',operators:CPU_OPERATORS,modes:['tile','frame'],maxTaskBytes:64*1024*1024}]);
 export class CpuScheduledSession {
   readonly #engine=new IncrementalEngine(task=>{
     if(task.backend?.id!=='cpu-reference'||task.backend.revision!=='1'||task.backend.kind!=='cpu')throw new Error('unregistered execution backend');
@@ -144,5 +144,48 @@ export class CpuScheduledSession {
     const plan=planGraphDependencies(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,requestText,data);
     const schedule=scheduleEvaluation(plan,cpuBackends,options),result=this.#engine.run(plan,schedule);
     return Object.freeze({...result,schedule,pixelFormat:PIXEL_FORMAT,region:result.produced.region});
+  }
+}
+
+/** B029: full frame, region or tiled sequence execution with one persistent
+ * scheduled cache. Each root is atomic, not the entire sequence. Output bytes
+ * are bounded separately from the engine's cache and declared task budget. */
+export const FRAME_RENDER_LIMITS=Object.freeze({outputBytes:64*1024*1024});
+export class CpuFrameSession {
+  readonly #engine:IncrementalEngine;
+  constructor(cacheBytes?:number){this.#engine=new IncrementalEngine(task=>{
+    if(task.backend?.id!=='cpu-reference'||task.backend.revision!=='1'||task.backend.kind!=='cpu')throw new Error('unregistered execution backend');
+    return evaluateCpu(task);
+  },{retention:'spatial',cacheBytes});}
+  get cache(){return this.#engine.cache;}
+  reset(){this.#engine.reset();}
+  invalidateRegion(change:DirtyRegion){return this.#engine.invalidateRegion(change);}
+  invalidateTimeRange(change:DirtyTimeRange){return this.#engine.invalidateTimeRange(change);}
+  render(text:string,sequenceText:string,options:ScheduleOptions={},data:unknown={}){
+    const p=planGraphFrameEvaluations(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,sequenceText,data),region=p.region,pixels=region.width*region.height;
+    if(!Number.isSafeInteger(pixels)||pixels>CPU_LIMITS.pixels||BigInt(pixels)*16n*BigInt(p.frames.length)>BigInt(FRAME_RENDER_LIMITS.outputBytes))throw new RangeError('sequence output budget exceeded');
+    // Preflight all schedules before any cache mutation. Per-task actual CPU
+    // scratch limits and cache retention may still reject during evaluation.
+    const prepared=p.frames.map(f=>({...f,roots:f.roots.map(r=>{
+      for(const t of r.plan.tasks)if(BigInt(t.plan.memory.outputBytes)>BigInt(CPU_LIMITS.pixels*16))throw new RangeError('task pixel budget exceeded');
+      return {...r,schedule:scheduleEvaluation(r.plan,cpuBackends,options)};
+    })}));
+    let evaluated=0,reused=0,evicted=0;
+    const frames=prepared.map(f=>{
+      const root=new Uint8Array(pixels*16),traces=[];let fe=0,fr=0;
+      for(const r of f.roots){
+        const result=this.#engine.run(r.plan,r.schedule),a=result.produced.region,c=r.crop;
+        if(c.x<a.x||c.y<a.y||c.x+c.width>a.x+a.width||c.y+c.height>a.y+a.height||result.root.byteLength!==a.width*a.height*16)throw new Error('frame crop outside produced artifact');
+        for(let y=c.y;y<c.y+c.height;y++){
+          const from=((y-a.y)*a.width+c.x-a.x)*16,to=((y-region.y)*region.width+c.x-region.x)*16;
+          root.set(result.root.subarray(from,from+c.width*16),to);
+        }
+        fe+=result.statistics.evaluated;fr+=result.statistics.reused;evicted+=result.statistics.evicted??0;
+        traces.push(Object.freeze({requested:r.region,produced:a,crop:c,trace:result.trace,statistics:result.statistics}));
+      }
+      evaluated+=fe;reused+=fr;
+      return Object.freeze({index:f.index,seconds:f.seconds,root,roots:Object.freeze(traces),statistics:Object.freeze({evaluated:fe,reused:fr})});
+    });
+    return Object.freeze({document:p.document,mode:p.mode,region,pixelFormat:PIXEL_FORMAT,temporal:p.temporal,frames:Object.freeze(frames),statistics:Object.freeze({evaluated,reused,evicted,roots:p.statistics.roots,outputBytes:pixels*16*frames.length,retainedBytes:this.cache.bytes,entries:this.cache.entries})});
   }
 }

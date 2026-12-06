@@ -1,15 +1,17 @@
 /** Node CLI composition root. Explicit CPU rendering and file output only on request. */
-import { open, stat as statPath, writeFile } from 'node:fs/promises';
+import { open, stat as statPath, writeFile, mkdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
+import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, toSrgb8, CPU_OPERATORS } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B025)
+const usage = `Graphics Platform headless (B029)
   capabilities
+  render-cpu-sequence <graph.json> <sequence.json> <new-output-directory> [data.json]
   render-cpu-tiles <graph.json> <request.json> <tile-size> <output.png> [data.json]
   render-cpu-scheduled <graph.json> <request.json> <new-output.png> [data.json]
   render-cpu <graph.json> <request.json> <new-output.png> [data.json]
@@ -26,7 +28,7 @@ const usage = `Graphics Platform headless (B025)
   recover-preview <journal.jsonl>
   verify-resource <graph.json> <sha256:hash> <blob>
 Exit 0: success; 1: invalid input/error; 2: partial recovery, resource mismatch or incompatible ports.
-Only render-cpu, render-cpu-tiles and render-cpu-scheduled write files; existing output files are never overwritten. CPU reference subset only.`;
+Only render commands write files; existing output files are never overwritten. CPU reference subset only.`;
 
 // Bound reads even if a regular file grows between stat and read.
 async function readBounded(path, max) {
@@ -64,6 +66,22 @@ function png(width,height,rgba){
 }
 async function run([command, ...args]) {
   switch (command) {
+    case 'render-cpu-sequence': {
+      arity(args,3,4);
+      const r=new CpuFrameSession().render(await readText(args[0]),await readText(args[1]),{},args[3]?JSON.parse(await readText(args[3])):{});
+      // Exclusive new directory. If I/O fails, partial files remain without a
+      // completed manifest; no existing directory or file is overwritten.
+      await mkdir(args[2]);
+      const frames=[];
+      for(const [i,f] of r.frames.entries()){
+        const file=`frame-${String(i).padStart(4,'0')}.png`,image=png(r.region.width,r.region.height,toSrgb8(f.root,r.region));
+        await writeFile(join(args[2],file),image,{flag:'wx'});
+        frames.push({index:f.index,seconds:f.seconds,file,pngBytes:image.length,statistics:f.statistics});
+      }
+      const manifest={version:1,document:r.document,mode:r.mode,region:r.region,pixelFormat:r.pixelFormat,exportFormat:'png-rgba8-srgb',temporal:r.temporal,frames,statistics:r.statistics};
+      await writeFile(join(args[2],'manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+      return {rendering:true,backend:'cpu-reference-sequence',output:args[2],...manifest};
+    }
     case 'render-cpu-tiles': {
       arity(args,4,5);if(!/^[1-9][0-9]{0,3}$/.test(args[2])||!/\.png$/i.test(args[3]))throw new Error('integer tile size and .png output required');
       const r=new CpuSpatialSession().render(await readText(args[0]),await readText(args[1]),Number(args[2]),args[4]?JSON.parse(await readText(args[4])):{});

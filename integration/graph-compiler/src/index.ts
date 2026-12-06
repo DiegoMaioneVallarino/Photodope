@@ -102,7 +102,7 @@ export function planGraphTiles(text:string,signatureText:string,contractText:str
 
 /** B019: one compile and one bounded DAG for a half-open temporal ROI. Frame roots
  * preserve exact sample instants; tile roots additionally preserve their crop. */
-export function planGraphFrames(text:string,signatureText:string,contractText:string,sequenceText:string,data:unknown={}) {
+function prepareSequence(text:string,signatureText:string,contractText:string,sequenceText:string,data:unknown) {
   const {ir,contracts,domain,sample}=prepareGraph(text,signatureText,contractText,data);
   // tileSize is explicit (null for non-tiled modes), avoiding ignored fields.
   const e=envelope(sequenceText,['node','port','request','temporal','mode','tileSize']);
@@ -121,9 +121,13 @@ export function planGraphFrames(text:string,signatureText:string,contractText:st
   const rootCount=temporal.frames.length*regions.length;
   if(rootCount>FRAME_LIMITS.maxRoots)throw new TemporalError('FRAME_LIMIT','combined frame/tile root budget exceeded');
   const requests=temporal.frames.flatMap(f=>regions.map(region=>({...first,region,time:{clock:temporal.window.clock,seconds:f.seconds}})));
-  const batch=resolveDependencyBatch(ir,contracts,domain,{node:node.index,port:node.outputs.findIndex(p=>p.id===port)},requests,sample);
+  return {ir,contracts,domain,sample,temporal,spatial,regions,requests,first,mode:e.mode,address:{node:node.index,port:node.outputs.findIndex(p=>p.id===port)}};
+}
+export function planGraphFrames(text:string,signatureText:string,contractText:string,sequenceText:string,data:unknown={}) {
+  const {ir,contracts,domain,sample,temporal,spatial,regions,requests,first,mode,address}=prepareSequence(text,signatureText,contractText,sequenceText,data);
+  const batch=resolveDependencyBatch(ir,contracts,domain,address,requests,sample);
   const frames=temporal.frames.map((frame,i)=>Object.freeze({...frame,roots:Object.freeze(regions.map((region,j)=>Object.freeze({rootTask:batch.rootTasks[i*regions.length+j],region,crop:spatial?spatial.tiles[j].coverage:first.region,tile:spatial?Object.freeze({column:spatial.tiles[j].column,row:spatial.tiles[j].row}):null})))}));
-  return Object.freeze({version:1 as const,document:ir.documentId,mode:e.mode,temporal,spatial,frames:Object.freeze(frames),batch,rendering:false as const});
+  return Object.freeze({version:1 as const,document:ir.documentId,mode,temporal,spatial,frames:Object.freeze(frames),batch,rendering:false as const});
 }
 
 /** B021: trusted single-root plans for sequential tile execution. Compile once;
@@ -139,4 +143,20 @@ export function planGraphTileEvaluations(text:string,signatureText:string,contra
     return plan;
   });
   return Object.freeze({coverage,plans:Object.freeze(plans)});
+}
+
+/** B029: trusted single-root execution plans, sharing one document compilation.
+ * Batch inspection plans remain non-executable. Aggregate limits include repeated
+ * tasks because the sequential engine may evict earlier results. */
+export function planGraphFrameEvaluations(text:string,signatureText:string,contractText:string,sequenceText:string,data:unknown={}) {
+  const {ir,contracts,domain,sample,temporal,spatial,regions,requests,first,mode,address}=prepareSequence(text,signatureText,contractText,sequenceText,data);
+  let tasks=0,dependencies=0;
+  const plans=requests.map(request=>{
+    const plan=resolveDependencies(ir,contracts,domain,address,request,sample);
+    tasks+=plan.statistics.tasks;dependencies+=plan.statistics.dependencies;
+    if(tasks>PLAN_LIMITS.tasks||dependencies>PLAN_LIMITS.dependencies)throw new RangeError('sequence execution plan budget exceeded');
+    return plan;
+  });
+  const frames=temporal.frames.map((frame,i)=>Object.freeze({...frame,roots:Object.freeze(regions.map((region,j)=>Object.freeze({plan:plans[i*regions.length+j],region,crop:spatial?spatial.tiles[j].coverage:first.region})))}));
+  return Object.freeze({document:ir.documentId,mode,temporal,region:first.region,spatial,frames:Object.freeze(frames),statistics:Object.freeze({tasks,dependencies,roots:plans.length})});
 }

@@ -16,7 +16,7 @@ const run=(g,node='mix',region=bounds(g),session=new CpuReferenceSession(),time)
 const floats=r=>{const v=new DataView(r.root.buffer,r.root.byteOffset,r.root.byteLength);return Array.from({length:r.root.length/4},(_,i)=>v.getFloat32(i*4,true));};
 const close=(a,b,tol=2e-6)=>{assert.equal(a.length,b.length);for(let i=0;i<a.length;i++)assert.ok(Math.abs(a[i]-b[i])<=tol,`${i}: ${a[i]} != ${b[i]}`);};
 const px=(r,x,y)=>floats(r).slice((y*r.region.width+x)*4,(y*r.region.width+x)*4+4);
-test('five executable operators and explicit format',()=>{assert.equal(CPU_OPERATORS.length,5);assert.equal(capabilities.rendering,true);assert.equal(capabilities.cpuRendering,'single-region-reference-subset');assert.equal(PIXEL_FORMAT,'rgba32f-le-premultiplied-linear-srgb');});
+test('six executable operators and explicit format',()=>{assert.equal(CPU_OPERATORS.length,6);assert.equal(capabilities.rendering,true);assert.equal(capabilities.cpuRendering,'single-region-reference-subset');assert.equal(PIXEL_FORMAT,'rgba32f-le-premultiplied-linear-srgb');});
 test('solid converts straight RGBA to premultiplied Float32',()=>{const g=graph();set(g,'base',[1,.5,.25,.5]);const r=run(g,'base');close(px(r,0,0),[.5,.25,.125,.5]);assert.equal(r.root.length,16*12*16);});
 test('transparent source has zero RGB',()=>{const g=graph();set(g,'base',[1,1,1,0]);assert.ok(floats(run(g,'base')).every(x=>x===0));});
 test('horizontal gradient endpoints are anchored to document bounds',()=>{const g=graph();set(g,'start',[0,0,0,1]);set(g,'end',[1,0,0,1]);const r=run(g,'gradient');close(px(r,0,0),[0,0,0,1]);close(px(r,15,11),[1,0,0,1]);close(px(r,5,4),[1/3,0,0,1]);});

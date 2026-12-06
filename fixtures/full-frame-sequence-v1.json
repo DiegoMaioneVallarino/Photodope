@@ -1,0 +1,36 @@
+{
+  "node": "mix",
+  "port": "image",
+  "request": {
+    "scale": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "quality": "final",
+    "workingColor": "linear-srgb"
+  },
+  "temporal": {
+    "clock": {
+      "kind": "document",
+      "id": "full-frame-study"
+    },
+    "start": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "end": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "rate": {
+      "numerator": "2",
+      "denominator": "1"
+    },
+    "origin": {
+      "numerator": "0",
+      "denominator": "1"
+    }
+  },
+  "mode": "frame",
+  "tileSize": null
+}

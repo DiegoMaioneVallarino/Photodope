@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {CpuFrameSession} from '@graphics/headless';
+const graph=readFileSync(new URL('../fixtures/full-frame-graph-v1.json',import.meta.url),'utf8');
+const request=JSON.parse(readFileSync(new URL('../fixtures/full-frame-sequence-v1.json',import.meta.url),'utf8'));
+const session=new CpuFrameSession(),full=session.render(graph,JSON.stringify(request)),warm=session.render(graph,JSON.stringify(request));
+const tiledRequest={...request,mode:'tiles',tileSize:32,request:{...request.request,region:full.region}};
+const tiled=new CpuFrameSession().render(graph,JSON.stringify(tiledRequest));
+assert.deepEqual(full.frames.map(f=>f.root),warm.frames.map(f=>f.root));
+assert.deepEqual(full.frames.map(f=>f.root),tiled.frames.map(f=>f.root));
+const global=new CpuFrameSession().render(graph,JSON.stringify({...tiledRequest,node:'mean'}));
+const edit=session.invalidateTimeRange({document:full.document,node:'checker',clock:request.temporal.clock,start:{numerator:'1',denominator:'2'},end:{numerator:'1',denominator:'1'},region:{x:70,y:40,width:1,height:1}});
+const edited=session.render(graph,JSON.stringify(request));
+assert.deepEqual(full.frames.map(f=>f.root),edited.frames.map(f=>f.root));
+console.log(JSON.stringify({build:'B029',backend:'cpu-reference',gpuExecuted:false,region:full.region,frames:full.frames.map(f=>({index:f.index,seconds:f.seconds})),full:full.statistics,warm:warm.statistics,tiled:tiled.statistics,globalOnlyTiled:global.statistics,dirtyNotification:edit,afterDirty:edited.statistics,perFrameAfterDirty:edited.frames.map(f=>f.statistics),byteEqual:true},null,2));

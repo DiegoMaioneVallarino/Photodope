@@ -359,3 +359,13 @@ Status: cumulative GPU compute source candidate delivered; native acceptance ope
 - [ ] Cargo resolution, four new Rust tests (including Naga shader validation), hardware comparison, GPU graph chaining and scheduler registration, asynchronous synchronization, Vite, browser regression, lockfiles, remote CI and local acceptance pending. UI unchanged except version label.
 
 Acceptance: `npm run gate:graph`, `npm run demo:gpu-tile`, `cargo test --workspace`, `npm run check:native`, `npm run probe:gpu-tile`; see `ARCHITECTURE_B028.md`. Next B029 — Full Frame Evaluation.
+
+## v0.29.0 — B029 / 216
+
+Status: mixed tile/frame CPU execution delivered; native acceptance open. 29 / 216 = 13.43% planned builds delivered; phase 3: 5 / 12 (41.67%).
+
+- [x] Trusted full-frame global mean operator, full-extent promotion, regional consumer cropping, scheduled rational sequence rendering, exact sample cache reuse and PNG sequence export.
+- [x] 23 new Node tests, 603 cumulative Node tests, 26 Python cases, strict reference TS, 27-package/44-source boundary scan, 16 neutral/23 CLI closure, recovery, 48-case CPU conformance and 288-task B028 ABI model passed. Four full/tiled frames byte-identical.
+- [ ] GPU full-frame execution, GPU graph chaining, native compilation and hardware acceptance, proxy/disk cache, playback, Vite, browser regression, lockfiles, remote CI and local acceptance pending. UI unchanged except version/build label.
+
+Acceptance: `npm run gate:graph`, `npm run demo:full-frame`, `npm run demo:gpu-tile`; see `ARCHITECTURE_B029.md`. Next B030 — Proxy & Disk Frame Cache.

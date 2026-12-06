@@ -1,0 +1,219 @@
+{
+  "format": "graphics.graph",
+  "version": 1,
+  "id": "full-frame-study",
+  "spatial": {
+    "x": -16,
+    "y": -8,
+    "width": 96,
+    "height": 64,
+    "unit": "pixel"
+  },
+  "temporal": {
+    "clock": {
+      "kind": "document",
+      "id": "full-frame-study"
+    },
+    "start": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "end": {
+      "numerator": "3",
+      "denominator": "1"
+    }
+  },
+  "parameters": [
+    {
+      "id": "start",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.015,
+          0.035,
+          0.12,
+          1
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.07,
+          0.48,
+          0.58,
+          1
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "keyframes",
+        "keys": [
+          {
+            "time": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "value": [
+              0.8,
+              0.1,
+              0.2,
+              0.5
+            ],
+            "interpolation": "linear"
+          },
+          {
+            "time": {
+              "numerator": "2",
+              "denominator": "1"
+            },
+            "value": [
+              0.1,
+              0.7,
+              0.9,
+              0.8
+            ],
+            "interpolation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.2,
+          0.4,
+          0.6,
+          0.25
+        ]
+      }
+    },
+    {
+      "id": "vertical",
+      "type": {
+        "kind": "boolean"
+      },
+      "source": {
+        "kind": "constant",
+        "value": false
+      }
+    },
+    {
+      "id": "size",
+      "type": {
+        "kind": "number"
+      },
+      "source": {
+        "kind": "constant",
+        "value": 8
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gradient",
+      "operator": "cpu.gradient",
+      "version": 1,
+      "parameters": {
+        "start": "start",
+        "end": "end",
+        "vertical": "vertical"
+      },
+      "resources": {}
+    },
+    {
+      "id": "checker",
+      "operator": "cpu.checker",
+      "version": 1,
+      "parameters": {
+        "a": "a",
+        "b": "b",
+        "size": "size"
+      },
+      "resources": {}
+    },
+    {
+      "id": "mix",
+      "operator": "cpu.over",
+      "version": 1,
+      "parameters": {},
+      "resources": {}
+    },
+    {
+      "id": "mean",
+      "operator": "cpu.global-mean",
+      "version": 1,
+      "parameters": {},
+      "resources": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "checker",
+        "port": "image"
+      },
+      "to": {
+        "node": "mean",
+        "port": "input"
+      }
+    },
+    {
+      "from": {
+        "node": "gradient",
+        "port": "image"
+      },
+      "to": {
+        "node": "mix",
+        "port": "background"
+      }
+    },
+    {
+      "from": {
+        "node": "mean",
+        "port": "image"
+      },
+      "to": {
+        "node": "mix",
+        "port": "foreground"
+      }
+    }
+  ],
+  "resources": [],
+  "outputs": {
+    "main": {
+      "node": "mix",
+      "port": "image"
+    },
+    "mean": {
+      "node": "mean",
+      "port": "image"
+    }
+  },
+  "metadata": {
+    "title": "Full-frame mean over animated gradient study"
+  },
+  "extensions": {}
+}
