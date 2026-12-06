@@ -4,8 +4,10 @@
 import {planContext} from '@graphics/dependency-planner';
 import type {DependencyPlan,PlanTask} from '@graphics/dependency-planner';
 import {rect} from '@graphics/operator-contracts';
-import type {Rect,Domain,Request,OperatorContract} from '@graphics/operator-contracts';
+import type {Rect,Domain,Request,OperatorContract,Sample} from '@graphics/operator-contracts';
 import type {OperatorSignature} from '@graphics/graph-ir';
+import {Rational,domain,sameDomain} from '@graphics/kernel-time';
+import type {TimeDomain,RationalWire} from '@graphics/kernel-time';
 export const INCREMENTAL_LIMITS=Object.freeze({resultBytes:8*1024*1024,cacheBytes:64*1024*1024,metadataBytes:16*1024*1024,inputBytes:64*1024*1024});
 export type EvaluationInput=Readonly<{port:string;requested:Request;produced:Request;bytes:Uint8Array}>;
 export type EvaluationTask=Readonly<{document:string;domain:Domain;node:string;port:string;plan:PlanTask['plan'];contract:OperatorContract;signature:OperatorSignature;inputs:readonly EvaluationInput[]}>;
@@ -17,9 +19,12 @@ export class EvaluationError extends Error {
   constructor(code:EvaluationError['code'],message:string){super(message);this.name='EvaluationError';this.code=code;}
 }
 export type CacheOptions=Readonly<{retention?:'latest'|'spatial';cacheBytes?:number}>;
-export type DirtyRegion=Readonly<{document:string;node:string;port?:string;region:Rect}>;
+type DirtyTarget=Readonly<{document:string;node:string;port?:string}>;
+export type DirtyRegion=DirtyTarget & Readonly<{region:Rect}>;
+/** Half-open rational interval in the producer's clock. Omit region for all pixels. */
+export type DirtyTimeRange=DirtyTarget & Readonly<{clock:TimeDomain;start:RationalWire;end:RationalWire;region?:Rect}>;
 export type DirtyReport=Readonly<{direct:number;transitive:number;removed:number;releasedBytes:number}>;
-type Entry=Readonly<{token:bigint;local:string;definition:string;dependencies:readonly bigint[];bytes:Uint8Array;node:string;port:string;region:Rect;keyBytes:number}>;
+type Entry=Readonly<{token:bigint;local:string;definition:string;dependencies:readonly bigint[];bytes:Uint8Array;node:string;port:string;region:Rect;time:Sample;keyBytes:number}>;
 const overlaps=(a:Rect,b:Rect)=>a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;
 const MAX_ENTRIES=4096;
 const identity=(t:PlanTask)=>JSON.stringify([t.node,t.port,t.plan.request]);
@@ -39,15 +44,31 @@ export class IncrementalEngine {
     if(!['latest','spatial'].includes(this.#retention)||!Number.isSafeInteger(this.#budget)||this.#budget<1||this.#budget>INCREMENTAL_LIMITS.cacheBytes)throw new RangeError('invalid cache options');
   }
   get cache(){let bytes=0,keyBytes=2*this.#scope.length;for(const e of this.#entries.values()){bytes+=e.bytes.byteLength;keyBytes+=e.keyBytes;}return Object.freeze({entries:this.#entries.size,bytes,estimatedKeyBytes:keyBytes,retention:this.#retention});}
-  /** Trusted host must notify before the next render when mutable source pixels change.
-   * All times/qualities are invalidated conservatively. Follow actual cached dependency tokens,
-   * including halo and full-frame producers; no inference from visual layer names. */
+  /** Legacy spatial invalidation covers all times and qualities. */
   invalidateRegion(change:DirtyRegion):DirtyReport {
     if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');
+    const region=rect(change.region);
+    return this.#invalidate(change,e=>overlaps(e.region,region));
+  }
+  /** Trusted host must notify before rendering mutable source edits. Match the
+   * producer's actual sample time, then follow cached consumer tokens (which may
+   * belong to other times or regions). No inferred clock conversion. */
+  invalidateTimeRange(change:DirtyTimeRange):DirtyReport {
+    if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');
+    const clock=domain(change.clock.kind,change.clock.id),start=Rational.fromWire(change.start),end=Rational.fromWire(change.end);
+    if(start.compare(end)>0)throw new RangeError('reversed dirty time range');
+    const region=change.region===undefined?undefined:rect(change.region);
+    return this.#invalidate(change,e=>{
+      if(!sameDomain(e.time.clock,clock)||(region&&!overlaps(e.region,region)))return false;
+      const t=Rational.fromWire(e.time.seconds);
+      return start.compare(t)<=0&&t.compare(end)<0;
+    });
+  }
+  #invalidate(change:DirtyTarget,match:(entry:Entry)=>boolean):DirtyReport {
     if(typeof change.document!=='string'||!change.document||typeof change.node!=='string'||!change.node||(change.port!==undefined&&(typeof change.port!=='string'||!change.port)))throw new TypeError('invalid dirty target');
-    const region=rect(change.region),dirty=new Set<bigint>(),reverse=new Map<bigint,bigint[]>(),queue:bigint[]=[];
+    const dirty=new Set<bigint>(),reverse=new Map<bigint,bigint[]>(),queue:bigint[]=[];
     if(change.document===this.#document)for(const e of this.#entries.values()){
-      if(e.node===change.node&&(change.port===undefined||e.port===change.port)&&overlaps(e.region,region)){dirty.add(e.token);queue.push(e.token);}
+      if(e.node===change.node&&(change.port===undefined||e.port===change.port)&&match(e)){dirty.add(e.token);queue.push(e.token);}
       for(const d of e.dependencies){let list=reverse.get(d);if(!list){list=[];reverse.set(d,list);}list.push(e.token);}
     }
     const direct=dirty.size;for(let i=0;i<queue.length;i++)for(const t of reverse.get(queue[i])??[]){if(!dirty.has(t)){dirty.add(t);queue.push(t);}}
@@ -90,7 +111,7 @@ export class IncrementalEngine {
           if(!(result instanceof Uint8Array))throw new EvaluationError('INVALID_RESULT','evaluator must return Uint8Array');
           if(result.byteLength>INCREMENTAL_LIMITS.resultBytes||retainedBytes+result.byteLength>this.#budget)throw new EvaluationError('LIMIT','artifact budget exceeded');
           // Uint8Array.from also detaches Node Buffer views from host memory.
-          entry=Object.freeze({token:++token,local,definition:def.key,dependencies:Object.freeze(dependencies),bytes:Uint8Array.from(result),node:t.node,port:t.port,region:t.plan.request.region,keyBytes});evaluated++;
+          entry=Object.freeze({token:++token,local,definition:def.key,dependencies:Object.freeze(dependencies),bytes:Uint8Array.from(result),node:t.node,port:t.port,region:t.plan.request.region,time:t.plan.request.time,keyBytes});evaluated++;
         }
         retainedBytes+=entry.bytes.byteLength;
         if(retainedBytes>this.#budget)throw new EvaluationError('LIMIT','retained artifact budget exceeded');

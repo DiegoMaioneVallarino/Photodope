@@ -1,6 +1,6 @@
-# Photodope v0.20.0 — CPU Reference Evaluator
+# Photodope v0.22.0 — Temporal Cache & Invalidation
 
-B021 / 216 · Spatiotemporal Graph · spatial cache and tiled CPU rendering candidate; full platform acceptance pending.
+B022 / 216 · Spatiotemporal Graph · temporal cache and invalidation candidate; full platform acceptance pending.
 
 ## Update
 
@@ -46,7 +46,7 @@ JSON CLI (read-only except explicit render-cpu), product-neutral reference facad
 
 ## Temporal planning
 
-`plan-frames` selects exact rational sample instants in a half-open time window and plans tight regions, full frames or canonical tiles in one shared dependency batch. The fixture yields three frames at 30000/1001 fps, twelve roots and 48 tasks. Provisional limits: 256 frames and 256 combined roots. No playback, decoding, rendering or frame cache. See `docs/ARCHITECTURE_B019.md`.
+`plan-frames` selects exact rational sample instants in a half-open time window and plans tight regions, full frames or canonical tiles in one shared dependency batch. The fixture yields three frames at 30000/1001 fps, twelve roots and 48 tasks. Provisional limits: 256 frames and 256 combined roots. B019 planning itself does not render. B020–B022 add CPU rendering and exact-sample cache retention; no playback or decoding. See `docs/ARCHITECTURE_B019.md`.
 
 ## CPU reference rendering
 
@@ -63,8 +63,16 @@ npm run demo:spatial-cache
 npm run headless -- render-cpu-tiles fixtures/cpu-graph-v1.json fixtures/cpu-request-v1.json 128 tiled.png
 ```
 
-`CpuSpatialSession` retains exact request artifacts between renders and assembles canonical tiles. `IncrementalEngine` spatial retention is opt-in; trusted hosts can notify `invalidateRegion` before changing mutable source pixels. Cached reverse dependencies propagate dirty regions through halos. In the demo, 16 changed source pixels invalidate six of 96 task visits; edited tiles match cold evaluation byte-for-byte. No actual painting tool, disk cache, GPU or temporal-range invalidation yet. Tile execution commits per tile, not atomically across a batch. See `docs/ARCHITECTURE_B021.md`.
+`CpuSpatialSession` retains exact request artifacts between renders and assembles canonical tiles. `IncrementalEngine` spatial retention is opt-in; trusted hosts can notify `invalidateRegion` before changing mutable source pixels. Cached reverse dependencies propagate dirty regions through halos. In the demo, 16 changed source pixels invalidate six of 96 task visits; edited tiles match cold evaluation byte-for-byte. No actual painting tool, disk cache or GPU yet. B022 adds temporal-range invalidation. Tile execution commits per tile, not atomically across a batch. See `docs/ARCHITECTURE_B021.md`.
+
+## Temporal cache and invalidation
+
+```cmd
+npm run demo:temporal-cache
+```
+
+`IncrementalEngine.invalidateTimeRange` and `CpuSpatialSession.invalidateTimeRange` accept an exact rational half-open interval, explicit clock and optional spatial region. Cached producer-token dependencies propagate across times, halos and frame promotion. The four-frame CPU demo recomputes six of 96 task visits and matches a cold render byte-for-byte. Keyframe changes are detected by sampled values when requested, not by analytical interval inference. No disk cache, playback, atomic batch or GPU. See `docs/ARCHITECTURE_B022.md`.
 
 ## Validation
 
-342 Node tests (20 new), 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module import closure, targeted strict TypeScript, PNG verification and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+363 Node tests (21 new), 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module import closure, targeted strict TypeScript, temporal cache demo and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

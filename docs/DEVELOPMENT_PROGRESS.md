@@ -281,3 +281,15 @@ Status: cumulative spatial cache candidate delivered; local acceptance deferred.
 - [ ] Temporal range invalidation, arbitrary ROI stitching, atomic multi-root execution, disk/GPU caches, real raster edit integration, full npm install, Vite build, Rust/native conformance, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run demo:spatial-cache && npm run build`; see `ARCHITECTURE_B021.md`. Next B022 — Temporal Cache & Invalidation.
+
+
+## v0.22.0 — B022 / 216
+
+Status: cumulative temporal cache candidate delivered; local acceptance deferred. 22 / 216 = 10.19% planned builds delivered, not feature completion. Phase 2: 10 / 12 (83.33%).
+
+- [x] Exact rational half-open dirty intervals, clock matching, optional spatial intersection, reverse token propagation across times and regions. Existing spatial retention and all-times invalidation remain compatible.
+- [x] CPU seek/revisit reuse and sampled keyframe change detection. Trusted source pixel edit demo: six recalculated / 90 reused task visits, two changed tiles at one sample, byte-identical to cold tiled render.
+- [x] 21 new Node tests, 363 cumulative Node tests, 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module closure, targeted strict TS, schema drift check and recovery demo passed. UI unchanged except version labels; no new browser run.
+- [ ] Analytical dirty-range inference, temporal index, atomic multi-root execution, disk/GPU caches, real raster edit integration, full npm install, Vite build, Rust/native conformance, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run demo:temporal-cache && npm run build`; see `ARCHITECTURE_B022.md`. Next B023 — Hybrid Evaluation Scheduler.

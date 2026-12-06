@@ -1,8 +1,8 @@
 {
   "name": "@graphics/spatial-domain",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "type": "module",
   "exports": {".": "./src/index.ts"},
-  "dependencies": {"@graphics/operator-contracts": "0.21.0"}
+  "dependencies": {"@graphics/operator-contracts": "0.22.0"}
 }

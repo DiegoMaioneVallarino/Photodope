@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -77,6 +77,7 @@ export const inspectOperatorPlan = planGraphOperator;
 export const inspectDependencyPlan = planGraphDependencies;
 
 export {IncrementalEngine} from "@graphics/incremental-engine";
+export type {DirtyRegion,DirtyTimeRange,DirtyReport} from "@graphics/incremental-engine";
 
 export const inspectTilePlan = planGraphTiles;
 
@@ -96,7 +97,7 @@ export class CpuReferenceSession {
   reset(){this.#engine.reset();}
 }
 
-import type {DirtyRegion} from '@graphics/incremental-engine';
+import type {DirtyRegion,DirtyTimeRange} from '@graphics/incremental-engine';
 /** B021: fixed CPU catalog, persistent in-memory exact request cache and sequential
  * canonical tile assembly. Each tile commits independently; not a batch transaction. */
 export class CpuSpatialSession {
@@ -105,6 +106,7 @@ export class CpuSpatialSession {
   get cache(){return this.#engine.cache;}
   reset(){this.#engine.reset();}
   invalidateRegion(change:DirtyRegion){return this.#engine.invalidateRegion(change);}
+  invalidateTimeRange(change:DirtyTimeRange){return this.#engine.invalidateTimeRange(change);}
   render(text:string,requestText:string,tileSize=256,data:unknown={}) {
     const {coverage,plans}=planGraphTileEvaluations(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,requestText,tileSize,data);
     const region=coverage.roi,pixels=region.width*region.height;
