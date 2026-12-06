@@ -1,7 +1,6 @@
 /** Experimental product host. No DOM or UI dependency; every commit lowers to
  * the shared graph format and is evaluated before publishing the new document. */
-import {OperatorPackageSession,REFERENCE_PACKAGES} from '@graphics/headless';
-import {STROKES} from '@graphics/strokes';
+import {SharedRenderSession} from '@graphics/headless';
 import {encodeDocument} from '@graphics/graph-document';
 import {toSrgb8} from '@graphics/pixel-core';
 export const PAINT_LIMITS=Object.freeze({width:320,height:192,segments:48,history:48});
@@ -39,7 +38,7 @@ export function paintGraph(d:PaintDocument){
   return Object.freeze({graph,request});
 }
 export class PaintHost {
-  readonly #session=new OperatorPackageSession([...REFERENCE_PACKAGES,STROKES]);
+  readonly #session=new SharedRenderSession();
   #document=doc([]);#past:PaintDocument[]=[];#future:PaintDocument[]=[];#draft:Stroke|null=null;#next=1;
   get document(){return this.#document;}
   get draft(){return this.#draft;}
@@ -51,6 +50,8 @@ export class PaintHost {
     if(this.segments+s.points.length>PAINT_LIMITS.segments)throw new RangeError('segment budget exceeded');this.#draft=Object.freeze({...s,points:Object.freeze([...s.points,p])});return this.#draft;}
   cancel(){this.#draft=null;}
   #evaluate(d:PaintDocument){const {graph,request}=paintGraph(d),r=this.#session.render(graph,request);return Object.freeze({...r,rgba:toSrgb8(r.root,r.region),graph,request});}
+  /** Evaluate an exchanged graph without changing the product document or history. */
+  renderShared(text:string){return this.#session.exchange(text);}
   render(){return this.#evaluate(this.#document);}
   commit(){if(!this.#draft)throw new Error('no active stroke');const next=doc([...this.#document.strokes,this.#draft]),frame=this.#evaluate(next);this.#past.push(this.#document);this.#past=this.#past.slice(-PAINT_LIMITS.history);this.#document=next;this.#future=[];this.#draft=null;this.#next++;return frame;}
   undo(){if(!this.canUndo)throw new Error('undo unavailable');const next=this.#past[this.#past.length-1],frame=this.#evaluate(next);this.#future.push(this.#document);this.#past.pop();this.#document=next;return frame;}

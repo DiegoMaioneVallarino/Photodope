@@ -433,3 +433,15 @@ Status: separate CPU motion host delivered; native acceptance open. 35 / 216 = 1
 - [ ] Official Vite/React 19 build and query route smoke, native Cargo/GPU, audio, production motion timeline, cross-time cache optimization, persistent motion document, public action/journal integration, CI and user acceptance pending.
 
 Acceptance: `npm run gate:graph`, `npm run demo:motion-host`; see `ARCHITECTURE_B035.md`. Next B036 — Cross-product Rendering & API Smoke Test.
+
+
+## v0.36.0 — B036 / 216
+
+Status: CPU cross-product exchange and user-authorized branding delivered. 36 / 216 = 16.67% planned builds delivered; phase 3: 12 / 12 (100% delivery, native acceptance open).
+
+- [x] Fixed studio operator profile, versioned local JSON exchange, shared render methods on independent product hosts, exclusive PNG CLI, sample fixtures. 49 three-host matches, four CLI PNG pixel matches, all 48 B035 frame hashes preserved.
+- [x] Graphite, lighter silver-gray and deep-blue glass tokens; 22px backdrop blur, pointer-reactive blue controls, keyboard focus, reduced-motion and solid fallbacks. Existing layout and artwork preserved.
+- [x] 22 new Node tests, 783 cumulative passed, 26 Python schema cases, strict reference TS, 36-package/59-source boundaries, 26 neutral/34 CLI closure, schema drift, recovery and B024 conformance passed. Auxiliary Chromium/React 18.2 smoke of workspace and directly mounted paint/motion views passed; official routes not tested.
+- [ ] Official React 19/Vite build, native Cargo/GPU, physical pen, transport, production UI integration, performance and user acceptance pending.
+
+Acceptance: `npm run gate:runtime`; see `ARCHITECTURE_B036.md`. Next B037 — Canvas & Workspace.

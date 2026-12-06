@@ -1,6 +1,6 @@
-# Photodope v0.35.0 — Minimal Motion Host
+# Photodope v0.36.0 — Cross-product Rendering & API Smoke Test
 
-B035 / 216 · Shared Graphics Runtime · separate CPU motion host and shared graph replay passed; native acceptance pending.
+B036 / 216 · Shared Graphics Runtime · local CPU cross-product exchange and graphite/deep-blue branding delivered; native acceptance pending.
 
 ## Update
 
@@ -195,3 +195,14 @@ npm run demo:motion-host -- new-motion-frames
 ```
 
 With Vite running, open `http://localhost:5173/?motion-host=1`. Seek using the timeline, pause and click the preview to insert or replace a position key, play/pause, loop, undo/redo. The default Photodope workspace and paint-host route remain available. The demo writes 48 PNG frames to a new directory; omit the directory for report only. The motion host consumes the same shared operator library as the paint host, without importing Photodope. See `docs/ARCHITECTURE_B035.md` and `docs/validation/B035-motion-host-report.json`. Official Vite/React 19, query routing smoke and native GPU validation remain pending. Next B036 — Cross-product Rendering & API Smoke Test.
+
+## Shared render exchange and branding (B036)
+
+```cmd
+npm run gate:runtime
+npm run headless -- list-operators studio
+npm run headless -- render-exchange fixtures/shared-render-paint-v1.json new-paint.png
+npm run headless -- render-exchange fixtures/shared-render-motion-v1.json new-motion.png
+```
+
+Both product hosts and the neutral API share the fixed `studio` CPU profile. JSON exchange v1 returns metadata and detached pixel bytes in-process; the CLI writes an exclusive PNG. No network transport or arbitrary plugin execution. Graphite/silver/deep-blue glass and pointer-reactive blue controls are applied without changing workspace layout or artwork. See `docs/ARCHITECTURE_B036.md` and `docs/validation/B036-cross-product-report.json`. Phase 3 delivery complete; official Vite, native GPU and user acceptance remain pending. Next B037 — Canvas & Workspace.

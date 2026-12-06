@@ -1,6 +1,5 @@
 /** B035 experimental motion product. No paint product, DOM or wall clock dependency. */
-import {OperatorPackageSession,REFERENCE_PACKAGES} from '@graphics/headless';
-import {STROKES} from '@graphics/strokes';
+import {SharedRenderSession} from '@graphics/headless';
 import {encodeDocument} from '@graphics/graph-document';
 import {FRAME_RATES,Rational,domain} from '@graphics/temporal';
 import {toSrgb8} from '@graphics/pixel-core';
@@ -31,7 +30,7 @@ export function motionGraph(raw:MotionDocument){
 }
 export function motionRequest(frame:number){return JSON.stringify({node:'moving-object',port:'image',request:{region:MOTION_REGION,time:{clock,seconds:frameTime(frame)},scale:one,quality:'final',workingColor:'linear-srgb'}});}
 export class MotionHost {
-  readonly #session=new OperatorPackageSession([...REFERENCE_PACKAGES,STROKES]);
+  readonly #session=new SharedRenderSession();
   #document:MotionDocument;#graph:string;#frame=0;#past:MotionDocument[]=[];#future:MotionDocument[]=[];
   constructor(raw:MotionDocument=INITIAL_MOTION){if(raw?.version!==1)throw new RangeError('unsupported motion document');this.#document=document(raw.position);this.#graph=motionGraph(this.#document);}
   get document(){return this.#document;}
@@ -40,6 +39,8 @@ export class MotionHost {
   get canRedo(){return this.#future.length>0;}
   #evaluate(graph:string,frame:number){const request=motionRequest(frame),r=this.#session.render(graph,request);return Object.freeze({...r,graph,request,frame,time:frameTime(frame),rgba:toSrgb8(r.root,r.region)});}
   seek(frame:number){const result=this.#evaluate(this.#graph,frame);this.#frame=frame;return result;}
+  /** Evaluate an exchanged graph without changing the product document or history. */
+  renderShared(text:string){return this.#session.exchange(text);}
   render(){return this.seek(this.#frame);}
   #replace(next:MotionDocument){const graph=motionGraph(next),result=this.#evaluate(graph,this.#frame);this.#document=next;this.#graph=graph;return result;}
   setPosition(x:number,y:number){const key=positionKey({frame:this.#frame,x,y}),old=this.#document,existing=old.position.find(k=>k.frame===key.frame);if(existing?.x===x&&existing.y===y)return this.render();const next=document([...old.position.filter(k=>k.frame!==key.frame),key].sort((a,b)=>a.frame-b.frame));const result=this.#replace(next);this.#past.push(old);this.#past=this.#past.slice(-MOTION_LIMITS.history);this.#future=[];return result;}

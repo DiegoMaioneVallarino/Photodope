@@ -3,7 +3,7 @@ import { open, stat as statPath, writeFile, mkdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, materializeComponentText, ComponentRenderSession, ComponentLibrary, renderComponentScene, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS, OperatorPackageSession, operatorPackageProfile } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, materializeComponentText, ComponentRenderSession, ComponentLibrary, renderComponentScene, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS, OperatorPackageSession, operatorPackageProfile, SharedRenderSession } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
@@ -11,11 +11,12 @@ import { previewJournalAdapter } from '../products/photodope/desktop/src/core/re
 
 import { DiskFrameCache } from './disk-frame-cache.mjs';
 
-const usage = `Graphics Platform headless (B033)
+const usage = `Graphics Platform headless (B036)
   render-cpu-cached-sequence <graph.json> <sequence.json> <cache-directory> <1|2|4> <new-output-directory> [data.json]
   capabilities
-  list-operators <reference|extended>
-  render-cpu-packages <reference|extended> <graph.json> <request.json> <new-output.png> [data.json]
+  render-exchange <exchange.json> <new-output.png>
+  list-operators <reference|extended|studio>
+  render-cpu-packages <reference|extended|studio> <graph.json> <request.json> <new-output.png> [data.json]
   render-cpu-sequence <graph.json> <sequence.json> <new-output-directory> [data.json]
   render-cpu-tiles <graph.json> <request.json> <tile-size> <output.png> [data.json]
   render-cpu-scheduled <graph.json> <request.json> <new-output.png> [data.json]
@@ -31,8 +32,8 @@ const usage = `Graphics Platform headless (B033)
   sample <graph.json> <seconds or n/d> <parameter or *> [data.json]
   resolve <component.json> <instance.json>
   materialize-component <component.json> <instance.json> [signatures.json]
-  render-component-scene <reference|extended> <definitions.json> <scene.json> <new-output.png>
-  render-component <reference|extended> <component.json> <instance.json> <request.json> <new-output.png> [data.json]
+  render-component-scene <reference|extended|studio> <definitions.json> <scene.json> <new-output.png>
+  render-component <reference|extended|studio> <component.json> <instance.json> <request.json> <new-output.png> [data.json]
   recover-preview <journal.jsonl>
   verify-resource <graph.json> <sha256:hash> <blob>
 Exit 0: success; 1: invalid input/error; 2: partial recovery, resource mismatch or incompatible ports.
@@ -74,6 +75,11 @@ function png(width,height,rgba){
 }
 async function run([command, ...args]) {
   switch (command) {
+    case 'render-exchange': {
+      arity(args,2);const r=new SharedRenderSession().exchange(await readText(args[0]));
+      const image=png(r.response.region.width,r.response.region.height,r.rgba);await writeFile(args[1],image,{flag:'wx'});
+      return {...r.response,output:args[1],pngBytes:image.length};
+    }
     case 'render-cpu-cached-sequence': {
       arity(args,5,6);if(!['1','2','4'].includes(args[3]))throw new Error('proxy factor must be 1, 2 or 4');
       const graph=await readText(args[0]),sequence=await readText(args[1]),data=args[5]?JSON.parse(await readText(args[5])):{};

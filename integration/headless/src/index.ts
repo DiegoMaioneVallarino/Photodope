@@ -1,6 +1,6 @@
 /** B012: product-neutral reference host. No filesystem, UI or renderer dependencies. */
 import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies, planGraphTiles, planGraphFrames, planGraphTileEvaluations, planGraphFrameEvaluations } from '@graphics/graph-compiler';
-import { decodeDocument, encodeDocument, snapshotJson } from '@graphics/graph-document';
+import { decodeDocument, encodeDocument, snapshotJson, LIMITS } from '@graphics/graph-document';
 import { ParameterGraph } from '@graphics/parameters';
 import { Rational, TimePoint, TimeRange } from '@graphics/temporal';
 import { decodeComponent, decodeInstance, resolveSlots } from '@graphics/component-contracts';
@@ -12,7 +12,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true, componentMaterialization: 'isolated-graph-specialization', componentRendering: 'numeric-color-cpu-subset', componentScenes: 'flat-cpu-placement',
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', frameCache: 'trusted-adapter-content-addressed', proxyFactors: Object.freeze([1,2,4]), operatorPackages: 'trusted-static-cpu-library', gpuRendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', frameCache: 'trusted-adapter-content-addressed', proxyFactors: Object.freeze([1,2,4]), operatorPackages: 'trusted-static-cpu-library', sharedRenderExchange: 1, sharedRenderProfile: 'studio', gpuRendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -232,7 +232,9 @@ type PreparedFrame=PreparedSequence['frames'][number];
  * per library; no dynamic import, native execution or persistent cache here. */
 import {OperatorLibrary} from '@graphics/operator-library';
 import type {OperatorPackage} from '@graphics/operator-library';
+import {STROKES} from '@graphics/strokes';
 export {REFERENCE_PACKAGES,EXTENDED_PACKAGES};
+export const SHARED_HOST_PACKAGES=Object.freeze([...REFERENCE_PACKAGES,STROKES]);
 export class OperatorPackageSession {
   readonly #library:OperatorLibrary;
   readonly #engine:IncrementalEngine;
@@ -255,7 +257,8 @@ export class OperatorPackageSession {
 export function operatorPackageProfile(profile:unknown):readonly OperatorPackage[]{
   if(profile==='reference')return REFERENCE_PACKAGES;
   if(profile==='extended')return EXTENDED_PACKAGES;
-  throw new RangeError('operator profile must be reference or extended');
+  if(profile==='studio')return SHARED_HOST_PACKAGES;
+  throw new RangeError('operator profile must be reference, extended or studio');
 }
 
 /** B032: explicit materialization. Text and media bindings are not silently discarded. */
@@ -319,4 +322,24 @@ export function renderComponentScene(library:ComponentLibrary,rawScene:unknown,p
     results.push(Object.freeze({instance:item.instance.id,component:item.instance.component.id,revision:item.instance.component.revision,placement:p,statistics:r.statistics}));
   }
   return Object.freeze({version:1,region,root,pixelFormat:PIXEL_FORMAT,instances:Object.freeze(results),statistics:Object.freeze({evaluated,reused,sourcePixels,outputPixels:pixels})});
+}
+
+/** B036: versioned local JSON exchange, fixed trusted CPU profile. The binary
+ * payload is returned separately from JSON metadata. No transport or code loading. */
+export class SharedRenderSession extends OperatorPackageSession {
+  constructor(){super(SHARED_HOST_PACKAGES);}
+  exchange(text:string){
+    if(typeof text!=='string'||text.length>LIMITS.bytes||new TextEncoder().encode(text).length>LIMITS.bytes)throw new RangeError('exchange byte limit exceeded');
+    const value=snapshotJson(JSON.parse(text));
+    const object=(v:unknown):Record<string,unknown>=>{if(!v||typeof v!=='object'||Array.isArray(v))throw new TypeError('expected exchange object');return v as Record<string,unknown>;};
+    const exact=(v:Record<string,unknown>,required:string[],optional:string[]=[])=>{if(required.some(k=>!Object.hasOwn(v,k))||Object.keys(v).some(k=>!required.includes(k)&&!optional.includes(k)))throw new TypeError('invalid exchange fields');};
+    const envelope=object(value);exact(envelope,['version','id','method','params']);
+    if(envelope.version!==1||envelope.method!=='render')throw new RangeError('unsupported exchange version or method');
+    if(typeof envelope.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$(?![\s\S])/.test(envelope.id))throw new TypeError('invalid exchange id');
+    const params=object(envelope.params);exact(params,['graph','request'],['data']);
+    const graph=encodeDocument(params.graph),request=JSON.stringify(object(params.request)),data=Object.hasOwn(params,'data')?object(params.data):{};
+    const result=this.render(graph,request,data);
+    const response=Object.freeze({version:1,id:envelope.id,ok:true,profile:'studio',region:result.region,pixelFormat:result.pixelFormat,byteLength:result.root.byteLength,statistics:result.statistics});
+    return Object.freeze({response,pixels:result.root,rgba:toSrgb8(result.root,result.region)});
+  }
 }

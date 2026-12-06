@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "id": "motion",
+  "method": "render",
+  "params": {
+    "graph": {
+      "edges": [
+        {
+          "from": {
+            "node": "background",
+            "port": "image"
+          },
+          "to": {
+            "node": "guide",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "guide",
+            "port": "image"
+          },
+          "to": {
+            "node": "moving-object",
+            "port": "background"
+          }
+        }
+      ],
+      "extensions": {
+        "motion.study": {
+          "position": [
+            {
+              "frame": 0,
+              "x": 20,
+              "y": 70
+            },
+            {
+              "frame": 12,
+              "x": 55,
+              "y": 24
+            },
+            {
+              "frame": 24,
+              "x": 88,
+              "y": 66
+            },
+            {
+              "frame": 36,
+              "x": 124,
+              "y": 24
+            },
+            {
+              "frame": 47,
+              "x": 140,
+              "y": 70
+            }
+          ],
+          "version": 1
+        }
+      },
+      "format": "graphics.graph",
+      "id": "motion-host",
+      "metadata": {},
+      "nodes": [
+        {
+          "id": "background",
+          "operator": "cpu.gradient",
+          "parameters": {
+            "end": "sky-b",
+            "start": "sky-a",
+            "vertical": "vertical"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "guide",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "guide-color",
+            "endpoints": "guide-ends",
+            "radii": "guide-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "moving-object",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "ink",
+            "endpoints": "position",
+            "radii": "radius"
+          },
+          "resources": {},
+          "version": 1
+        }
+      ],
+      "outputs": {
+        "main": {
+          "node": "moving-object",
+          "port": "image"
+        }
+      },
+      "parameters": [
+        {
+          "id": "sky-a",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.015,
+              0.025,
+              0.065,
+              1
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "sky-b",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.09,
+              0.14,
+              0.25,
+              1
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "vertical",
+          "source": {
+            "kind": "constant",
+            "value": true
+          },
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
+          "id": "guide-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              12,
+              78,
+              148,
+              78
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "guide-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.8,
+              0.8
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "guide-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.24,
+              0.38,
+              0.54,
+              0.6
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "position",
+          "source": {
+            "keys": [
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                "value": [
+                  20,
+                  70,
+                  20,
+                  70
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "2",
+                  "numerator": "1"
+                },
+                "value": [
+                  55,
+                  24,
+                  55,
+                  24
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "1",
+                  "numerator": "1"
+                },
+                "value": [
+                  88,
+                  66,
+                  88,
+                  66
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "2",
+                  "numerator": "3"
+                },
+                "value": [
+                  124,
+                  24,
+                  124,
+                  24
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "24",
+                  "numerator": "47"
+                },
+                "value": [
+                  140,
+                  70,
+                  140,
+                  70
+                ]
+              }
+            ],
+            "kind": "keyframes"
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "radius",
+          "source": {
+            "keys": [
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                "value": [
+                  6,
+                  6
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "1",
+                  "numerator": "1"
+                },
+                "value": [
+                  15,
+                  15
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "24",
+                  "numerator": "47"
+                },
+                "value": [
+                  6,
+                  6
+                ]
+              }
+            ],
+            "kind": "keyframes"
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "ink",
+          "source": {
+            "keys": [
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "1",
+                  "numerator": "0"
+                },
+                "value": [
+                  0.36,
+                  0.18,
+                  0.85,
+                  0.55
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "1",
+                  "numerator": "1"
+                },
+                "value": [
+                  0.16,
+                  0.8,
+                  0.78,
+                  1
+                ]
+              },
+              {
+                "interpolation": "smoothstep",
+                "time": {
+                  "denominator": "24",
+                  "numerator": "47"
+                },
+                "value": [
+                  0.85,
+                  0.3,
+                  0.16,
+                  0.55
+                ]
+              }
+            ],
+            "kind": "keyframes"
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        }
+      ],
+      "resources": [],
+      "spatial": {
+        "height": 96,
+        "unit": "pixel",
+        "width": 160,
+        "x": 0,
+        "y": 0
+      },
+      "temporal": {
+        "clock": {
+          "id": "motion-host",
+          "kind": "document"
+        },
+        "end": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "start": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "version": 1
+    },
+    "request": {
+      "node": "moving-object",
+      "port": "image",
+      "request": {
+        "region": {
+          "x": 0,
+          "y": 0,
+          "width": 160,
+          "height": 96
+        },
+        "time": {
+          "clock": {
+            "kind": "document",
+            "id": "motion-host"
+          },
+          "seconds": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "quality": "final",
+        "workingColor": "linear-srgb"
+      }
+    }
+  }
+}
