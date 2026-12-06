@@ -34,6 +34,7 @@
     "shared/operation-engine/src",
     "shared/temporal/src",
     "shared/parameters/src",
-    "shared/graph-document/src"
+    "shared/graph-document/src",
+    "shared/component-contracts/src"
   ]
 }

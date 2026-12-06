@@ -1,0 +1,362 @@
+{
+  "definition": {
+    "format": "graphics.component",
+    "version": 1,
+    "id": "poster",
+    "revision": 3,
+    "graph": {
+      "format": "graphics.graph",
+      "version": 1,
+      "id": "study-01",
+      "spatial": {
+        "x": -32,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "unit": "pixel"
+      },
+      "temporal": {
+        "clock": {
+          "kind": "document",
+          "id": "study-01"
+        },
+        "start": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "end": {
+          "numerator": "1001",
+          "denominator": "300"
+        }
+      },
+      "parameters": [
+        {
+          "id": "size",
+          "type": {
+            "kind": "number"
+          },
+          "source": {
+            "kind": "keyframes",
+            "keys": [
+              {
+                "time": {
+                  "numerator": "0",
+                  "denominator": "1"
+                },
+                "value": 10,
+                "interpolation": "linear"
+              },
+              {
+                "time": {
+                  "numerator": "2",
+                  "denominator": "1"
+                },
+                "value": 30,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pressure",
+          "type": {
+            "kind": "number"
+          },
+          "source": {
+            "kind": "data",
+            "key": "pen.pressure"
+          }
+        },
+        {
+          "id": "effectiveSize",
+          "type": {
+            "kind": "number"
+          },
+          "source": {
+            "kind": "expression",
+            "expression": {
+              "op": "mul",
+              "left": {
+                "op": "ref",
+                "id": "size"
+              },
+              "right": {
+                "op": "ref",
+                "id": "pressure"
+              }
+            }
+          }
+        },
+        {
+          "id": "linkedSize",
+          "type": {
+            "kind": "number"
+          },
+          "source": {
+            "kind": "binding",
+            "target": "effectiveSize"
+          }
+        },
+        {
+          "id": "enabled",
+          "type": {
+            "kind": "boolean"
+          },
+          "source": {
+            "kind": "constant",
+            "value": true
+          }
+        },
+        {
+          "id": "tint",
+          "type": {
+            "kind": "vector",
+            "size": 4
+          },
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.2,
+              0.3,
+              0.4,
+              1
+            ]
+          }
+        }
+      ],
+      "nodes": [
+        {
+          "id": "source",
+          "operator": "example.image",
+          "version": 1,
+          "parameters": {},
+          "resources": {
+            "image": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        },
+        {
+          "id": "filter",
+          "operator": "example.blur",
+          "version": 2,
+          "parameters": {
+            "radius": "effectiveSize"
+          },
+          "resources": {}
+        },
+        {
+          "id": "title",
+          "operator": "example.text",
+          "version": 1,
+          "parameters": {
+            "color": "tint"
+          },
+          "resources": {}
+        },
+        {
+          "id": "clip",
+          "operator": "example.video",
+          "version": 1,
+          "parameters": {},
+          "resources": {
+            "clip": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "node": "source",
+            "port": "image"
+          },
+          "to": {
+            "node": "filter",
+            "port": "input"
+          }
+        }
+      ],
+      "resources": [
+        {
+          "hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "mediaType": "image/png",
+          "bytes": 3
+        },
+        {
+          "hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "mediaType": "video/mp4",
+          "bytes": 100
+        }
+      ],
+      "outputs": {
+        "main": {
+          "node": "filter",
+          "port": "image"
+        }
+      },
+      "metadata": {
+        "title": "Component contract fixture (synthetic resource descriptors)"
+      },
+      "extensions": {
+        "example.motion": {
+          "unknownField": [
+            1,
+            true,
+            null
+          ]
+        }
+      }
+    },
+    "slots": [
+      {
+        "id": "hero",
+        "label": "Hero",
+        "spec": {
+          "kind": "image",
+          "layout": {
+            "fit": "fill",
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "focal": [
+              0.5,
+              0.4
+            ]
+          }
+        },
+        "target": {
+          "kind": "resource",
+          "node": "source",
+          "key": "image"
+        },
+        "required": true,
+        "defaultValue": null
+      },
+      {
+        "id": "headline",
+        "label": "Headline",
+        "spec": {
+          "kind": "text",
+          "maxLength": 80
+        },
+        "target": {
+          "kind": "input",
+          "port": {
+            "node": "title",
+            "port": "text"
+          }
+        },
+        "required": true,
+        "defaultValue": null
+      },
+      {
+        "id": "radius",
+        "label": "Radius",
+        "spec": {
+          "kind": "number",
+          "min": 0,
+          "max": 100
+        },
+        "target": {
+          "kind": "parameter",
+          "id": "size"
+        },
+        "required": false,
+        "defaultValue": 20
+      },
+      {
+        "id": "tint",
+        "label": "Tint",
+        "spec": {
+          "kind": "color",
+          "space": "linear-srgb"
+        },
+        "target": {
+          "kind": "parameter",
+          "id": "tint"
+        },
+        "required": false,
+        "defaultValue": [
+          0.2,
+          0.3,
+          0.4,
+          1
+        ]
+      },
+      {
+        "id": "motion",
+        "label": "Motion",
+        "spec": {
+          "kind": "clip",
+          "layout": {
+            "fit": "fill",
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "focal": [
+              0.5,
+              0.4
+            ]
+          }
+        },
+        "target": {
+          "kind": "resource",
+          "node": "clip",
+          "key": "clip"
+        },
+        "required": false,
+        "defaultValue": null
+      }
+    ]
+  },
+  "instances": [
+    {
+      "format": "graphics.component-instance",
+      "version": 1,
+      "id": "poster-a",
+      "component": {
+        "id": "poster",
+        "revision": 3,
+        "policy": "pinned"
+      },
+      "overrides": {
+        "hero": {
+          "hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "mediaType": "image/png",
+          "bytes": 1024
+        },
+        "headline": "Aurora"
+      }
+    },
+    {
+      "format": "graphics.component-instance",
+      "version": 1,
+      "id": "poster-b",
+      "component": {
+        "id": "poster",
+        "revision": 3,
+        "policy": "follow"
+      },
+      "overrides": {
+        "hero": {
+          "hash": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+          "mediaType": "image/png",
+          "bytes": 1024
+        },
+        "headline": "Ocean",
+        "radius": 45,
+        "tint": [
+          0.1,
+          0.5,
+          0.8,
+          1
+        ],
+        "motion": {
+          "hash": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+          "mediaType": "video/mp4",
+          "bytes": 4096
+        }
+      }
+    }
+  ]
+}

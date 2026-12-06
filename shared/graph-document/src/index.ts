@@ -75,3 +75,6 @@ export function validateDocument(value:unknown):GraphDocument{try{return validat
 /** Stable ECMAScript JSON encoding: sorted object keys, preserved array order. Not RFC 8785. */
 export function encodeDocument(value:unknown):string{const text=JSON.stringify(copyJson(validateDocument(value)));boundedText(text);return text;}
 export function decodeDocument(text:string):GraphDocument{if(typeof text!=='string')fail('INVALID','expected JSON text');boundedText(text);try{return validateDocument(JSON.parse(text));}catch(e){if(e instanceof DocumentError)throw e;return fail('INVALID','malformed JSON');}}
+
+/** Detached immutable JSON snapshot using the document complexity budget. */
+export function snapshotJson(value:unknown):Json{return copyJson(value);}

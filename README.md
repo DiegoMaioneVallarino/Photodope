@@ -1,6 +1,6 @@
-# Photodope v0.9.0 — Open Graph Document Format
+# Photodope v0.10.0 — Component & Slot Contracts
 
-B009 / 216 · Platform Foundation · Review candidate.
+B010 / 216 · Platform Foundation · Review candidate.
 
 ## Update
 
@@ -18,8 +18,8 @@ npm run check:native && cargo test --workspace && cargo run -p graphics-native-p
 
 ## Changes
 
-New `@graphics/graph-document` reference codec: versioned product-neutral JSON, spatial/temporal domains, nodes, edges, animatable parameters, content-addressed resource descriptors, outputs and inert extensions. See `docs/ARCHITECTURE_B009.md`, `schemas/graph/v1/document.schema.json` and `fixtures/graph-document-v1.json`. No actual file loading/saving, blob store, operator execution or native codec yet. UI unchanged except version label.
+New `@graphics/component-contracts`: versioned reusable graph definitions, typed image/text/color/number/clip slots, default values, required values, instance overrides, pinned/follow revision references, immutable validation and deterministic JSON codec. See `docs/ARCHITECTURE_B010.md` and `fixtures/component-contract-v1.json`. Slot resolution produces binding records only; actual graph materialization, layout, resource verification and upgrades are deferred. UI unchanged except version labels.
 
 ## Validation
 
-93 Node tests (15 new), 26 Python structural schema cases, 10-package/26-file boundary scan, targeted strict TS check and offline Chromium smoke test (React 18.2) passed. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+111 Node tests (18 new), 26 inherited Python structural schema cases, 11-package/27-file boundary scan and targeted strict TS check and offline Chromium interaction smoke test (React 18.2) passed. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

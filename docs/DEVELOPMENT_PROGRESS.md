@@ -137,3 +137,16 @@ Status: cumulative candidate delivered; local acceptance deferred. 9 / 216 = 4.1
 - [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
 
 Acceptance: `npm install && npm test && npm run build`; optional `python examples/graph-document/validate.py` (jsonschema). Next B010 — Component & Slot Contracts.
+
+## v0.10.0 — B010 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred. 10 / 216 = 4.63% planned builds delivered, not feature completion. Phase 1: 10 / 12.
+
+- [x] Product-neutral component and instance contracts with embedded graph, five slot kinds, typed targets, default/required values, revision references and override resolution.
+- [x] Immutable validated definitions and instances, deterministic JSON codec, explicit layout metadata, duplicate target and incompatible type rejection, bounded complexity. `follow` remains an inert upgrade preference.
+- [x] Two-instance fixture and 18 new Node tests; 111 cumulative Node tests, 26 inherited Python schema cases, 11-package/27-file boundary scan and targeted strict TS check passed.
+- [x] No UI design changes; footer and stale HTML title version updated. Public action schemas unchanged. Offline Chromium smoke test (16 transpiled UI modules, React 18.2) passed; Canvas diff confined to footer label.
+- [ ] No component graph expansion, operator port validation, actual resource verification, layout solver, nested components, batch import, upgrade/migration, external component JSON Schema or native component runtime. B032/B033 will materialize bindings.
+- [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
+
+Acceptance: `npm install && npm test && npm run build`; review `fixtures/component-contract-v1.json` and `docs/ARCHITECTURE_B010.md`. Next B011 — Journal, Recovery & Resource Identity.

@@ -15,6 +15,7 @@ export function layer(path) {
 export function assertEdge(from, to) {
   if (from === to) return;
   // Explicit directed shared-package edge; do not permit arbitrary peer dependencies.
+  if (from === 'shared/component-contracts' && to === 'shared/graph-document') return;
   if (from === 'shared/graph-document' && ['shared/parameters','shared/temporal'].includes(to)) return;
   if (from === 'shared/parameters' && to === 'shared/temporal') return;
   if (from === 'shared/operation-engine' && to === 'shared/action-registry') return;
