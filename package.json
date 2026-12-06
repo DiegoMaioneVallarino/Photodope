@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.26.0",
+  "version": "0.27.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface",
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources",
     "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs",
     "schema:generate": "node --experimental-strip-types scripts/generate-contracts.mjs",
     "schema:check": "node --experimental-strip-types scripts/generate-contracts.mjs --check",
@@ -51,12 +51,15 @@
     "probe:gpu": "cargo run -p graphics-native-probe -- --gpu-json",
     "inspect:gpu": "node --experimental-strip-types scripts/inspect-gpu.mjs",
     "test:gpu-surface": "node --experimental-strip-types --test tests/gpu-surface.test.mjs",
-    "demo:surface": "cargo run -p graphics-native-probe -- --surface-demo"
+    "demo:surface": "cargo run -p graphics-native-probe -- --surface-demo",
+    "test:gpu-resources": "node --experimental-strip-types --test tests/gpu-resources.test.mjs",
+    "demo:resources": "node --experimental-strip-types scripts/resource-pool-demo.mjs",
+    "probe:resources": "cargo run -p graphics-native-probe -- --resource-demo"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.26.0"
+    "@photodope/desktop": "0.27.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
@@ -89,6 +92,7 @@
     "operators/cpu-reference",
     "kernel/evaluation-scheduler",
     "kernel/gpu-device",
-    "kernel/gpu-surface"
+    "kernel/gpu-surface",
+    "kernel/gpu-resources"
   ]
 }

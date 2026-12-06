@@ -1,6 +1,6 @@
-# Photodope v0.24.0 — Graph Conformance & Evaluation Gate
+# Photodope v0.27.0 — Texture, Buffer & Memory Management
 
-B024 / 216 · Spatiotemporal Graph · reference gate passed; full platform acceptance pending.
+B027 / 216 · Shared Graphics Runtime · reference resource model passed; native acceptance pending.
 
 ## Update
 
@@ -113,3 +113,12 @@ npm run demo:surface
 ```
 
 The second command requires Cargo, a graphical desktop and compatible hardware. It opens a separate native winit window candidate, negotiates a surface-compatible wgpu device, configures an sRGB FIFO surface, and clears/presents it without pixel readback. The probe prints CPU-side acquisition/submit/present-call timings, not display latency. The TypeScript surface lifecycle model passed 26 tests; native compilation, actual presentation and the latency gate are still open. No GPU graph evaluation or React canvas integration. See `docs/ARCHITECTURE_B026.md`.
+
+### B027 — GPU resource management candidate
+
+```cmd
+npm run demo:resources
+npm run probe:resources
+```
+
+The first command exercises the TypeScript accounting model; the second requires Cargo and compatible GPU hardware. Exact-descriptor texture/buffer reuse, lease generations, pending quarantine, idle eviction, logical budgets and 256-byte row alignment are implemented. Native candidate allocates wgpu handles and conservatively waits for completion before reclaiming released resources. Host must submit all commands and unmap staging buffers before release; reused contents require initialization. Default logical pool budget 64 MiB, 1024 entries; not measured VRAM. 24 new Node tests, 515 cumulative Node tests, 26 Python cases, strict reference TS and graph conformance passed. Native code and five Rust tests remain uncompiled. No GPU graph dispatch or UI changes beyond version label. See `docs/ARCHITECTURE_B027.md`.

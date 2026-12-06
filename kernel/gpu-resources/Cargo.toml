@@ -1,0 +1,11 @@
+[package]
+name = "graphics-gpu-resources"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+graphics-gpu-device.workspace = true
+wgpu = "=0.19.4"
+pollster = "=0.3.0"

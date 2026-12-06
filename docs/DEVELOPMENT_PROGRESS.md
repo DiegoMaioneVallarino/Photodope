@@ -338,3 +338,14 @@ Status: cumulative presentation source candidate delivered; native/latency accep
 - [ ] Cargo resolution and four new Rust tests, hardware surface presentation, device-loss callback/recreation, actual latency gate, native-to-React integration, lockfiles, Vite build, browser regression, remote CI and Windows/user acceptance pending.
 
 Acceptance: `npm run gate:graph`, `cargo test --workspace`, `node scripts/check-native.mjs`, `npm run demo:surface`; manual hardware checklist in `ARCHITECTURE_B026.md`. Next B027 — Texture, Buffer & Memory Management.
+
+## v0.27.0 — B027 / 216
+
+Status: cumulative GPU resource management candidate delivered; native acceptance open. 27 / 216 = 12.50% planned builds delivered, not feature completion. Phase 3: 3 / 12 (25% delivered).
+
+- [x] Reference resource accounting model, exact descriptor reuse, immutable leases, pending submission serials, logical budgets, idle LRU eviction, copy alignment and terminal revocation. 24 new tests and deterministic demo.
+- [x] Native wgpu resource pool candidate with actual buffer/texture allocation code, error scopes, opaque leases, conservative blocking completion barrier and manual probe. Native code uncompiled/unrun.
+- [x] 515 cumulative Node tests, 26 Python schema cases, strict reference TS, 26-package/43-source boundary scan, 16 neutral/23 CLI closure, recovery and 48-case CPU conformance passed. UI unchanged except version label.
+- [ ] Cargo resolution and five Rust tests, hardware allocation/clear/reuse, asynchronous native fences, physical VRAM telemetry, device-loss recovery, GPU dispatch, full Vite build, browser regression, remote CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm run gate:graph`, `npm run demo:resources`, `cargo test --workspace`, `npm run check:native`, `npm run probe:resources`; see `ARCHITECTURE_B027.md`. Next B028 — GPU Tile Evaluation.

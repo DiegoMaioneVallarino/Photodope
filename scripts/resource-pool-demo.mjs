@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {ResourcePool,RESOURCE_DEFAULTS,textureCopyLayout} from '@graphics/gpu-resources';
+const p=new ResourcePool({...RESOURCE_DEFAULTS,budgetBytes:8*1024*1024});
+const d={kind:'texture',width:256,height:256,format:'rgba32float'};
+const leases=Array.from({length:8},()=>p.acquire(d));
+const cold=p.snapshot();const serial=p.submit();for(const l of leases.slice(0,4))p.release(l);
+const pending=p.snapshot();assert.throws(()=>p.acquire(d),e=>e.code==='BUDGET');
+p.complete(serial);const reusable=p.snapshot();const again=Array.from({length:4},()=>p.acquire(d));assert.deepEqual(again.map(l=>l.id),leases.slice(0,4).map(l=>l.id));const reused=p.snapshot();
+const end=p.submit();for(const l of [...leases.slice(4),...again])p.release(l);p.complete(end);const trimmed=p.trimIdle();assert.equal(p.snapshot().allocatedBytes,0);
+console.log(JSON.stringify({evidence:'reference-model-only',cold,pending,reusable,reused,trimmed,final:p.snapshot(),copyLayout:textureCopyLayout({kind:'texture',width:17,height:3,format:'rgba32float'})},null,2));
