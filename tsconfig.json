@@ -39,6 +39,8 @@
     "shared/recovery/src",
     "integration/headless/src",
     "kernel/graph-ir/src",
-    "integration/graph-compiler/src"
+    "integration/graph-compiler/src",
+    "kernel/time/src",
+    "kernel/operator-contracts/src"
   ]
 }

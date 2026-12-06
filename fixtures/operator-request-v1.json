@@ -1,0 +1,11 @@
+{
+  "node":"filter",
+  "port":"image",
+  "request":{
+    "region":{"x":100,"y":100,"width":128,"height":128},
+    "time":{"clock":{"kind":"document","id":"study-01"},"seconds":{"numerator":"1","denominator":"1"}},
+    "scale":{"numerator":"1","denominator":"1"},
+    "quality":"final",
+    "workingColor":"linear-srgb"
+  }
+}

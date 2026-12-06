@@ -1,0 +1,9 @@
+{
+  "name": "@graphics/kernel-time",
+  "version": "0.15.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

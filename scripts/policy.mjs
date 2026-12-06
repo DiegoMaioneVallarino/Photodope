@@ -14,6 +14,7 @@ export function layer(path) {
 }
 export function assertEdge(from, to) {
   if (from === to) return;
+  if (from === 'kernel/operator-contracts' && ['kernel/time','kernel/graph-ir'].includes(to)) return;
   if (from === 'integration/headless' && to === 'integration/graph-compiler') return;
   // Explicit directed shared-package edge; do not permit arbitrary peer dependencies.
   if (from === 'shared/recovery' && to === 'shared/graph-document') return;

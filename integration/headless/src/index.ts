@@ -1,5 +1,5 @@
 /** B012: product-neutral reference host. No filesystem, UI or renderer dependencies. */
-import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText } from '@graphics/graph-compiler';
+import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator } from '@graphics/graph-compiler';
 import { decodeDocument, snapshotJson } from '@graphics/graph-document';
 import { ParameterGraph } from '@graphics/parameters';
 import { Rational, TimePoint, TimeRange } from '@graphics/temporal';
@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  rendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', rendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -71,3 +71,5 @@ export function inspectGraphPorts(text:string,catalogText:string) {
 export function inspectCompatibleGraphIR(text:string,catalogText:string) {
   return compileCompatibleGraphText(text,decodeCatalog(catalogText)).ir;
 }
+
+export const inspectOperatorPlan = planGraphOperator;

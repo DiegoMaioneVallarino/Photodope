@@ -201,3 +201,15 @@ Status: cumulative candidate delivered; local acceptance deferred. 14 / 216 = 6.
 - [ ] Explicit converter implementations, finer image/geometry types, parameter/resource binding compatibility, executable operator contracts, native IR/conformance, full npm install, React 19/Vite build, native compilation, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run build`; inspect `npm run headless -- check-ports fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json`. See `ARCHITECTURE_B014.md`. Next B015 — Spatiotemporal Operator Contract.
+
+## v0.15.0 — B015 / 216
+
+Status: cumulative reference candidate delivered; local acceptance deferred. 15 / 216 = 6.94% planned builds delivered, not feature completion. Phase 2: 3 / 12.
+
+- [x] Versioned data-only operator contracts, signature coverage, exact parameter/resource slots, declared tile/frame, determinism, backend and local memory metadata.
+- [x] One-hop required input planning with same/full/halo regions, exact rational temporal offsets, clipped spatial bounds and explicit temporal rejection. Exact time implementation moved to kernel with public facade retained.
+- [x] Strict graph adapter and headless `plan-operator`; example animated blur requests 158×158 input for 128×128 output at radius 15. No rendering.
+- [x] 22 new Node tests, 208 cumulative Node tests, 26 Python structural cases, boundary and headless import closure checks, targeted strict TS and disk recovery demo passed. UI unchanged except version labels; no new browser run.
+- [ ] Recursive dependency resolution, per-node extents/clocks, arbitrary scales, additional color spaces, native parity, actual CPU/GPU implementations, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run build`; see `ARCHITECTURE_B015.md`. Next B016 — Dependency Resolution.
