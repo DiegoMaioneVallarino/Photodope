@@ -1,6 +1,6 @@
-# Photodope v0.5.0 — Semantic Operation Engine
+# Photodope v0.6.0 — Transactions, Actors & Causality
 
-B005 / 216 · Platform Foundation · Review candidate.
+B006 / 216 · Platform Foundation · Review candidate.
 
 ## Update
 
@@ -18,11 +18,10 @@ npm run check:native && cargo test --workspace && cargo run -p graphics-native-p
 
 ## Changes
 
-- Shared product-neutral semantic operation engine; document handlers now produce operations with sequence, action identity/version, payload and immutable before/after snapshots.
-- Undo/redo move operation records and restore document metadata, without rolling back workspace state or allocation counters.
-- Replay helper re-executes complete ordered invocation sequences; no user-facing macro recording or durable journal yet.
-- Existing 17 action contracts and visual shell preserved; only release label updated. No actual painting, native execution, shader execution, hardware detection, server or authentication.
+- Atomic local document transactions with detached staging, one grouped history record, rollback on rejection, and grouped undo/redo.
+- Host-supplied actor IDs and per-step source provenance; active causal parent and monotonic local document revision including undo/redo.
+- Existing 17 public action contracts and visual shell preserved; only release label updated. Transaction API is internal, no authenticated identity or distributed collaboration yet. See `docs/ARCHITECTURE_B006.md`.
 
 ## Validation
 
-38 Node tests passed, source scan passed (7 packages, 23 files), four generated artifacts verified, 19 Python JSON Schema fixtures passed, targeted strict TypeScript check passed. Offline React 18.2 Chromium smoke test passed. Full npm install, React 19/Vite build, native compilation, CI, lockfiles and target acceptance remain pending. Tests used local workspace links and available TypeScript; these links are not shipped. See `docs/ARCHITECTURE_B005.md` and `docs/DEVELOPMENT_PROGRESS.md`.
+50 Node tests passed (12 new transaction tests), 19 Python JSON Schema fixtures, source scan (7 packages, 23 files), targeted strict TypeScript check and offline Chromium smoke test (React 18.2). Full npm install, React 19/Vite build, native compilation, CI, lockfiles and target acceptance remain pending. Tests used local workspace links and available TypeScript; these links are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

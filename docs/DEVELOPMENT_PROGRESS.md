@@ -86,3 +86,16 @@ Status: cumulative candidate delivered; local acceptance deferred at user's requ
 - [ ] Real graphics execution, durable journal, actor/source provenance, multi-action transactions, branch history, macro UI and gesture grouping remain future work. Snapshot storage is limited to preview metadata.
 
 Acceptance: run `npm install && npm test && npm run build`; exercise layer creation, undo/redo, workspace navigation, parameter editing and history. Next B006 — Transactions, Actors & Causality.
+
+## v0.6.0 — B006 / 216
+
+Status: cumulative candidate delivered; user acceptance deferred. 6 / 216 = 2.78% planned builds delivered, not feature completion. Phase 1: 6 / 12.
+
+- [x] Trusted host actor context and per-action source provenance; public v1 action schemas unchanged.
+- [x] Atomic local transactions (1–256 reversible document actions), detached staging, structured rejection, grouped undo/redo, monotonic IDs and local revision conflict checks.
+- [x] Active causal parent including history eviction and branching; undo/redo preserve original commit provenance and allocation counters.
+- [x] 50 Node tests (including 12 new transaction tests), 19 Python schema fixtures, 7-package/23-file boundary scan, strict targeted TypeScript check, offline Chromium interaction smoke test (React 18.2, 16 transpiled modules).
+- [x] No UI design changes; version label updated.
+- [ ] Full npm install, React 19/Vite production build, Cargo, CI, lockfiles and target acceptance deferred. No actual graphics engine, authenticated identity, remote transactions, distributed causality, durable journal or transaction UI.
+
+Acceptance: `npm install && npm test && npm run build`; review existing UI navigation/history and transaction tests. Next B007 — Rational Time & Temporal Domains.

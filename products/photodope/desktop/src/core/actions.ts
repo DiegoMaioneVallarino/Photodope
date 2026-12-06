@@ -8,7 +8,7 @@ export const tools:{name:Tool;icon:string}[]=[{name:'Brush',icon:'brush'},{name:
 export const registry=new ActionRegistry<State>();
 function register(id:string,label:string,scope:Descriptor['scope'],input:PayloadSchema,run:(s:State,p:Payload)=>State,extra:Pick<Descriptor,'commands'|'shortcut'>={}) {
   const descriptor:Descriptor={id,version:1,label,scope,undoable:scope==='document',input,...extra};
-  registry.register(descriptor,(s,p)=>operationEngine.apply(s,descriptor,p,run));
+  registry.register(descriptor,(s,p,provenance)=>operationEngine.apply(s,descriptor,p,run,provenance));
 }
 const empty=objectSchema();
 register('workspace.open','Open workspace','workspace',objectSchema({value:{type:'string',enum:workspaces.map(w=>w.id)}}),(s,p)=>({...s,workspace:p.value as Workspace}),{commands:workspaces.map(w=>({label:`Open ${w.name}`,icon:w.icon,payload:{value:w.id}}))});

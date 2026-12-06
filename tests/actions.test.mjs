@@ -33,7 +33,7 @@ test('all 17 descriptors unique; ten palette presets valid',()=>{
  assert.equal(commands('COMPONENTS')[0].label,'Open Components');
 });
 test('different sources share same semantic transition',()=>{
- const s=start(), a=action.parameter('flow',35);for(const source of ['ui','keyboard','palette','gesture','macro','api']) assert.deepEqual(run(s,{...a,source}),run(s,a));assert.equal(s.doc.flow,72);
+ const s=start(), a=action.parameter('flow',35);for(const source of ['ui','keyboard','palette','gesture','macro','api']) {const n=run(s,{...a,source});assert.deepEqual(n.doc,run(s,a).doc);assert.equal(n.past[0].source,source);}assert.equal(s.doc.flow,72);
 });
 test('parameter constraints, no-op history, undo and redo',()=>{
  let s=start();s=run(s,action.parameter('flow',35));assert.equal(s.doc.flow,35);assert.equal(s.past.length,1);assert.equal(run(s,action.parameter('flow',35)),s);

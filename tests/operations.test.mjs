@@ -9,7 +9,7 @@ const start=()=>structuredClone(initialState);
 const run=(s,a)=>{const r=registry.execute(s,a);assert.equal(r.ok,true);return r.value;};
 test('records semantic identity, payload and exact before/after snapshots',()=>{
  const s=start(),n=run(s,action.parameter('flow',42));const op=n.past[0];
- assert.deepEqual(op,{sequence:1,actionId:'preview.parameter.flow.set',actionVersion:1,payload:{value:42},before:s.doc,after:n.doc});
+ assert.deepEqual(op,{kind:'action',sequence:1,parentSequence:null,actorId:'local:artist',source:'ui',actionId:'preview.parameter.flow.set',actionVersion:1,payload:{value:42},before:s.doc,after:n.doc});
  assert.equal(n.nextOperation,2);assert.equal(s.doc.flow,72);assert.equal(s.past.length,0);
 });
 test('history snapshots and payloads are isolated and immutable',()=>{

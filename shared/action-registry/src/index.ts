@@ -16,6 +16,13 @@ export interface Descriptor {
   shortcut?:'Mod+Z'|'Mod+Shift+Z';
 }
 export interface Invocation {id:string; payload:unknown; source:Source}
+/** Supplied by the trusted local host, never by the public request envelope. */
+export interface ExecutionContext {readonly actorId:string}
+export interface Provenance extends ExecutionContext {readonly source:Source}
+export const LOCAL_ACTOR:ExecutionContext=Object.freeze({actorId:'local:artist'});
+export function validActor(actorId:unknown):actorId is string {
+  return typeof actorId==='string' && /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}(?![\s\S])/.test(actorId);
+}
 export type Result<C> = {ok:true;value:C} | {ok:false;code:'unknown-action'|'invalid-payload'|'unsupported-source'};
 const sources = new Set<Source>(['ui','keyboard','palette','gesture','macro','api']);
 const own = (o:object,k:string)=>Object.hasOwn(o,k);
@@ -43,9 +50,9 @@ export function objectSchema(properties:Record<string,ScalarSchema>={}):PayloadS
   return {type:'object',properties,required:Object.keys(properties),additionalProperties:false};
 }
 export class ActionRegistry<C> {
-  private readonly entries = new Map<string,{descriptor:Descriptor;run:(context:C,payload:Payload)=>C}>();
+  private readonly entries = new Map<string,{descriptor:Descriptor;run:(context:C,payload:Payload,provenance:Provenance)=>C}>();
   private sealed=false;
-  register(descriptor:Descriptor,run:(context:C,payload:Payload)=>C):void {
+  register(descriptor:Descriptor,run:(context:C,payload:Payload,provenance:Provenance)=>C):void {
     if(this.sealed) throw new Error('Registry sealed');
     if(!/^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/.test(descriptor.id)) throw new Error('Invalid action ID');
     if(this.entries.has(descriptor.id)) throw new Error(`Duplicate action: ${descriptor.id}`);
@@ -57,11 +64,12 @@ export class ActionRegistry<C> {
   }
   seal():void {this.sealed=true;}
   list():readonly Descriptor[] {return [...this.entries.values()].map(e=>e.descriptor);}
-  execute(context:C,invocation:Invocation):Result<C> {
+  execute(context:C,invocation:Invocation,host:ExecutionContext=LOCAL_ACTOR):Result<C> {
     const entry=this.entries.get(invocation.id);
     if(!entry) return {ok:false,code:'unknown-action'};
     if(!sources.has(invocation.source)) return {ok:false,code:'unsupported-source'};
     if(!validatePayload(entry.descriptor.input,invocation.payload)) return {ok:false,code:'invalid-payload'};
-    return {ok:true,value:entry.run(context,invocation.payload)};
+    if(!validActor(host.actorId)) throw new Error('Invalid host actor ID');
+    return {ok:true,value:entry.run(context,invocation.payload,Object.freeze({actorId:host.actorId,source:invocation.source}))};
   }
 }
