@@ -1,19 +1,19 @@
 {
   "name": "@graphics/graph-compiler",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/graph-ir": "0.37.0",
-    "@graphics/graph-document": "0.37.0",
-    "@graphics/operator-contracts": "0.37.0",
-    "@graphics/temporal": "0.37.0",
-    "@graphics/parameters": "0.37.0",
-    "@graphics/dependency-planner": "0.37.0",
-    "@graphics/spatial-domain": "0.37.0",
-    "@graphics/temporal-domain": "0.37.0"
+    "@graphics/graph-ir": "0.38.0",
+    "@graphics/graph-document": "0.38.0",
+    "@graphics/operator-contracts": "0.38.0",
+    "@graphics/temporal": "0.38.0",
+    "@graphics/parameters": "0.38.0",
+    "@graphics/dependency-planner": "0.38.0",
+    "@graphics/spatial-domain": "0.38.0",
+    "@graphics/temporal-domain": "0.38.0"
   }
 }

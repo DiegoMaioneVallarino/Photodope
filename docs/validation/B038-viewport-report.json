@@ -1,0 +1,661 @@
+{
+  "build": "B038",
+  "status": "pass",
+  "scope": "CPU presentation and viewport geometry; auxiliary browser smoke",
+  "nodeTests": {
+    "passed": 816,
+    "failed": 0,
+    "new": 18
+  },
+  "pythonSchemaCases": 26,
+  "strictReferenceTypescript": true,
+  "boundaries": {
+    "packages": 36,
+    "sourceStyleFiles": 63
+  },
+  "headlessClosure": {
+    "neutral": 26,
+    "cli": 34
+  },
+  "schemaDrift": false,
+  "graphConformance": {
+    "gate": "B024",
+    "status": "pass",
+    "scope": "typescript-cpu-reference",
+    "seed": 241216,
+    "cases": 48,
+    "absoluteChannelTolerance": 2e-06,
+    "maxAbsoluteChannelError": 0,
+    "fullPixels": 14648,
+    "roiPixels": 3985,
+    "tiles": 90,
+    "scheduledByteEqual": true,
+    "incrementalByteEqual": true,
+    "knownAnswer": {
+      "pixels": 4,
+      "expectedPixel": [
+        0.25,
+        0.25,
+        0.5,
+        1
+      ],
+      "exact": true
+    },
+    "temporal": {
+      "samples": 4,
+      "invalidatedSamples": 1,
+      "removed": 27,
+      "exact": true
+    },
+    "failure": {
+      "rejectedRuns": 2,
+      "cachePreserved": true
+    },
+    "nativeValidated": false,
+    "gpuValidated": false,
+    "uiValidated": false,
+    "results": [
+      {
+        "id": "matrix-01",
+        "pixels": 1,
+        "roiPixels": 1,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-02",
+        "pixels": 578,
+        "roiPixels": 3,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-03",
+        "pixels": 112,
+        "roiPixels": 25,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-04",
+        "pixels": 580,
+        "roiPixels": 580,
+        "tiles": 6,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-05",
+        "pixels": 272,
+        "roiPixels": 3,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-06",
+        "pixels": 175,
+        "roiPixels": 40,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-07",
+        "pixels": 80,
+        "roiPixels": 80,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-08",
+        "pixels": 64,
+        "roiPixels": 4,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-09",
+        "pixels": 286,
+        "roiPixels": 2,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-10",
+        "pixels": 39,
+        "roiPixels": 39,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-11",
+        "pixels": 495,
+        "roiPixels": 28,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-12",
+        "pixels": 812,
+        "roiPixels": 9,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-13",
+        "pixels": 17,
+        "roiPixels": 17,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-14",
+        "pixels": 26,
+        "roiPixels": 4,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-15",
+        "pixels": 429,
+        "roiPixels": 63,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-16",
+        "pixels": 130,
+        "roiPixels": 130,
+        "tiles": 4,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-17",
+        "pixels": 408,
+        "roiPixels": 10,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-18",
+        "pixels": 780,
+        "roiPixels": 16,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-19",
+        "pixels": 300,
+        "roiPixels": 300,
+        "tiles": 4,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-20",
+        "pixels": 290,
+        "roiPixels": 14,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-21",
+        "pixels": 736,
+        "roiPixels": 250,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-22",
+        "pixels": 56,
+        "roiPixels": 56,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-23",
+        "pixels": 165,
+        "roiPixels": 20,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-24",
+        "pixels": 90,
+        "roiPixels": 2,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-25",
+        "pixels": 26,
+        "roiPixels": 26,
+        "tiles": 3,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-26",
+        "pixels": 168,
+        "roiPixels": 2,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-27",
+        "pixels": 33,
+        "roiPixels": 15,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-28",
+        "pixels": 27,
+        "roiPixels": 27,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-29",
+        "pixels": 837,
+        "roiPixels": 21,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-30",
+        "pixels": 36,
+        "roiPixels": 7,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-31",
+        "pixels": 7,
+        "roiPixels": 7,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-32",
+        "pixels": 357,
+        "roiPixels": 54,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-33",
+        "pixels": 143,
+        "roiPixels": 2,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-34",
+        "pixels": 1000,
+        "roiPixels": 1000,
+        "tiles": 9,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-35",
+        "pixels": 650,
+        "roiPixels": 64,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-36",
+        "pixels": 1184,
+        "roiPixels": 252,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-37",
+        "pixels": 8,
+        "roiPixels": 8,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-38",
+        "pixels": 171,
+        "roiPixels": 4,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-39",
+        "pixels": 203,
+        "roiPixels": 18,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-40",
+        "pixels": 12,
+        "roiPixels": 12,
+        "tiles": 2,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-41",
+        "pixels": 22,
+        "roiPixels": 16,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-42",
+        "pixels": 713,
+        "roiPixels": 10,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-43",
+        "pixels": 23,
+        "roiPixels": 23,
+        "tiles": 3,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-44",
+        "pixels": 74,
+        "roiPixels": 2,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-45",
+        "pixels": 608,
+        "roiPixels": 65,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-46",
+        "pixels": 552,
+        "roiPixels": 552,
+        "tiles": 9,
+        "maxAbsoluteError": 0,
+        "haloChanged": false,
+        "editEvaluated": 2,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-47",
+        "pixels": 36,
+        "roiPixels": 3,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      },
+      {
+        "id": "matrix-48",
+        "pixels": 837,
+        "roiPixels": 99,
+        "tiles": 1,
+        "maxAbsoluteError": 0,
+        "haloChanged": true,
+        "editEvaluated": 3,
+        "scheduledByteEqual": true,
+        "incrementalByteEqual": true
+      }
+    ]
+  },
+  "crossProduct": {
+    "build": "B036",
+    "status": "pass",
+    "scope": "CPU local cross-product exchange",
+    "samples": 49,
+    "threeHostByteEqual": 49,
+    "cliPngPixelEqual": 4,
+    "previousMotionFrameMatches": 48,
+    "pixelsPerHost": 798720,
+    "productStatePreserved": true,
+    "nativeValidated": false,
+    "gpuValidated": false
+  },
+  "canvas": {
+    "build": "B037",
+    "status": "pass",
+    "scope": "CPU canvas presentation",
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 192
+    },
+    "format": "rgba8-srgb-straight",
+    "pixels": 61440,
+    "displayBytes": 245760,
+    "sha256": "51ba63de156ed0f27933d2b208939b48d8a2c6b5c3b56d8edd759daf4bf0640f",
+    "cold": {
+      "evaluated": 22,
+      "reused": 0,
+      "retainedBytes": 21626880,
+      "estimatedKeyBytes": 78158
+    },
+    "warm": {
+      "evaluated": 0,
+      "reused": 22,
+      "retainedBytes": 21626880,
+      "estimatedKeyBytes": 78158
+    },
+    "headlessByteEqual": true
+  },
+  "browser": {
+    "status": "pass",
+    "react": "18.2.0",
+    "browser": "144.0.7559.96",
+    "scope": "auxiliary inline React mount, not Vite",
+    "referenceCover": true,
+    "wheelAnchor": true,
+    "middlePan": true,
+    "spacePan": true,
+    "keyboardPanReset": true,
+    "emulatedTwoFingerPinchPan": true,
+    "selectorSync": true,
+    "resizeCenter": true,
+    "hudFixed": true,
+    "radialReset": true,
+    "touchCancel": true,
+    "liveCanvasWritesDuringNavigation": 0,
+    "livePixelSha256": "51ba63de156ed0f27933d2b208939b48d8a2c6b5c3b56d8edd759daf4bf0640f",
+    "pageErrors": []
+  },
+  "limits": {
+    "zoomPercent": [
+      25,
+      200
+    ],
+    "fitRelative": true,
+    "panCssPixels": 1000000,
+    "physicalTouchTested": false,
+    "officialViteTested": false,
+    "nativeGpuTested": false,
+    "performanceProfiled": false
+  }
+}

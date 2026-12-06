@@ -1,18 +1,18 @@
 {
   "name": "@graphics/cpu-reference",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/incremental-engine": "0.37.0",
-    "@graphics/operator-library": "0.37.0",
-    "@graphics/pixel-core": "0.37.0",
-    "@graphics/generators": "0.37.0",
-    "@graphics/filters": "0.37.0",
-    "@graphics/compositing": "0.37.0",
-    "@graphics/color": "0.37.0"
+    "@graphics/incremental-engine": "0.38.0",
+    "@graphics/operator-library": "0.38.0",
+    "@graphics/pixel-core": "0.38.0",
+    "@graphics/generators": "0.38.0",
+    "@graphics/filters": "0.38.0",
+    "@graphics/compositing": "0.38.0",
+    "@graphics/color": "0.38.0"
   }
 }

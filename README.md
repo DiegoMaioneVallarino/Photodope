@@ -1,6 +1,6 @@
-# Photodope v0.37.0 — Canvas Surface
+# Photodope v0.38.0 — Viewport & Navigation
 
-B037 / 216 · Canvas & Workspace · opt-in live CPU graph presentation in the existing Canvas workspace; native acceptance pending.
+B038 / 216 · Canvas & Workspace · cursor-anchored zoom, pan, touch navigation and explicit document/view coordinates; native acceptance pending.
 
 ## Update
 
@@ -218,3 +218,12 @@ npm run headless -- render-exchange fixtures/canvas-surface-exchange-v1.json new
 ```
 
 The CPU surface presents detached RGBA8 sRGB pixels with native backing dimensions and CSS-only zoom. See `docs/ARCHITECTURE_B037.md` and `docs/validation/B037-canvas-surface-report.json`. Next B038 — viewport coordinates and navigation.
+
+## Viewport & navigation (B038)
+
+```cmd
+npm run test:viewport
+npm run demo:canvas-surface
+```
+
+Wheel zooms at the cursor; middle drag or Space+left drag pans; two touch pointers pinch and pan. Focus the viewport for arrows, +/- and Home. The existing radial reset restores the camera. Both reference and live modes use a fit-relative camera, 25–200%, with no document pixel changes. HUDs stay fixed. See `docs/ARCHITECTURE_B038.md` and `docs/validation/B038-viewport-report.json`.

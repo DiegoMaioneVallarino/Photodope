@@ -456,3 +456,14 @@ Status: live CPU canvas surface delivered. 37 / 216 = 17.13% planned builds deli
 - [ ] Live graph is fixed/read-only; preview controls not connected, no viewport pan or coordinate transform, no native pixel zoom, no persistent mode or document, official Vite/React 19 build and route smoke, native Cargo/GPU, physical pen, performance and local acceptance pending.
 
 Acceptance: `npm run gate:runtime`, `npm run demo:canvas-surface`; see `ARCHITECTURE_B037.md`. Next B038 — viewport coordinates and navigation.
+
+
+## v0.38.0 — B038 / 216
+
+Status: viewport navigation delivered. 38 / 216 = 17.59% planned builds delivered; phase 4: 2 / 8 (25%).
+
+- [x] Explicit immutable document/view transform, cursor zoom, pan, resize center preservation, two-finger pinch/pan, keyboard navigation and reset. Existing HUDs, branding and reference artwork preserved.
+- [x] 18 new Node tests, 816 cumulative passed, 26 Python schema cases, strict reference TS, 36-package/63-source boundaries, 26 neutral/34 CLI closure, schema drift, B024 conformance, B036 exchange and B037 canvas demo passed. Auxiliary Chromium/React 18.2 navigation smoke passed including emulated touch cancellation and zero extra canvas writes.
+- [ ] Official Vite/React 19 build, native Cargo/GPU, hardware touch/pen, frame-rate profiling, camera persistence, actual-pixel zoom, live document editing and local acceptance pending.
+
+Acceptance: `npm run test:viewport`, `npm run demo:canvas-surface`; see `ARCHITECTURE_B038.md`.

@@ -11,3 +11,9 @@
 
 /* B037: actual graph presentation; reference artwork and panel layout unchanged. */
 .live-graph-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center;transition:transform .2s;pointer-events:none}.surface-mode{z-index:4;cursor:pointer;border:1px solid #83bfff35;max-width:90%;text-align:left}.surface-mode:hover,.surface-mode:focus-visible{border-color:#83bfff;box-shadow:0 0 12px #398de855}.surface-mode span{overflow-wrap:anywhere}
+/* B038: the camera moves only the document surface, not the existing HUDs. */
+.canvas-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;outline:none;cursor:default}
+.canvas-viewport:focus-visible{outline:1px solid #83bfff;outline-offset:-2px}
+.canvas-viewport.is-panning{cursor:grabbing}
+.viewport-content{position:absolute;left:0;top:0;pointer-events:none;transform-origin:top left;will-change:transform}
+.viewport-content>img,.viewport-content>.live-graph-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:none;transition:none;pointer-events:none;user-select:none}

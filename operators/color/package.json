@@ -1,13 +1,13 @@
 {
   "name": "@graphics/color",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/pixel-core": "0.37.0",
-    "@graphics/operator-library": "0.37.0"
+    "@graphics/pixel-core": "0.38.0",
+    "@graphics/operator-library": "0.38.0"
   }
 }
