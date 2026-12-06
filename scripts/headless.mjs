@@ -8,7 +8,7 @@ import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B023)
+const usage = `Graphics Platform headless (B024)
   capabilities
   render-cpu-tiles <graph.json> <request.json> <tile-size> <output.png> [data.json]
   render-cpu-scheduled <graph.json> <request.json> <new-output.png> [data.json]

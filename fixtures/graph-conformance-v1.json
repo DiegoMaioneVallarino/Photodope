@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "seed": 241216,
+  "cases": 48,
+  "absoluteChannelTolerance": 0.000002,
+  "tileSizes": [16, 32, 64],
+  "knownAnswer": {
+    "width": 2,
+    "height": 2,
+    "base": [0, 0, 1, 1],
+    "start": [0, 0, 0, 0],
+    "end": [0, 0, 0, 0],
+    "a": [1, 0, 0, 0.5],
+    "b": [0, 1, 0, 0.5],
+    "size": 1,
+    "radius": 1,
+    "expectedPremultipliedPixel": [0.25, 0.25, 0.5, 1]
+  }
+}

@@ -305,3 +305,14 @@ Status: cumulative hybrid scheduler candidate delivered; local acceptance deferr
 - [ ] Actual GPU backend, transfer/resource reservation, async/parallel scheduling, cancellation, atomic multi-root execution, full npm install, Vite build, Rust/native conformance, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run demo:scheduler && npm run build`; see `ARCHITECTURE_B023.md`. Next B024 — Graph Conformance & Evaluation Gate.
+
+
+## v0.24.0 — B024 / 216
+
+Status: cumulative reference conformance candidate delivered; local acceptance deferred. 24 / 216 = 11.11% planned builds delivered, not feature completion. Phase 2: 12 / 12 (100% delivered); TypeScript reference gate passed, full platform gate remains open.
+
+- [x] Versioned 48-case deterministic matrix, independent fixed-topology direct pixel oracle, analytic 2×2 answer, ROI/tile/scheduled/cold comparisons, exact affected-node assertions, temporal seek and failure atomicity checks. Observed maximum channel error 0; 14,648 full-image pixels, 3,985 ROI pixels, 90 tiles.
+- [x] `gate:graph`, strict non-UI reference typecheck, JSON report, CI wiring. 53 new Node tests, 440 cumulative Node tests, 26 optional Python structural cases, 23-package/40-file boundary scan, 16 neutral/23 CLI module closure, schema drift and recovery demo passed. UI unchanged except version labels; no new browser run.
+- [ ] Native/GPU conformance, actual device negotiation, full npm install, Vite build, remote CI, lockfiles, Windows/user acceptance pending. The reference gate is bounded evidence, not a proof of all graph behavior.
+
+Acceptance: `npm install && npm run gate:graph && npm run build`; see `ARCHITECTURE_B024.md` and `validation/B024-reference-report.json`. Next B025 — GPU Device & Capability Negotiation (Phase 3).

@@ -1,13 +1,13 @@
-# Photodope v0.23.0 — Hybrid Evaluation Scheduler
+# Photodope v0.24.0 — Graph Conformance & Evaluation Gate
 
-B023 / 216 · Spatiotemporal Graph · hybrid scheduler candidate; full platform acceptance pending.
+B024 / 216 · Spatiotemporal Graph · reference gate passed; full platform acceptance pending.
 
 ## Update
 
 Back up local work and preserve `.git/`. Copy the entire ZIP into the existing project root, comparing local modifications before replacing files. If upgrading directly from B001, move the old `src/` outside the repository first; canonical UI is in `products/photodope/desktop/src/`. Alternatively extract to a new folder. Node 22.16+ recommended.
 
 ```cmd
-npm install && npm run gate:foundation && npm run demo:incremental && npm run build && npm run dev
+npm install && npm run gate:graph && npm run build && npm run dev
 ```
 
 No new third-party runtime dependencies. Rust is optional for web preview. Native checks pending:
@@ -85,3 +85,13 @@ npm run headless -- render-cpu-scheduled fixtures/cpu-graph-v1.json fixtures/cpu
 ```
 
 `BackendCatalog` and `scheduleEvaluation` preflight exact operator versions, execution modes, backend capabilities and declared memory budgets. Ready tasks are prioritized by critical dependency depth, with deterministic task-ID tie breaks. `IncrementalEngine.run(plan,schedule)` routes tasks through the trusted evaluator and fingerprints the backend revision in cache identity. `CpuScheduledSession` executes the actual CPU reference backend; no GPU backend is registered. The demo produces identical pixels to the legacy reference, with 6/0, 0/6 and 2/4 evaluated/reused tasks. Default declared budget 128 MiB, CPU per-task declared budget 64 MiB; estimates are not physical memory reservations. Sequential single-region execution only. See `docs/ARCHITECTURE_B023.md`.
+
+
+### B024 — Graph conformance gate
+
+```cmd
+npm run gate:graph
+npm run --silent conformance:graph
+```
+
+The reproducible 48-case matrix compares the optimized CPU pipeline with an independent direct per-pixel oracle for the fixed six-node fixture, including ROI, tiles, scheduled execution, animated samples, cache reuse and incremental edits. 53 new tests; 440 cumulative Node tests and 26 optional Python structural cases passed. Observed maximum absolute channel error 0 (tolerance 2e-6). `tsconfig.reference.json` checks the non-UI reference packages strictly. CI is configured to run the gate before the frontend build. The recorded report is `docs/validation/B024-reference-report.json`; scope and limitations are in `docs/ARCHITECTURE_B024.md`. This is a reference-level gate, not native/GPU or full platform acceptance. No new runtime dependencies or UI changes beyond version labels.

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": [
+    "kernel/**/src/**/*.ts",
+    "operators/**/src/**/*.ts",
+    "shared/**/src/**/*.ts",
+    "integration/**/src/**/*.ts",
+    "schemas/photodope/v1/actions.generated.ts"
+  ],
+  "exclude": [
+    "shared/flowfeel",
+    "**/node_modules"
+  ]
+}
