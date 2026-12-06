@@ -3,7 +3,7 @@ import { open, stat as statPath, writeFile, mkdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS, OperatorPackageSession, operatorPackageProfile } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
@@ -11,9 +11,11 @@ import { previewJournalAdapter } from '../products/photodope/desktop/src/core/re
 
 import { DiskFrameCache } from './disk-frame-cache.mjs';
 
-const usage = `Graphics Platform headless (B030)
+const usage = `Graphics Platform headless (B031)
   render-cpu-cached-sequence <graph.json> <sequence.json> <cache-directory> <1|2|4> <new-output-directory> [data.json]
   capabilities
+  list-operators <reference|extended>
+  render-cpu-packages <reference|extended> <graph.json> <request.json> <new-output.png> [data.json]
   render-cpu-sequence <graph.json> <sequence.json> <new-output-directory> [data.json]
   render-cpu-tiles <graph.json> <request.json> <tile-size> <output.png> [data.json]
   render-cpu-scheduled <graph.json> <request.json> <new-output.png> [data.json]
@@ -120,6 +122,16 @@ async function run([command, ...args]) {
       const r=new CpuReferenceSession().render(await readText(args[0]),await readText(args[1]),args[3]?JSON.parse(await readText(args[3])):{});
       const image=png(r.region.width,r.region.height,toSrgb8(r.root,r.region));await writeFile(args[2],image,{flag:'wx'});
       return {rendering:true,backend:'cpu-reference',operators:CPU_OPERATORS,pixelFormat:r.pixelFormat,region:r.region,output:args[2],pngBytes:image.length,statistics:r.statistics,trace:r.trace};
+    }
+    case 'list-operators': {
+      arity(args,1);const l=new OperatorPackageSession(operatorPackageProfile(args[0])).library;
+      return {profile:args[0],packages:l.packages,operators:l.operators,signatures:JSON.parse(l.signaturesJson),contracts:JSON.parse(l.contractsJson),gpuRendering:false};
+    }
+    case 'render-cpu-packages': {
+      arity(args,4,5);if(!/\.png$/i.test(args[3]))throw new Error('output must be a .png file');
+      const s=new OperatorPackageSession(operatorPackageProfile(args[0])),r=s.render(await readText(args[1]),await readText(args[2]),args[4]?JSON.parse(await readText(args[4])):{});
+      const image=png(r.region.width,r.region.height,toSrgb8(r.root,r.region));await writeFile(args[3],image,{flag:'wx'});
+      return {rendering:true,backend:'cpu-package-library',profile:args[0],packages:s.library.packages,pixelFormat:r.pixelFormat,region:r.region,output:args[3],pngBytes:image.length,statistics:r.statistics,trace:r.trace};
     }
     case 'capabilities': arity(args,0); return capabilities;
     case 'compile-ir': arity(args,2); return inspectGraphIR(await readText(args[0]), new TextDecoder('utf-8', {fatal:true}).decode(await readBounded(args[1], 2*1024*1024)));

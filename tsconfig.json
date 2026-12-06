@@ -51,6 +51,12 @@
     "kernel/gpu-device/src",
     "kernel/gpu-surface/src",
     "kernel/gpu-resources/src",
-    "kernel/gpu-tile/src"
+    "kernel/gpu-tile/src",
+    "kernel/operator-library/src",
+    "operators/pixel-core/src",
+    "operators/generators/src",
+    "operators/filters/src",
+    "operators/compositing/src",
+    "operators/color/src"
   ]
 }

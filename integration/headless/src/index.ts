@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', frameCache: 'trusted-adapter-content-addressed', proxyFactors: Object.freeze([1,2,4]), gpuRendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', frameCache: 'trusted-adapter-content-addressed', proxyFactors: Object.freeze([1,2,4]), operatorPackages: 'trusted-static-cpu-library', gpuRendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -84,7 +84,7 @@ export const inspectTilePlan = planGraphTiles;
 export const inspectFramePlan = planGraphFrames;
 
 import {IncrementalEngine} from '@graphics/incremental-engine';
-import {CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,CPU_OPERATORS,CPU_LIMITS,PIXEL_FORMAT,evaluateCpu,toSrgb8} from '@graphics/cpu-reference';
+import {CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,CPU_OPERATORS,CPU_LIMITS,PIXEL_FORMAT,evaluateCpu,toSrgb8,REFERENCE_PACKAGES,EXTENDED_PACKAGES} from '@graphics/cpu-reference';
 export {CPU_OPERATORS,PIXEL_FORMAT,toSrgb8};
 /** Reference host: explicit fixed catalog; no executable code from documents. */
 export class CpuReferenceSession {
@@ -226,3 +226,33 @@ function prepareFrames(text:string,sequenceText:string,options:ScheduleOptions,d
 }
 type PreparedSequence=ReturnType<typeof prepareFrames>;
 type PreparedFrame=PreparedSequence['frames'][number];
+
+/** B031: host-selected immutable package composition. Separate session/cache
+ * per library; no dynamic import, native execution or persistent cache here. */
+import {OperatorLibrary} from '@graphics/operator-library';
+import type {OperatorPackage} from '@graphics/operator-library';
+export {REFERENCE_PACKAGES,EXTENDED_PACKAGES};
+export class OperatorPackageSession {
+  readonly #library:OperatorLibrary;
+  readonly #engine:IncrementalEngine;
+  constructor(packages:readonly OperatorPackage[]=REFERENCE_PACKAGES){
+    this.#library=new OperatorLibrary(packages);
+    // This host is an image host, not a generic artifact presentation adapter.
+    const signatures=JSON.parse(this.#library.signaturesJson) as {outputs:{type:{kind:string}}[]}[];
+    const contracts=JSON.parse(this.#library.contractsJson) as {operators:{outputs:{outputBytesPerPixel:number}[]}[]};
+    if(signatures.some(s=>s.outputs.some(o=>o.type.kind!=='image'))||contracts.operators.some(c=>c.outputs.some(o=>o.outputBytesPerPixel!==16)))throw new Error('image package session requires RGBA32Float image outputs');
+    this.#engine=new IncrementalEngine(task=>this.#library.evaluate(task));
+  }
+  get library(){return this.#library;}
+  reset(){this.#engine.reset();}
+  render(text:string,requestText:string,data:unknown={}){
+    const plan=planGraphDependencies(text,this.#library.signaturesJson,this.#library.contractsJson,requestText,data);
+    const result=this.#engine.run(plan);
+    return Object.freeze({...result,pixelFormat:PIXEL_FORMAT,region:result.produced.region});
+  }
+}
+export function operatorPackageProfile(profile:unknown):readonly OperatorPackage[]{
+  if(profile==='reference')return REFERENCE_PACKAGES;
+  if(profile==='extended')return EXTENDED_PACKAGES;
+  throw new RangeError('operator profile must be reference or extended');
+}

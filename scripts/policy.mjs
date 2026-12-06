@@ -14,6 +14,9 @@ export function layer(path) {
 }
 export function assertEdge(from, to) {
   if (from === to) return;
+  if (from === 'kernel/operator-library' && ['kernel/graph-ir','kernel/operator-contracts','kernel/incremental-engine'].includes(to)) return;
+  if (from === 'operators/cpu-reference' && ['operators/pixel-core','operators/generators','operators/filters','operators/compositing','operators/color'].includes(to)) return;
+  if (['operators/generators','operators/filters','operators/compositing','operators/color'].includes(from) && to === 'operators/pixel-core') return;
   if (from === 'kernel/gpu-tile' && ['kernel/gpu-device','kernel/gpu-resources'].includes(to)) return;
   if (from === 'kernel/gpu-resources' && to === 'kernel/gpu-device') return;
   if (from === 'kernel/gpu-surface' && to === 'kernel/gpu-device') return;

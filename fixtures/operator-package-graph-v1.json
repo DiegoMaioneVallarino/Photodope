@@ -1,0 +1,278 @@
+{
+  "format": "graphics.graph",
+  "version": 1,
+  "id": "cpu-study",
+  "spatial": {
+    "x": -32,
+    "y": -16,
+    "width": 640,
+    "height": 384,
+    "unit": "pixel"
+  },
+  "temporal": {
+    "clock": {
+      "kind": "document",
+      "id": "cpu-study"
+    },
+    "start": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "end": {
+      "numerator": "1001",
+      "denominator": "300"
+    }
+  },
+  "parameters": [
+    {
+      "id": "start",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.015,
+          0.035,
+          0.12,
+          1
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.07,
+          0.48,
+          0.58,
+          1
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.68,
+          0.16,
+          0.8,
+          0.78
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.05,
+          0.12,
+          0.35,
+          0.05
+        ]
+      }
+    },
+    {
+      "id": "base",
+      "type": {
+        "kind": "vector",
+        "size": 4
+      },
+      "source": {
+        "kind": "constant",
+        "value": [
+          0.02,
+          0.025,
+          0.04,
+          1
+        ]
+      }
+    },
+    {
+      "id": "vertical",
+      "type": {
+        "kind": "boolean"
+      },
+      "source": {
+        "kind": "constant",
+        "value": false
+      }
+    },
+    {
+      "id": "size",
+      "type": {
+        "kind": "number"
+      },
+      "source": {
+        "kind": "constant",
+        "value": 48
+      }
+    },
+    {
+      "id": "radius",
+      "type": {
+        "kind": "number"
+      },
+      "source": {
+        "kind": "constant",
+        "value": 12
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "base",
+      "operator": "cpu.solid",
+      "version": 1,
+      "parameters": {
+        "color": "base"
+      },
+      "resources": {}
+    },
+    {
+      "id": "gradient",
+      "operator": "cpu.gradient",
+      "version": 1,
+      "parameters": {
+        "start": "start",
+        "end": "end",
+        "vertical": "vertical"
+      },
+      "resources": {}
+    },
+    {
+      "id": "checker",
+      "operator": "cpu.checker",
+      "version": 1,
+      "parameters": {
+        "a": "a",
+        "b": "b",
+        "size": "size"
+      },
+      "resources": {}
+    },
+    {
+      "id": "blur",
+      "operator": "cpu.box-blur",
+      "version": 1,
+      "parameters": {
+        "radius": "radius"
+      },
+      "resources": {}
+    },
+    {
+      "id": "background",
+      "operator": "cpu.over",
+      "version": 1,
+      "parameters": {},
+      "resources": {}
+    },
+    {
+      "id": "mix",
+      "operator": "cpu.over",
+      "version": 1,
+      "parameters": {},
+      "resources": {}
+    },
+    {
+      "id": "invert",
+      "operator": "color.invert",
+      "version": 1,
+      "parameters": {},
+      "resources": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "base",
+        "port": "image"
+      },
+      "to": {
+        "node": "background",
+        "port": "background"
+      }
+    },
+    {
+      "from": {
+        "node": "gradient",
+        "port": "image"
+      },
+      "to": {
+        "node": "background",
+        "port": "foreground"
+      }
+    },
+    {
+      "from": {
+        "node": "checker",
+        "port": "image"
+      },
+      "to": {
+        "node": "blur",
+        "port": "input"
+      }
+    },
+    {
+      "from": {
+        "node": "background",
+        "port": "image"
+      },
+      "to": {
+        "node": "mix",
+        "port": "background"
+      }
+    },
+    {
+      "from": {
+        "node": "blur",
+        "port": "image"
+      },
+      "to": {
+        "node": "mix",
+        "port": "foreground"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "image"
+      },
+      "to": {
+        "node": "invert",
+        "port": "input"
+      }
+    }
+  ],
+  "resources": [],
+  "outputs": {
+    "main": {
+      "node": "mix",
+      "port": "image"
+    },
+    "inverted": {
+      "node": "invert",
+      "port": "image"
+    }
+  },
+  "metadata": {
+    "title": "CPU reference study"
+  },
+  "extensions": {}
+}

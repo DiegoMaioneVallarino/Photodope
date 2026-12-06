@@ -1,0 +1,97 @@
+{
+  "build": "B031",
+  "status": "pass",
+  "scope": "typescript-static-cpu-library",
+  "referencePackages": [
+    {
+      "id": "graphics.generators",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.solid@1",
+        "cpu.gradient@1",
+        "cpu.checker@1"
+      ]
+    },
+    {
+      "id": "graphics.filters",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.box-blur@1"
+      ]
+    },
+    {
+      "id": "graphics.compositing",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.over@1"
+      ]
+    },
+    {
+      "id": "graphics.color-analysis",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.global-mean@1"
+      ]
+    }
+  ],
+  "extendedPackages": [
+    {
+      "id": "graphics.generators",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.solid@1",
+        "cpu.gradient@1",
+        "cpu.checker@1"
+      ]
+    },
+    {
+      "id": "graphics.filters",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.box-blur@1"
+      ]
+    },
+    {
+      "id": "graphics.compositing",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.over@1"
+      ]
+    },
+    {
+      "id": "graphics.color-analysis",
+      "revision": "1.0.0",
+      "operators": [
+        "cpu.global-mean@1"
+      ]
+    },
+    {
+      "id": "graphics.color-transforms",
+      "revision": "1.0.0",
+      "operators": [
+        "color.invert@1"
+      ]
+    }
+  ],
+  "baseline": "B030",
+  "matrixMatches": 48,
+  "frameMatches": 4,
+  "cacheKeyMatches": 4,
+  "extension": {
+    "operator": "color.invert@1",
+    "region": {
+      "x": -32,
+      "y": -16,
+      "width": 640,
+      "height": 384
+    },
+    "pixels": 245760,
+    "coldTasks": 7,
+    "warmReused": 7,
+    "maxChannelError": 0,
+    "sha256": "9bf2691952f1ae7d9d86c13af2a01e1a8771cdce2daeda07ae6e1f1276e9f28d"
+  },
+  "gpuValidated": false,
+  "nativeValidated": false,
+  "uiValidated": false
+}

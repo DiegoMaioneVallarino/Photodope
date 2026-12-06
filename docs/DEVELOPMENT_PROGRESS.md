@@ -379,3 +379,14 @@ Status: persistent CPU frame cache and post-render proxies delivered; native acc
 - [ ] Reduced-scale graph evaluation, dependency-minimal disk invalidation, compression, concurrent writer support, GPU graph chaining/full-frame evaluation, native compilation and hardware, full Vite build, browser regression, lockfiles, remote CI and local acceptance pending. UI unchanged except version/build label.
 
 Acceptance: `npm run gate:graph`, `npm run demo:frame-cache`; see `ARCHITECTURE_B030.md`. Next B031 — Shared Operator Packages.
+
+
+## v0.31.0 — B031 / 216
+
+Status: static shared CPU operator library delivered; native acceptance open. 31 / 216 = 14.35% planned builds delivered; phase 3: 7 / 12 (58.33%).
+
+- [x] Host-owned immutable operator package library, four default logical packages / six compatible CPU operators, optional fifth package / seventh operator, explicit profile CLI and independent image package session.
+- [x] 27 new Node tests, 657 cumulative Node tests, 26 Python schema cases, strict reference TS, 33-package/51-source boundary scan, 23 neutral/31 CLI closure, recovery, B024 conformance, B028 ABI model and B030 cache demo passed. 48 ROI digests, four frame digests and four cache keys match actual B030. Invert: 245760 pixels, zero observed channel error, seven warm reused tasks. Combined gate timed out; remaining checks rerun separately and passed.
+- [ ] Dynamic/sandboxed plugins, arbitrary-package persistent caching, GPU graph chaining and native package registration, Cargo (unavailable), Vite, browser regression, lockfiles, remote CI and Windows/user acceptance pending. UI unchanged except version label.
+
+Acceptance: `npm run gate:graph`, `npm run demo:operator-library`; see `ARCHITECTURE_B031.md`. Next B032 — Component Runtime & Typed Slots.

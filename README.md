@@ -1,6 +1,6 @@
-# Photodope v0.30.0 — Proxy & Disk Frame Cache
+# Photodope v0.31.0 — Shared Operator Packages
 
-B030 / 216 · Shared Graphics Runtime · persistent CPU frame cache and post-render proxies passed; native acceptance pending.
+B031 / 216 · Shared Graphics Runtime · static shared CPU operator library passed; native acceptance pending.
 
 ## Update
 
@@ -144,4 +144,16 @@ npm run headless -- render-cpu-cached-sequence fixtures/full-frame-graph-v1.json
 npm run headless -- render-cpu-cached-sequence fixtures/full-frame-graph-v1.json fixtures/full-frame-sequence-v1.json .frame-cache 2 preview-output-warm
 ```
 
-Use a dedicated disposable cache directory and new output directories. Factor 1 = original, 2 = half dimensions, 4 = quarter dimensions. Proxies are post-render reductions, not lower-resolution graph evaluation. Cache records are keyed by canonical content and exact request, verified on read, bounded by logical disk budget and evicted by LRU. One cooperating owner at a time. A crash may leave a lock; inspect before removing it. See `docs/ARCHITECTURE_B030.md` and `docs/validation/B030-frame-cache-report.json`. No new third-party dependencies or UI changes except the version label. Next B031 — Shared Operator Packages.
+Use a dedicated disposable cache directory and new output directories. Factor 1 = original, 2 = half dimensions, 4 = quarter dimensions. Proxies are post-render reductions, not lower-resolution graph evaluation. Cache records are keyed by canonical content and exact request, verified on read, bounded by logical disk budget and evicted by LRU. One cooperating owner at a time. A crash may leave a lock; inspect before removing it. See `docs/ARCHITECTURE_B030.md` and `docs/validation/B030-frame-cache-report.json`. No new third-party dependencies or UI changes except the version label. B031 preserves the fixed reference cache identity.
+
+
+## Shared operator packages (B031)
+
+```cmd
+npm run headless -- list-operators reference
+npm run headless -- list-operators extended
+npm run headless -- render-cpu-packages extended fixtures/operator-package-graph-v1.json fixtures/operator-package-request-v1.json inverted.png
+npm run demo:operator-library
+```
+
+The default six CPU operators are now composed from four versioned logical packages. The extended profile adds `color.invert@1` without editing the kernel. Host-selected static packages only, pure synchronous CPU evaluation; no dynamic loading, GPU dispatch or arbitrary-package persistent cache. Existing CPU sessions remain compatible. 48 B030 ROI digests, four frame digests and four cache keys matched. See `docs/ARCHITECTURE_B031.md` and `docs/validation/B031-operator-library-report.json`. Next B032 — Component Runtime & Typed Slots.
