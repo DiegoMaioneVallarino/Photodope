@@ -1,0 +1,11 @@
+[package]
+name = "graphics-gpu-device"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+wgpu = "=0.19.4"
+pollster = "=0.3.0"
+serde = { version = "1", features = ["derive"] }

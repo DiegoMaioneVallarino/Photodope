@@ -95,3 +95,12 @@ npm run --silent conformance:graph
 ```
 
 The reproducible 48-case matrix compares the optimized CPU pipeline with an independent direct per-pixel oracle for the fixed six-node fixture, including ROI, tiles, scheduled execution, animated samples, cache reuse and incremental edits. 53 new tests; 440 cumulative Node tests and 26 optional Python structural cases passed. Observed maximum absolute channel error 0 (tolerance 2e-6). `tsconfig.reference.json` checks the non-UI reference packages strictly. CI is configured to run the gate before the frontend build. The recorded report is `docs/validation/B024-reference-report.json`; scope and limitations are in `docs/ARCHITECTURE_B024.md`. This is a reference-level gate, not native/GPU or full platform acceptance. No new runtime dependencies or UI changes beyond version labels.
+
+### B025 — Native GPU device negotiation candidate
+
+```cmd
+cargo run -p graphics-native-probe -- --gpu-json > gpu-probe.json && ^
+npm run inspect:gpu -- gpu-probe.json
+```
+
+The new product-neutral `graphics-gpu-device` Rust crate targets wgpu 0.19.4 and provides native adapter enumeration, capability preflight, device request fallback and a live device/queue session. The TypeScript `@graphics/gpu-device` package validates versioned diagnostic snapshots. Test the parser without hardware with `npm run inspect:gpu -- fixtures/gpu-probe-synthetic-v1.json`. A report never enables GPU execution; the existing CPU renderer remains active. Native compilation/device creation is unverified because Cargo is unavailable here. See `docs/ARCHITECTURE_B025.md` for provisional limits and acceptance steps. 465 cumulative Node tests and 26 optional Python cases passed; full native/platform acceptance remains pending.

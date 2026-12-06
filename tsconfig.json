@@ -47,6 +47,7 @@
     "kernel/spatial-domain/src",
     "kernel/temporal-domain/src",
     "operators/cpu-reference/src",
-    "kernel/evaluation-scheduler/src"
+    "kernel/evaluation-scheduler/src",
+    "kernel/gpu-device/src"
   ]
 }

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "status": "device-created",
+  "adapters": [
+    {
+      "index": 0,
+      "name": "Synthetic integrated adapter",
+      "backend": "vulkan",
+      "deviceType": "integrated",
+      "vendorId": 0,
+      "deviceId": 0,
+      "limits": {
+        "maxTextureDimension2d": 2048,
+        "maxBufferSize": 8388608,
+        "maxStorageBufferBindingSize": 8388608,
+        "maxStorageBuffersPerShaderStage": 4,
+        "maxComputeInvocationsPerWorkgroup": 64,
+        "maxComputeWorkgroupSizeX": 8,
+        "maxComputeWorkgroupSizeY": 8,
+        "maxComputeWorkgroupsPerDimension": 128
+      },
+      "compute": true,
+      "rgba32floatStorage": true,
+      "baselineLimits": true,
+      "state": "device-created",
+      "error": null
+    },
+    {
+      "index": 1,
+      "name": "Synthetic discrete adapter",
+      "backend": "vulkan",
+      "deviceType": "discrete",
+      "vendorId": 0,
+      "deviceId": 0,
+      "limits": {
+        "maxTextureDimension2d": 2048,
+        "maxBufferSize": 8388608,
+        "maxStorageBufferBindingSize": 8388608,
+        "maxStorageBuffersPerShaderStage": 4,
+        "maxComputeInvocationsPerWorkgroup": 64,
+        "maxComputeWorkgroupSizeX": 8,
+        "maxComputeWorkgroupSizeY": 8,
+        "maxComputeWorkgroupsPerDimension": 128
+      },
+      "compute": true,
+      "rgba32floatStorage": true,
+      "baselineLimits": true,
+      "state": "request-failed",
+      "error": "Synthetic device request failure"
+    },
+    {
+      "index": 2,
+      "name": "Synthetic software adapter",
+      "backend": "vulkan",
+      "deviceType": "cpu",
+      "vendorId": 0,
+      "deviceId": 0,
+      "limits": {
+        "maxTextureDimension2d": 2048,
+        "maxBufferSize": 8388608,
+        "maxStorageBufferBindingSize": 8388608,
+        "maxStorageBuffersPerShaderStage": 4,
+        "maxComputeInvocationsPerWorkgroup": 64,
+        "maxComputeWorkgroupSizeX": 8,
+        "maxComputeWorkgroupSizeY": 8,
+        "maxComputeWorkgroupsPerDimension": 128
+      },
+      "compute": true,
+      "rgba32floatStorage": true,
+      "baselineLimits": true,
+      "state": "ineligible",
+      "error": null
+    }
+  ],
+  "selected": 0,
+  "deviceLimits": {
+    "maxTextureDimension2d": 2048,
+    "maxBufferSize": 8388608,
+    "maxStorageBufferBindingSize": 8388608,
+    "maxStorageBuffersPerShaderStage": 4,
+    "maxComputeInvocationsPerWorkgroup": 64,
+    "maxComputeWorkgroupSizeX": 8,
+    "maxComputeWorkgroupSizeY": 8,
+    "maxComputeWorkgroupsPerDimension": 128
+  },
+  "truncated": false
+}

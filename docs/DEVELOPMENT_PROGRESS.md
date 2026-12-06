@@ -316,3 +316,14 @@ Status: cumulative reference conformance candidate delivered; local acceptance d
 - [ ] Native/GPU conformance, actual device negotiation, full npm install, Vite build, remote CI, lockfiles, Windows/user acceptance pending. The reference gate is bounded evidence, not a proof of all graph behavior.
 
 Acceptance: `npm install && npm run gate:graph && npm run build`; see `ARCHITECTURE_B024.md` and `validation/B024-reference-report.json`. Next B025 — GPU Device & Capability Negotiation (Phase 3).
+
+## v0.25.0 — B025 / 216
+
+Status: cumulative GPU negotiation candidate delivered; native acceptance open. 25 / 216 = 11.57% planned builds delivered, not feature completion. Phase 3: 1 / 12 (8.33% delivered).
+
+- [x] Native source candidate for wgpu adapter enumeration, baseline checks, device request fallback, session handles and versioned diagnostic report. Rust compilation and actual device creation **not verified**.
+- [x] TypeScript report validation and bounded CLI inspector; synthetic ready/unavailable fixtures; no GPU backend registration or UI changes beyond version labels.
+- [x] 25 new Node tests, 465 cumulative Node tests, 26 optional Python cases, strict reference TypeScript, 24-package/41-file boundary scan, 16 neutral/23 CLI import closure, recovery and 48-case CPU conformance passed. CI native probe command added but not executed.
+- [ ] Cargo resolution, native tests, actual GPU/driver acceptance, format/shader conformance, device-loss handling, surface integration, lockfiles, full Vite build, browser regression and Windows/user acceptance pending.
+
+Acceptance: `cargo test --workspace`, `node scripts/check-native.mjs`, native `--gpu-json` probe and `npm run inspect:gpu -- gpu-probe.json`; see `ARCHITECTURE_B025.md`. Next B026 — GPU Surface & Presentation.

@@ -28,3 +28,4 @@ jobs:
       - run: node scripts/check-native.mjs
       - run: cargo test --workspace
       - run: cargo run -p graphics-native-probe
+      - run: cargo run -p graphics-native-probe -- --gpu-json

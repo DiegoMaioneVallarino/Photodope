@@ -8,3 +8,5 @@ publish = false
 [dependencies]
 graphics-kernel.workspace = true
 graphics-operators.workspace = true
+graphics-gpu-device.workspace = true
+serde_json = "1"
