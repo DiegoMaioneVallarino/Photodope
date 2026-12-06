@@ -1,8 +1,9 @@
 import { useReducer } from 'react';
-import type { PreviewDocument, Workspace, Tool } from '../core/contracts';
-export const initialDocument: PreviewDocument = {selected:'ribbon', size:128,flow:72,blend:'Add',shader:true,pressure:100,tilt:72,turbulence:46,detail:63,layers:[{id:'ribbon',name:'Flow Ribbon',kind:'Component · Shader',visible:true,hue:0},{id:'swirl',name:'Particle Swirl',kind:'Parametric · Noise',visible:true,hue:40},{id:'strokes',name:'Paint Strokes',kind:'Shader · Aurora',visible:true,hue:95},{id:'base',name:'Base',kind:'Image · Texture',visible:true,hue:180}]};
-export interface State { workspace:Workspace; tool:Tool; doc:PreviewDocument; past:PreviewDocument[]; future:PreviewDocument[]; zoom:number; hints:boolean }
-export type Action = {type:'workspace';value:Workspace}|{type:'tool';value:Tool}|{type:'patch';value:Partial<PreviewDocument>}|{type:'undo'|'redo'|'hints'}|{type:'zoom';value:number};
-export const initialState:State={workspace:'canvas',tool:'Brush',doc:initialDocument,past:[],future:[],zoom:100,hints:true};
-export function reducer(s:State,a:Action):State {switch(a.type){case 'workspace':return {...s,workspace:a.value};case 'tool':return {...s,tool:a.value,workspace:a.value==='Components'||a.value==='Parametric'?'components':'canvas'};case 'patch':return {...s,doc:{...s.doc,...a.value},past:[...s.past.slice(-79),s.doc],future:[]};case 'undo':return s.past.length?{...s,doc:s.past[s.past.length-1],past:s.past.slice(0,-1),future:[s.doc,...s.future]}:s;case 'redo':return s.future.length?{...s,doc:s.future[0],future:s.future.slice(1),past:[...s.past,s.doc]}:s;case 'zoom':return {...s,zoom:Math.max(25,Math.min(200,a.value))};case 'hints':return {...s,hints:!s.hints};}}
-export function useWorkspace(){return useReducer(reducer,initialState)}
+import type { Invocation } from '@graphics/action-registry';
+import { registry } from '../core/actions';
+import { initialState } from '../core/preview-state';
+import type { State } from '../core/preview-state';
+export type { State } from '../core/preview-state';
+export type Action=Invocation;
+export function reducer(s:State,a:Action):State {const result=registry.execute(s,a);return result.ok?result.value:s;}
+export function useWorkspace(){return useReducer(reducer,initialState);}

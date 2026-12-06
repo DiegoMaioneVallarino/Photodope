@@ -27,6 +27,7 @@
     "src",
     "products/photodope/desktop/src",
     "shared/flowfeel/src",
-    "integration/engine-bridge/src"
+    "integration/engine-bridge/src",
+    "shared/action-registry/src"
   ]
 }

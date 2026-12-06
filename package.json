@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,12 +11,13 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run check:boundaries"
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries",
+    "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.2.0"
+    "@photodope/desktop": "0.3.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
@@ -27,6 +28,7 @@
   },
   "workspaces": [
     "shared/flowfeel",
+    "shared/action-registry",
     "integration/engine-bridge",
     "products/photodope/desktop"
   ]

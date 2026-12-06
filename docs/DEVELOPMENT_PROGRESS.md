@@ -44,3 +44,17 @@ Status: candidate delivered; user indicated continuation after B001, but target 
 Acceptance: run `npm install && npm test && npm run build`; verify all six workspaces and the v0.2.0 footer. If Rust is available, run `npm run check:native && cargo test --workspace && cargo run -p graphics-native-probe`. Record failures before declaring B002 fully accepted. The native probe must not import a product.
 
 Next: B003 — Universal Action Registry.
+
+## v0.3.0 — B003 / 216
+
+Status: candidate delivered; user explicitly requested continuing development and deferring local acceptance tests. 3 / 216 = 1.39% of planned builds delivered, not feature completion. B001/B002 target checks remain pending.
+
+- [x] Shared, product-neutral action registry with immutable descriptors, payload validation, registration checks and source metadata.
+- [x] 17 named preview actions; all existing shared reducer dispatch paths migrated. Ten existing palette entries generated from descriptors; undo/redo keyboard shortcuts use the registry.
+- [x] Pure preview state transitions, deterministic session-local layer IDs, bounded undo/redo and no arbitrary patch action exposed.
+- [x] 10 action tests and 7 inherited boundary tests passed; actual import scan passed (5 packages, 21 files).
+- [x] Strict TypeScript check of registry and product action/state modules; offline transpilation of 15 modules and Chromium smoke test with React 18.2.
+- [ ] Full npm installation, React 19/Vite build, native compilation, CI and user acceptance on target hardware (deferred).
+- [ ] Persistent operations, actor identity, remote API, native execution, real rendering and gesture/macro adapters (later builds).
+
+Acceptance: run `npm install && npm test && npm run build`, then exercise navigation, palette, parameters, layer creation/visibility/selection and undo/redo. Compare visual shell to B002. Keep earlier acceptance checklist and pending native checks. Next B004 — Public API Schema & Type Contracts.
