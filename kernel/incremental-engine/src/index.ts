@@ -8,11 +8,13 @@ import type {Rect,Domain,Request,OperatorContract,Sample} from '@graphics/operat
 import type {OperatorSignature} from '@graphics/graph-ir';
 import {Rational,domain,sameDomain} from '@graphics/kernel-time';
 import type {TimeDomain,RationalWire} from '@graphics/kernel-time';
+import {assertSchedule} from '@graphics/evaluation-scheduler';
+import type {ExecutionSchedule,BackendRoute} from '@graphics/evaluation-scheduler';
 export const INCREMENTAL_LIMITS=Object.freeze({resultBytes:8*1024*1024,cacheBytes:64*1024*1024,metadataBytes:16*1024*1024,inputBytes:64*1024*1024});
 export type EvaluationInput=Readonly<{port:string;requested:Request;produced:Request;bytes:Uint8Array}>;
-export type EvaluationTask=Readonly<{document:string;domain:Domain;node:string;port:string;plan:PlanTask['plan'];contract:OperatorContract;signature:OperatorSignature;inputs:readonly EvaluationInput[]}>;
+export type EvaluationTask=Readonly<{document:string;domain:Domain;node:string;port:string;plan:PlanTask['plan'];contract:OperatorContract;signature:OperatorSignature;inputs:readonly EvaluationInput[];backend?:BackendRoute}>;
 export type ArtifactEvaluator=(task:EvaluationTask)=>Uint8Array;
-export type TaskTrace=Readonly<{task:number;node:string;port:string;status:'evaluated'|'reused';reason:'new-request'|'local-change'|'dependency-change'|'unchanged';bytes:number}>;
+export type TaskTrace=Readonly<{task:number;node:string;port:string;status:'evaluated'|'reused';reason:'new-request'|'local-change'|'dependency-change'|'unchanged';bytes:number;backend?:BackendRoute}>;
 export type EvaluationResult=Readonly<{generation:number;root:Uint8Array;produced:Request;requested:Request;trace:readonly TaskTrace[];statistics:Readonly<{evaluated:number;reused:number;retainedBytes:number;estimatedKeyBytes:number;evicted?:number}>}>;
 export class EvaluationError extends Error {
   readonly code:'UNSUPPORTED'|'LIMIT'|'INVALID_RESULT'|'BUSY';
@@ -77,9 +79,10 @@ export class IncrementalEngine {
   }
   get generation(){return this.#generation;}
   reset(){if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');this.#entries.clear();this.#scope='';this.#document='';}
-  run(plan:DependencyPlan):EvaluationResult {
+  run(plan:DependencyPlan,schedule?:ExecutionSchedule):EvaluationResult {
     if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');
     const {domain,catalog}=planContext(plan);
+    if(schedule)assertSchedule(plan,schedule);
     // Do not execute any task when the plan contains effects or stateful operators.
     if(plan.tasks.some(t=>t.plan.determinism!=='pure'))throw new EvaluationError('UNSUPPORTED','only pure operators are supported');
     if(this.#generation>=Number.MAX_SAFE_INTEGER)throw new EvaluationError('LIMIT','generation limit');
@@ -89,8 +92,9 @@ export class IncrementalEngine {
       const next=new Map<string,Entry>(),ordered:Entry[]=[],trace:TaskTrace[]=[];
       const definitions=new Map<string,{key:string;contract:OperatorContract;signature:OperatorSignature}>();
       let token=this.#token,retainedBytes=0,estimatedKeyBytes=scope.length*2,evaluated=0,reused=0;
-      for(const t of plan.tasks){
-        const key=identity(t),local=JSON.stringify(t.plan),opKey=JSON.stringify(t.plan.operator);
+      for(const step of schedule?.order??plan.tasks.map(t=>({task:t.id,backend:undefined}))){
+        const t=plan.tasks[step.task],backend=step.backend;
+        const key=identity(t),local=backend?JSON.stringify([t.plan,backend]):JSON.stringify(t.plan),opKey=JSON.stringify(t.plan.operator);
         let def=definitions.get(opKey);
         if(!def){const {id,version}=t.plan.operator,contract=catalog.get(id,version),signature=catalog.signature(id,version);def={key:JSON.stringify([contract,signature]),contract,signature};definitions.set(opKey,def);}
         const dependencies=t.dependencies.map(d=>ordered[d.sourceTask].token);
@@ -107,7 +111,7 @@ export class IncrementalEngine {
           const inputBytes=t.dependencies.reduce((sum,d)=>sum+ordered[d.sourceTask].bytes.byteLength,0);
           if(inputBytes>INCREMENTAL_LIMITS.inputBytes)throw new EvaluationError('LIMIT','input copy budget exceeded');
           const inputs=Object.freeze(t.dependencies.map(d=>Object.freeze({port:d.input,requested:d.requested,produced:plan.tasks[d.sourceTask].plan.request,bytes:ordered[d.sourceTask].bytes.slice()})));
-          const result=this.#evaluate(Object.freeze({document:plan.document,domain,node:t.node,port:t.port,plan:t.plan,contract:def.contract,signature:def.signature,inputs}));
+          const result=this.#evaluate(Object.freeze({document:plan.document,domain,node:t.node,port:t.port,plan:t.plan,contract:def.contract,signature:def.signature,inputs,...(backend?{backend}: {})}));
           if(!(result instanceof Uint8Array))throw new EvaluationError('INVALID_RESULT','evaluator must return Uint8Array');
           if(result.byteLength>INCREMENTAL_LIMITS.resultBytes||retainedBytes+result.byteLength>this.#budget)throw new EvaluationError('LIMIT','artifact budget exceeded');
           // Uint8Array.from also detaches Node Buffer views from host memory.
@@ -115,8 +119,8 @@ export class IncrementalEngine {
         }
         retainedBytes+=entry.bytes.byteLength;
         if(retainedBytes>this.#budget)throw new EvaluationError('LIMIT','retained artifact budget exceeded');
-        next.set(key,entry);ordered.push(entry);
-        trace.push(Object.freeze({task:t.id,node:t.node,port:t.port,status:reason==='unchanged'?'reused':'evaluated',reason,bytes:entry.bytes.byteLength}));
+        next.set(key,entry);ordered[t.id]=entry;
+        trace.push(Object.freeze({task:t.id,node:t.node,port:t.port,status:reason==='unchanged'?'reused':'evaluated',reason,bytes:entry.bytes.byteLength,...(backend?{backend}: {})}));
       }
       // Current DAG must fit in full. Keep newest older requests only within remaining budgets.
       // Old entries with evicted dependencies cannot falsely hit: recomputed tokens never repeat.

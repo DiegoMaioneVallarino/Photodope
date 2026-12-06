@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', gpuRendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -124,5 +124,25 @@ export class CpuSpatialSession {
       tiles.push(Object.freeze({column:tile.column,row:tile.row,region:tile.region,crop:c,trace:result.trace,statistics:result.statistics}));
     }
     return Object.freeze({root,region,pixelFormat:PIXEL_FORMAT,tiles:Object.freeze(tiles),coverage,statistics:Object.freeze({evaluated,reused,evicted,retainedBytes:this.cache.bytes,entries:this.cache.entries})});
+  }
+}
+
+/** B023: actual scheduled CPU dispatch; GPU is not registered in this host. */
+import {BackendCatalog,scheduleEvaluation} from '@graphics/evaluation-scheduler';
+import type {ScheduleOptions} from '@graphics/evaluation-scheduler';
+const cpuBackends=new BackendCatalog([{id:'cpu-reference',revision:'1',kind:'cpu',operators:CPU_OPERATORS,modes:['tile'],maxTaskBytes:64*1024*1024}]);
+export class CpuScheduledSession {
+  readonly #engine=new IncrementalEngine(task=>{
+    if(task.backend?.id!=='cpu-reference'||task.backend.revision!=='1'||task.backend.kind!=='cpu')throw new Error('unregistered execution backend');
+    return evaluateCpu(task);
+  },{retention:'spatial'});
+  get cache(){return this.#engine.cache;}
+  reset(){this.#engine.reset();}
+  invalidateRegion(change:DirtyRegion){return this.#engine.invalidateRegion(change);}
+  invalidateTimeRange(change:DirtyTimeRange){return this.#engine.invalidateTimeRange(change);}
+  render(text:string,requestText:string,options:ScheduleOptions={},data:unknown={}) {
+    const plan=planGraphDependencies(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,requestText,data);
+    const schedule=scheduleEvaluation(plan,cpuBackends,options),result=this.#engine.run(plan,schedule);
+    return Object.freeze({...result,schedule,pixelFormat:PIXEL_FORMAT,region:result.produced.region});
   }
 }

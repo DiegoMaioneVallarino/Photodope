@@ -293,3 +293,15 @@ Status: cumulative temporal cache candidate delivered; local acceptance deferred
 - [ ] Analytical dirty-range inference, temporal index, atomic multi-root execution, disk/GPU caches, real raster edit integration, full npm install, Vite build, Rust/native conformance, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run demo:temporal-cache && npm run build`; see `ARCHITECTURE_B022.md`. Next B023 — Hybrid Evaluation Scheduler.
+
+
+## v0.23.0 — B023 / 216
+
+Status: cumulative hybrid scheduler candidate delivered; local acceptance deferred. 23 / 216 = 10.65% planned builds delivered, not feature completion. Phase 2: 11 / 12 (91.67%).
+
+- [x] Neutral backend catalog, exact version/mode/contract eligibility, selection-time fallback, critical-depth ready ordering, BigInt declared memory preflight, immutable in-process schedule provenance.
+- [x] Scheduled incremental execution, backend identity in cache fingerprints, atomic failure semantics, real CPU host and scheduled PNG CLI. Demo: 6/0, 0/6, 2/4 evaluated/reused tasks; byte-identical to reference CPU. Declared peak 37.5 MiB, not measured RAM.
+- [x] 24 new Node tests, 387 cumulative Node tests, 26 Python structural cases, 23-package/40-file boundary scan, 16 neutral/23 CLI module closure, targeted strict TS, schema drift check, recovery and scheduler demos passed. UI unchanged except version labels; no new browser run.
+- [ ] Actual GPU backend, transfer/resource reservation, async/parallel scheduling, cancellation, atomic multi-root execution, full npm install, Vite build, Rust/native conformance, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run demo:scheduler && npm run build`; see `ARCHITECTURE_B023.md`. Next B024 — Graph Conformance & Evaluation Gate.

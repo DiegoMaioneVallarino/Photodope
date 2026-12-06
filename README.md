@@ -1,6 +1,6 @@
-# Photodope v0.22.0 — Temporal Cache & Invalidation
+# Photodope v0.23.0 — Hybrid Evaluation Scheduler
 
-B022 / 216 · Spatiotemporal Graph · temporal cache and invalidation candidate; full platform acceptance pending.
+B023 / 216 · Spatiotemporal Graph · hybrid scheduler candidate; full platform acceptance pending.
 
 ## Update
 
@@ -76,3 +76,12 @@ npm run demo:temporal-cache
 ## Validation
 
 363 Node tests (21 new), 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module import closure, targeted strict TypeScript, temporal cache demo and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+
+### B023 — Scheduled CPU rendering
+
+```cmd
+npm run demo:scheduler
+npm run headless -- render-cpu-scheduled fixtures/cpu-graph-v1.json fixtures/cpu-request-v1.json scheduled.png
+```
+
+`BackendCatalog` and `scheduleEvaluation` preflight exact operator versions, execution modes, backend capabilities and declared memory budgets. Ready tasks are prioritized by critical dependency depth, with deterministic task-ID tie breaks. `IncrementalEngine.run(plan,schedule)` routes tasks through the trusted evaluator and fingerprints the backend revision in cache identity. `CpuScheduledSession` executes the actual CPU reference backend; no GPU backend is registered. The demo produces identical pixels to the legacy reference, with 6/0, 0/6 and 2/4 evaluated/reused tasks. Default declared budget 128 MiB, CPU per-task declared budget 64 MiB; estimates are not physical memory reservations. Sequential single-region execution only. See `docs/ARCHITECTURE_B023.md`.

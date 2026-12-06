@@ -46,6 +46,7 @@
     "kernel/incremental-engine/src",
     "kernel/spatial-domain/src",
     "kernel/temporal-domain/src",
-    "operators/cpu-reference/src"
+    "operators/cpu-reference/src",
+    "kernel/evaluation-scheduler/src"
   ]
 }
