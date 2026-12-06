@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {CanvasSurfaceSession,canvasDemoGraph} from '@photodope/desktop/canvas-surface';
+import {SharedRenderSession} from '@graphics/headless';
+import {toSrgb8} from '@graphics/pixel-core';
+const surface=new CanvasSurfaceSession(),cold=surface.renderDemo(),warm=surface.renderDemo(),{graph,request}=canvasDemoGraph();
+const fixture=JSON.parse(readFileSync(new URL('../fixtures/canvas-surface-exchange-v1.json',import.meta.url),'utf8'));assert.deepEqual(fixture.params.graph,JSON.parse(graph));assert.deepEqual(fixture.params.request,JSON.parse(request));
+const headless=new SharedRenderSession().render(graph,request);assert.deepEqual(cold.rgba,toSrgb8(headless.root,headless.region));assert.deepEqual(cold.rgba,warm.rgba);assert.equal(warm.statistics.evaluated,0);
+console.log(JSON.stringify({build:'B037',status:'pass',scope:'CPU canvas presentation',region:cold.region,format:cold.format,pixels:cold.region.width*cold.region.height,displayBytes:cold.rgba.length,sha256:createHash('sha256').update(cold.rgba).digest('hex'),cold:cold.statistics,warm:warm.statistics,headlessByteEqual:true},null,2));

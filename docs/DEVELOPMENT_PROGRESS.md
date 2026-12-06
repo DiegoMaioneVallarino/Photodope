@@ -445,3 +445,14 @@ Status: CPU cross-product exchange and user-authorized branding delivered. 36 / 
 - [ ] Official React 19/Vite build, native Cargo/GPU, physical pen, transport, production UI integration, performance and user acceptance pending.
 
 Acceptance: `npm run gate:runtime`; see `ARCHITECTURE_B036.md`. Next B037 — Canvas & Workspace.
+
+
+## v0.37.0 — B037 / 216
+
+Status: live CPU canvas surface delivered. 37 / 216 = 17.13% planned builds delivered; phase 4: 1 / 8 (12.5%).
+
+- [x] Product-owned surface adapter, detached sRGB8 pixel presentation, fixed semantic graph demo, reference/live toggle in existing label, CSS-only zoom and explicit render errors. No layout or branding changes.
+- [x] 15 new Node tests, 798 cumulative passed, 26 Python schema cases, strict reference TS, 36-package/61-source boundaries, headless closure, schema drift, recovery, B024 conformance and B036 cross-product demo passed. Cold 22 evaluated, warm 22 reused, 61,440 pixels match headless and CLI PNG. Auxiliary Chromium/React 18.2 smoke passed: browser backing pixels match CLI PNG, zoom 150% preserves bytes, toggle round trip, workspace navigation and backdrop blur.
+- [ ] Live graph is fixed/read-only; preview controls not connected, no viewport pan or coordinate transform, no native pixel zoom, no persistent mode or document, official Vite/React 19 build and route smoke, native Cargo/GPU, physical pen, performance and local acceptance pending.
+
+Acceptance: `npm run gate:runtime`, `npm run demo:canvas-surface`; see `ARCHITECTURE_B037.md`. Next B038 — viewport coordinates and navigation.

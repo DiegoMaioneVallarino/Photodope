@@ -8,3 +8,6 @@
 .dock,.shader-hud,.graph-panel{background:var(--glass-blue)}
 .component-hud,.gesture-hud{background:var(--glass)}
 @supports not (backdrop-filter:blur(1px)){.inspector .properties,.lab-column>.panel:first-child,.context-params{background:#5b6069}.dock,.shader-hud,.graph-panel{background:#142e4e}}
+
+/* B037: actual graph presentation; reference artwork and panel layout unchanged. */
+.live-graph-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center;transition:transform .2s;pointer-events:none}.surface-mode{z-index:4;cursor:pointer;border:1px solid #83bfff35;max-width:90%;text-align:left}.surface-mode:hover,.surface-mode:focus-visible{border-color:#83bfff;box-shadow:0 0 12px #398de855}.surface-mode span{overflow-wrap:anywhere}

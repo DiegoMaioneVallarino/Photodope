@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.36.0",
+  "version": "0.37.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame && npm run test:frame-cache && npm run test:operator-library && npm run test:component-runtime && npm run test:component-instances && npm run test:paint-host && npm run test:motion-host && npm run test:cross-product",
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame && npm run test:frame-cache && npm run test:operator-library && npm run test:component-runtime && npm run test:component-instances && npm run test:paint-host && npm run test:motion-host && npm run test:cross-product && npm run test:canvas-surface",
     "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs",
     "schema:generate": "node --experimental-strip-types scripts/generate-contracts.mjs",
     "schema:check": "node --experimental-strip-types scripts/generate-contracts.mjs --check",
@@ -74,13 +74,15 @@
     "demo:motion-host": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/motion-host-demo.mjs",
     "test:cross-product": "node --experimental-strip-types --test tests/cross-product.test.mjs",
     "demo:cross-product": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/cross-product-demo.mjs",
-    "gate:runtime": "npm run gate:graph && npm run demo:cross-product"
+    "gate:runtime": "npm run gate:graph && npm run demo:cross-product",
+    "test:canvas-surface": "node --experimental-strip-types --test tests/canvas-surface.test.mjs",
+    "demo:canvas-surface": "node --experimental-strip-types scripts/canvas-surface-demo.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.36.0",
-    "@graphics/motion-host": "0.36.0"
+    "@photodope/desktop": "0.37.0",
+    "@graphics/motion-host": "0.37.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

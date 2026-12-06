@@ -1,0 +1,60 @@
+{
+  "build": "B037",
+  "status": "pass",
+  "scope": "CPU canvas presentation",
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 192
+  },
+  "format": "rgba8-srgb-straight",
+  "pixels": 61440,
+  "displayBytes": 245760,
+  "sha256": "51ba63de156ed0f27933d2b208939b48d8a2c6b5c3b56d8edd759daf4bf0640f",
+  "cold": {
+    "evaluated": 22,
+    "reused": 0,
+    "retainedBytes": 21626880,
+    "estimatedKeyBytes": 78158
+  },
+  "warm": {
+    "evaluated": 0,
+    "reused": 22,
+    "retainedBytes": 21626880,
+    "estimatedKeyBytes": 78158
+  },
+  "headlessByteEqual": true,
+  "node": {
+    "tests": 798,
+    "pass": 798,
+    "fail": 0
+  },
+  "pythonSchemaCases": 26,
+  "strictReferenceTypeScript": true,
+  "architecture": {
+    "packages": 36,
+    "sourceStyleFiles": 61,
+    "neutralClosureModules": 26,
+    "cliClosureModules": 34
+  },
+  "graphConformanceCases": 48,
+  "crossProductDemoPassed": true,
+  "browser": {
+    "status": "pass",
+    "react": "18.2.0",
+    "browser": "144.0.7559.96",
+    "scope": "auxiliary inline React mount, not Vite",
+    "referenceDefault": true,
+    "liveCanvasByteEqual": true,
+    "zoom150PixelEqual": true,
+    "modeRoundTrip": true,
+    "workspaceNavigation": true,
+    "backdropBlur": true,
+    "pageErrors": []
+  },
+  "cliPngByteEqual": true,
+  "officialViteValidated": false,
+  "nativeValidated": false,
+  "gpuValidated": false
+}

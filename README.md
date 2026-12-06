@@ -1,6 +1,6 @@
-# Photodope v0.36.0 — Cross-product Rendering & API Smoke Test
+# Photodope v0.37.0 — Canvas Surface
 
-B036 / 216 · Shared Graphics Runtime · local CPU cross-product exchange and graphite/deep-blue branding delivered; native acceptance pending.
+B037 / 216 · Canvas & Workspace · opt-in live CPU graph presentation in the existing Canvas workspace; native acceptance pending.
 
 ## Update
 
@@ -206,3 +206,15 @@ npm run headless -- render-exchange fixtures/shared-render-motion-v1.json new-mo
 ```
 
 Both product hosts and the neutral API share the fixed `studio` CPU profile. JSON exchange v1 returns metadata and detached pixel bytes in-process; the CLI writes an exclusive PNG. No network transport or arbitrary plugin execution. Graphite/silver/deep-blue glass and pointer-reactive blue controls are applied without changing workspace layout or artwork. See `docs/ARCHITECTURE_B036.md` and `docs/validation/B036-cross-product-report.json`. Phase 3 delivery complete; official Vite, native GPU and user acceptance remain pending. Next B037 — Canvas & Workspace.
+
+## Canvas surface (B037)
+
+In the existing Canvas workspace, click the `STATIC ARTWORK · UI PREVIEW` label to switch to `LIVE GRAPH · CPU · 320 × 192`. Click again to restore the reference artwork. The graph is a fixed three-stroke test composition, not the Aurora Flow preview document. The inspector, layer list and shader controls remain preview-only. Zoom is relative to the contained image, not native pixel magnification. Leaving Canvas resets the mode to reference.
+
+```cmd
+npm run test:canvas-surface
+npm run demo:canvas-surface
+npm run headless -- render-exchange fixtures/canvas-surface-exchange-v1.json new-canvas.png
+```
+
+The CPU surface presents detached RGBA8 sRGB pixels with native backing dimensions and CSS-only zoom. See `docs/ARCHITECTURE_B037.md` and `docs/validation/B037-canvas-surface-report.json`. Next B038 — viewport coordinates and navigation.

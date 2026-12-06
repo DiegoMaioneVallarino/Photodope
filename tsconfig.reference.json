@@ -10,7 +10,8 @@
     "integration/**/src/**/*.ts",
     "schemas/photodope/v1/actions.generated.ts",
     "products/photodope/desktop/src/core/paint-host.ts",
-    "products/before-effects/motion-host/src/core.ts"
+    "products/before-effects/motion-host/src/core.ts",
+    "products/photodope/desktop/src/core/canvas-surface.ts"
   ],
   "exclude": [
     "shared/flowfeel",

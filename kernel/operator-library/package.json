@@ -1,14 +1,14 @@
 {
   "name": "@graphics/operator-library",
-  "version": "0.36.0",
+  "version": "0.37.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/graph-ir": "0.36.0",
-    "@graphics/operator-contracts": "0.36.0",
-    "@graphics/incremental-engine": "0.36.0"
+    "@graphics/graph-ir": "0.37.0",
+    "@graphics/operator-contracts": "0.37.0",
+    "@graphics/incremental-engine": "0.37.0"
   }
 }

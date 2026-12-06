@@ -1,1 +1,1 @@
-{"name":"@graphics/gpu-resources","version":"0.36.0","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@graphics/gpu-device":"0.36.0"}}
+{"name":"@graphics/gpu-resources","version":"0.37.0","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@graphics/gpu-device":"0.37.0"}}
