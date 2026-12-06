@@ -236,3 +236,14 @@ Status: cumulative reference candidate delivered; local acceptance deferred. 17 
 - [ ] Actual pixel evaluation, resource loading and verification by renderer, multi-generation/region cache, asynchronous scheduler, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; see `ARCHITECTURE_B017.md`. Next B018 — Spatial ROI & Tile Domains.
+
+## v0.18.0 — B018 / 216
+
+Status: cumulative reference candidate delivered; local acceptance deferred. 18 / 216 = 8.33% planned builds delivered, not feature completion. Phase 2: 6 / 12 (50%).
+
+- [x] Neutral spatial domain with half-open regions, zero-anchored tile grid, negative coordinates, exact ROI coverage, boundary clipping, immutable tile descriptors and bounded enumeration.
+- [x] Multi-root dependency batch with global budgets, exact deduplication, frame promotion and per-tile crop mapping; legacy single-root incremental provenance preserved. `plan-tiles` CLI and capabilities report. No batch execution or rendering.
+- [x] 21 new Node tests (including 300 generated rectangle cases), 277 cumulative Node tests, 26 Python structural cases, 20-package/37-file boundary scan, 13 neutral/20 CLI import closure, targeted strict TS, schema drift check, recovery and incremental demos passed. UI unchanged except version labels; no new browser run.
+- [ ] Arbitrary scales, pixel execution, batch scheduler, spatial cache, overlapping-region reuse, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; see `ARCHITECTURE_B018.md`. Next B019 — Temporal ROI & Frame Requests.

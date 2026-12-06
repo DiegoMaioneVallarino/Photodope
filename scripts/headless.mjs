@@ -1,13 +1,13 @@
 /** Node CLI composition root. No automatic file writes or operator execution. */
 import { open, stat as statPath } from 'node:fs/promises';
 import { constants } from 'node:fs';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B017)
+const usage = `Graphics Platform headless (B018)
   capabilities
   validate <graph.json>
   compile-ir <graph.json> <signatures.json>
@@ -15,6 +15,7 @@ const usage = `Graphics Platform headless (B017)
   compile-compatible <graph.json> <signatures.json>
   plan-operator <graph.json> <signatures.json> <contracts.json> <request.json> [data.json]
   plan-dependencies <graph.json> <signatures.json> <contracts.json> <request.json> [data.json]
+  plan-tiles <graph.json> <signatures.json> <contracts.json> <request.json> <tile-size> [data.json]
   sample <graph.json> <seconds or n/d> <parameter or *> [data.json]
   resolve <component.json> <instance.json>
   recover-preview <journal.jsonl>
@@ -60,6 +61,7 @@ async function run([command, ...args]) {
     }
     case 'compile-compatible': arity(args,2); return inspectCompatibleGraphIR(await readText(args[0]),new TextDecoder('utf-8',{fatal:true}).decode(await readBounded(args[1],2*1024*1024)));
     case 'plan-dependencies': arity(args,4,5); return inspectDependencyPlan(await readText(args[0]),await readText(args[1]),await readText(args[2]),await readText(args[3]),args[4]?JSON.parse(await readText(args[4])):{});
+    case 'plan-tiles': arity(args,5,6); if(!/^[1-9][0-9]{0,3}$/.test(args[4]))throw new Error('tile size must be an integer'); return inspectTilePlan(await readText(args[0]),await readText(args[1]),await readText(args[2]),await readText(args[3]),Number(args[4]),args[5]?JSON.parse(await readText(args[5])):{});
     case 'plan-operator': arity(args,4,5); return inspectOperatorPlan(await readText(args[0]),await readText(args[1]),await readText(args[2]),await readText(args[3]),args[4]?JSON.parse(await readText(args[4])):{});
     case 'validate': arity(args,1); return inspectGraph(await readText(args[0]));
     case 'sample': arity(args,3,4); return sampleParameters(await readText(args[0]), timeWire(args[1]), args[2], args[3] ? JSON.parse(await readText(args[3])) : {});

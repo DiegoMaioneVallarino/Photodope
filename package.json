@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.17.0",
+  "version": "0.18.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental",
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial",
     "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs",
     "schema:generate": "node --experimental-strip-types scripts/generate-contracts.mjs",
     "schema:check": "node --experimental-strip-types scripts/generate-contracts.mjs --check",
@@ -33,12 +33,13 @@
     "test:operators": "node --experimental-strip-types --test tests/operator-contracts.test.mjs",
     "test:dependencies": "node --experimental-strip-types --test tests/dependency-planner.test.mjs",
     "test:incremental": "node --experimental-strip-types --test tests/incremental-engine.test.mjs",
-    "demo:incremental": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/incremental-demo.mjs"
+    "demo:incremental": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/incremental-demo.mjs",
+    "test:spatial": "node --experimental-strip-types --test tests/spatial-domain.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.17.0"
+    "@photodope/desktop": "0.18.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
@@ -65,6 +66,7 @@
     "kernel/time",
     "kernel/operator-contracts",
     "kernel/dependency-planner",
-    "kernel/incremental-engine"
+    "kernel/incremental-engine",
+    "kernel/spatial-domain"
   ]
 }

@@ -1,5 +1,5 @@
 /** B012: product-neutral reference host. No filesystem, UI or renderer dependencies. */
-import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies } from '@graphics/graph-compiler';
+import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies, planGraphTiles } from '@graphics/graph-compiler';
 import { decodeDocument, snapshotJson } from '@graphics/graph-document';
 import { ParameterGraph } from '@graphics/parameters';
 import { Rational, TimePoint, TimeRange } from '@graphics/temporal';
@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', rendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', rendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -77,3 +77,5 @@ export const inspectOperatorPlan = planGraphOperator;
 export const inspectDependencyPlan = planGraphDependencies;
 
 export {IncrementalEngine} from "@graphics/incremental-engine";
+
+export const inspectTilePlan = planGraphTiles;

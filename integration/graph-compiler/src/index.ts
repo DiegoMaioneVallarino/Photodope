@@ -35,7 +35,8 @@ import {ContractCatalog,ContractError,normalizeRequest,requiredInputs} from '@gr
 import type {Domain,Request} from '@graphics/operator-contracts';
 import {ParameterGraph} from '@graphics/parameters';
 import {Rational,TimePoint} from '@graphics/temporal';
-import {resolveDependencies} from '@graphics/dependency-planner';
+import {resolveDependencies,resolveDependencyBatch} from '@graphics/dependency-planner';
+import {coverTiles,DEFAULT_TILE_SIZE} from '@graphics/spatial-domain';
 function preparePlan(text:string,signatureText:string,contractText:string,requestText:string,data:unknown) {
   const catalog=decodeCatalog(signatureText),{document,ir}=compileCompatibleGraphText(text,catalog);
   if(contractText.length>2*1024*1024||new TextEncoder().encode(contractText).length>2*1024*1024)throw new RangeError('contract catalog exceeds 2 MiB');
@@ -72,4 +73,16 @@ export function planGraphOperator(text:string,signatureText:string,contractText:
 export function planGraphDependencies(text:string,signatureText:string,contractText:string,requestText:string,data:unknown={}) {
   const {ir,contracts,domain,node,port,request,sample}=preparePlan(text,signatureText,contractText,requestText,data);
   return resolveDependencies(ir,contracts,domain,{node:node.index,port:node.outputs.findIndex(p=>p.id===port)},request,sample);
+}
+
+/** B018: compile once, expand all canonical output tiles in one shared request DAG.
+ * Each tile maps to a root task; frame promotion may make several tiles share one root.
+ * The coverage crop is an instruction for a future compositor, not a rendered image. */
+export function planGraphTiles(text:string,signatureText:string,contractText:string,requestText:string,tileSize=DEFAULT_TILE_SIZE,data:unknown={}) {
+  const {ir,contracts,domain,node,port,request,sample}=preparePlan(text,signatureText,contractText,requestText,data);
+  const coverage=coverTiles(domain.bounds,request.region,tileSize);
+  const batch=resolveDependencyBatch(ir,contracts,domain,{node:node.index,port:node.outputs.findIndex(p=>p.id===port)},coverage.tiles.map(tile=>({...request,region:tile.region})),sample);
+  return Object.freeze({version:1 as const,document:ir.documentId,requested:request,coverage,
+    tileRoots:Object.freeze(coverage.tiles.map((tile,i)=>Object.freeze({column:tile.column,row:tile.row,rootTask:batch.rootTasks[i],crop:tile.coverage}))),
+    batch,rendering:false as const});
 }

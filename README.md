@@ -1,6 +1,6 @@
-# Photodope v0.17.0 — Incremental Evaluation Engine
+# Photodope v0.18.0 — Spatial ROI & Tile Domains
 
-B017 / 216 · Spatiotemporal Graph · Reference incremental evaluation candidate; full platform acceptance pending.
+B018 / 216 · Spatiotemporal Graph · Reference spatial planning candidate; full platform acceptance pending.
 
 ## Update
 
@@ -26,6 +26,7 @@ npm run headless -- check-ports fixtures/graph-document-v1.json fixtures/graph-s
 npm run headless -- compile-compatible fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json
 npm run headless -- plan-operator fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json fixtures/operator-contracts-v1.json fixtures/operator-request-v1.json fixtures/headless-data.json
 npm run headless -- plan-dependencies fixtures/dependency-graph-v1.json fixtures/dependency-signatures-v1.json fixtures/dependency-contracts-v1.json fixtures/dependency-request-v1.json fixtures/headless-data.json
+npm run headless -- plan-tiles fixtures/dependency-graph-v1.json fixtures/dependency-signatures-v1.json fixtures/dependency-contracts-v1.json fixtures/dependency-request-v1.json 128 fixtures/headless-data.json
 npm run headless -- sample fixtures/graph-document-v1.json 1 effectiveSize fixtures/headless-data.json
 npm run headless -- resolve fixtures/headless-component.json fixtures/headless-instance.json
 npm run headless -- recover-preview fixtures/headless-preview.jsonl
@@ -38,6 +39,10 @@ Read-only JSON CLI, product-neutral reference facade, explicit preview journal a
 
 `npm run demo:incremental` runs a trusted synthetic byte-artifact evaluator over the diamond graph. It demonstrates cold, unchanged and partially invalidated generations. The engine retains only the last successful request DAG, compares local semantics and producer tokens, and rejects nonpure operators and serialized plans. No actual pixel rendering. See `docs/ARCHITECTURE_B017.md` for host obligations and provisional memory limits.
 
+## Spatial planning
+
+`plan-tiles` partitions a requested ROI into canonical tiles and emits one shared multi-root request DAG with a crop per tile. Native pixel scale, zero-anchored grid, default 256 pixels (explicit CLI size), powers of two 16–1024, at most 256 tiles. The fixture uses 128-pixel tiles and yields four roots and 16 unique tasks. Full-frame producers can be shared across roots. No pixel rendering, batch execution or spatial cache yet. See `docs/ARCHITECTURE_B018.md`.
+
 ## Validation
 
-256 Node tests (25 new), 26 Python structural cases, 19-package/36-file boundary scan, 12 neutral/19 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+277 Node tests (21 new), 26 Python structural cases, 20-package/37-file boundary scan, 13 neutral/20 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

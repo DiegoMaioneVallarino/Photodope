@@ -4,7 +4,7 @@ import type {CompatibleGraphIR,NodeIR,PortAddress} from '@graphics/graph-ir';
 import {normalizeRequest,requiredInputs,rect} from '@graphics/operator-contracts';
 import type {ContractCatalog,Domain,Request} from '@graphics/operator-contracts';
 export const PLAN_VERSION=1;
-export const PLAN_LIMITS=Object.freeze({tasks:4096,dependencies:32768,bindingEntries:262144});
+export const PLAN_LIMITS=Object.freeze({tasks:4096,dependencies:32768,bindingEntries:262144,roots:256});
 export class DependencyError extends Error {
   readonly code:'PLAN_LIMIT'|'INVALID_TARGET'|'INVALID_IR';
   constructor(code:DependencyError['code'],message:string){super(message);this.name='DependencyError';this.code=code;}
@@ -26,6 +26,8 @@ export function planContext(plan:DependencyPlan):PlanContext {
   if(!context)throw new DependencyError('INVALID_IR','plan must originate from this planner instance');
   return context;
 }
+/** Inspection-only multi-root request DAG. It deliberately has no single-root provenance. */
+export type DependencyBatch=Readonly<Omit<DependencyPlan,'requested'|'rootTask'> & {requests:readonly Request[];rootTasks:readonly number[]}>;
 type Pending={address:PortAddress;request:Request;plan?:OperatorPlan;dependencies?:TaskDependency[]};
 const key=(address:PortAddress,q:Request)=>JSON.stringify([address.node,address.port,q.region.x,q.region.y,q.region.width,q.region.height,q.time.clock.kind,q.time.clock.id,q.time.seconds.numerator,q.time.seconds.denominator,q.scale.numerator,q.scale.denominator,q.quality,q.workingColor]);
 function nodeAt(ir:CompatibleGraphIR,address:PortAddress):NodeIR {
@@ -35,9 +37,10 @@ function nodeAt(ir:CompatibleGraphIR,address:PortAddress):NodeIR {
 }
 /** Exact normalized requests share a planning task. No overlapping-region union, execution,
  * cache reuse, or ordering guarantee for stateful/external effects is implied. */
-export function resolveDependencies(ir:CompatibleGraphIR,catalog:ContractCatalog,domain:Domain,target:PortAddress,rawRequest:unknown,sample:BindingSampler):DependencyPlan {
+function buildBatch(ir:CompatibleGraphIR,catalog:ContractCatalog,domain:Domain,target:PortAddress,rawRequests:readonly unknown[],sample:BindingSampler):DependencyBatch {
   if(ir.validation!=='compatible-ports'||ir.compatibilityChecked!==true)throw new DependencyError('INVALID_IR','compatible IR required');
-  const requested=normalizeRequest(rawRequest,domain);
+  if(!Array.isArray(rawRequests)||rawRequests.length<1||rawRequests.length>PLAN_LIMITS.roots)throw new DependencyError('PLAN_LIMIT','root request budget exceeded');
+  const requests=Object.freeze(Array.from(rawRequests,q=>normalizeRequest(q,domain)));
   const pending:Pending[]=[],seen=new Map<string,number>();
   let dependencies=0,bindings=0,sharedRequests=0;
   function enqueue(address:PortAddress,request:Request):number {
@@ -50,7 +53,7 @@ export function resolveDependencies(ir:CompatibleGraphIR,catalog:ContractCatalog
     const id=pending.length;
     pending.push({address:Object.freeze({...address}),request:actual});seen.set(k,id);return id;
   }
-  const root=enqueue(target,requested);
+  const roots=requests.map(request=>enqueue(target,request));
   // Iterative worklist, not recursive JS calls: graph depth does not consume call stack.
   for(let cursor=0;cursor<pending.length;cursor++){
     const task=pending[cursor],node=nodeAt(ir,task.address);
@@ -79,8 +82,18 @@ export function resolveDependencies(ir:CompatibleGraphIR,catalog:ContractCatalog
     return Object.freeze({id,node:node.id,nodeIndex:node.index,port:node.outputs[t.address.port].id,plan,
       dependencies:Object.freeze(t.dependencies!.map(d=>Object.freeze({...d,sourceTask:ids.get(d.sourceTask)!})))});
   }));
-  const result:DependencyPlan=Object.freeze({version:PLAN_VERSION,document:ir.documentId,requested,rootTask:ids.get(root)!,tasks,
+  return Object.freeze({version:PLAN_VERSION,document:ir.documentId,requests,rootTasks:Object.freeze(roots.map(root=>ids.get(root)!)),tasks,
     statistics:Object.freeze({tasks:tasks.length,dependencies,sharedRequests,frameTasks,nonPureTasks,declaredOutputBytes:String(output),declaredScratchBytes:String(scratch),declaredTotalBytes:String(output+scratch)}),executable:false});
+}
+/** All roots share the same exact-request deduplication table and global plan budgets.
+ * Batch plans are not accepted by the B017 single-root incremental engine. */
+export function resolveDependencyBatch(ir:CompatibleGraphIR,catalog:ContractCatalog,domain:Domain,target:PortAddress,rawRequests:readonly unknown[],sample:BindingSampler):DependencyBatch {
+  return buildBatch(ir,catalog,domain,target,rawRequests,sample);
+}
+export function resolveDependencies(ir:CompatibleGraphIR,catalog:ContractCatalog,domain:Domain,target:PortAddress,rawRequest:unknown,sample:BindingSampler):DependencyPlan {
+  const batch=buildBatch(ir,catalog,domain,target,[rawRequest],sample);
+  const requested=batch.requests[0];
+  const result:DependencyPlan=Object.freeze({version:batch.version,document:batch.document,requested,rootTask:batch.rootTasks[0],tasks:batch.tasks,statistics:batch.statistics,executable:false});
   contexts.set(result,Object.freeze({catalog,domain:Object.freeze({bounds:rect(domain.bounds),clock:requested.time.clock,start:Object.freeze({...domain.start}),end:Object.freeze({...domain.end})})}));
   return result;
 }
