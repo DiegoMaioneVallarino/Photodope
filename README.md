@@ -1,13 +1,13 @@
-# Photodope v0.11.0 — Journal, Recovery & Resource Identity
+# Photodope v0.12.0 — Headless Foundation & Architecture Gate
 
-B011 / 216 · Platform Foundation · Review candidate.
+B012 / 216 · Platform Foundation · Reference gate passed; full platform acceptance pending.
 
 ## Update
 
 Back up local work and preserve `.git/`. Copy the entire ZIP into the existing project root, comparing local modifications before replacing files. If upgrading directly from B001, move the old `src/` outside the repository first; canonical UI is in `products/photodope/desktop/src/`. Alternatively extract to a new folder. Node 22.16+ recommended.
 
 ```cmd
-npm install && npm test && npm run build && npm run dev
+npm install && npm run gate:foundation && npm run build && npm run dev
 ```
 
 No new third-party runtime dependencies. Rust is optional for web preview. Native checks pending:
@@ -16,16 +16,19 @@ No new third-party runtime dependencies. Rust is optional for web preview. Nativ
 npm run check:native && cargo test --workspace && cargo run -p graphics-native-probe
 ```
 
-## Changes
-
-New `@graphics/recovery`: versioned hash-chained JSONL journal, full-state checkpoints, deterministic replay and verified prefix recovery, strict UTF-8 byte recovery, SHA-256 resource identity, bounded in-memory deduplication and manifest verification. A preview adapter reuses the existing action and transaction engine. The UI is unchanged except version labels. No automatic saving or production disk store yet.
+## Headless reference host
 
 ```cmd
-npm run demo:recovery
+npm run headless -- capabilities
+npm run headless -- validate fixtures/graph-document-v1.json
+npm run headless -- sample fixtures/graph-document-v1.json 1 effectiveSize fixtures/headless-data.json
+npm run headless -- resolve fixtures/headless-component.json fixtures/headless-instance.json
+npm run headless -- recover-preview fixtures/headless-preview.jsonl
+npm run headless -- verify-resource fixtures/graph-document-v1.json sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad fixtures/headless-resource.bin
 ```
 
-The demo uses an isolated temporary directory, simulates an incomplete journal record and verifies a content-addressed blob, then cleans up. See `docs/ARCHITECTURE_B011.md`.
+Read-only JSON CLI, product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. No rendering, native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for exit codes and full scope.
 
 ## Validation
 
-129 Node tests (18 new), 26 inherited Python structural schema cases, 12-package/29-file boundary scan, targeted strict TS check and disk demo passed. UI source comparison passed; no new Chromium smoke run. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+146 Node tests (17 new), 26 Python structural cases, 13-package/30-file boundary scan, 6 neutral/13 CLI module import closure, negative UI dependency probe, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

@@ -164,3 +164,16 @@ Status: cumulative candidate delivered; local acceptance deferred. 11 / 216 = 5.
 - [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
 
 Acceptance: `npm install && npm test && npm run demo:recovery && npm run build`. Next B012 — Headless Foundation & Architecture Gate.
+
+## v0.12.0 — B012 / 216
+
+Status: cumulative candidate delivered; TypeScript reference architecture gate passed; full platform acceptance deferred. 12 / 216 = 5.56% planned builds delivered, not feature completion. Phase 1: 12 / 12 delivered.
+
+- [x] Neutral headless reference facade for structural document inspection, rational parameter sampling, slot resolution, generic journal recovery and resource verification.
+- [x] Read-only Node CLI with bounded regular-file reads, strict UTF-8, JSON results, explicit exit statuses and trusted preview adapter; standalone sample fixtures including a synthetic recoverable journal.
+- [x] Static import closure gate (6 neutral modules, 13 CLI modules), no UI/React dependencies in either closure; negative Flowfeel import probe rejected. CI wired to reference gate.
+- [x] 17 new Node tests, 146 cumulative Node tests, 26 inherited Python schema cases, 13-package/30-file boundary scan, targeted strict TS and disk recovery demo passed. Public action schema drift check passed.
+- [x] UI source unchanged except version labels; no new Chromium run in B012.
+- [ ] Full npm install, React 19/Vite production build, native compilation and temporal conformance, native boundaries, CI execution, lockfiles and Windows/user acceptance remain deferred. No native renderer, server, arbitrary graph execution, component materialization or production autosave.
+
+Reference acceptance: `npm run gate:foundation`; full platform acceptance requires `npm install && npm run gate:foundation && npm run build` and `npm run check:native && cargo test --workspace && cargo run -p graphics-native-probe` on a Rust-enabled host. See `ARCHITECTURE_B012.md`. Next B013 — Typed Graph IR.

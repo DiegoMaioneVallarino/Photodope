@@ -1,0 +1,30 @@
+{
+  "format": "graphics.component-instance",
+  "version": 1,
+  "id": "poster-b",
+  "component": {
+    "id": "poster",
+    "revision": 3,
+    "policy": "follow"
+  },
+  "overrides": {
+    "hero": {
+      "hash": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "mediaType": "image/png",
+      "bytes": 1024
+    },
+    "headline": "Ocean",
+    "radius": 45,
+    "tint": [
+      0.1,
+      0.5,
+      0.8,
+      1
+    ],
+    "motion": {
+      "hash": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "mediaType": "video/mp4",
+      "bytes": 4096
+    }
+  }
+}
