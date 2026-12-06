@@ -1,0 +1,15 @@
+{
+  "name": "@photodope/desktop",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/main.tsx"
+  },
+  "dependencies": {
+    "@graphics/flowfeel": "0.2.0",
+    "@graphics/engine-bridge": "0.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

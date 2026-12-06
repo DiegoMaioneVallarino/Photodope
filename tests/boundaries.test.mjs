@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { assertEdge, layer } from '../scripts/policy.mjs';
+test('operators depend on kernel',()=>assert.doesNotThrow(()=>assertEdge('operators/builtin','kernel/core')));
+test('product consumes shared UI and integration',()=>{assert.doesNotThrow(()=>assertEdge('products/photodope/desktop','shared/flowfeel'));assert.doesNotThrow(()=>assertEdge('products/photodope/desktop','integration/engine-bridge'));});
+test('kernel cannot import product or operator',()=>{for(const to of ['products/photodope/desktop','operators/builtin','shared/flowfeel','integration/engine-bridge']) assert.throws(()=>assertEdge('kernel/core',to),/Forbidden/);});
+test('products cannot import each other',()=>assert.throws(()=>assertEdge('products/before-effects','products/photodope/desktop'),/Forbidden/));
+test('shared UI cannot depend on product or integration',()=>{for(const to of ['products/photodope/desktop','integration/engine-bridge'])assert.throws(()=>assertEdge('shared/flowfeel',to),/Forbidden/);});
+test('root host can mount product but not shared internals',()=>{assert.doesNotThrow(()=>assertEdge('.','products/photodope/desktop'));assert.throws(()=>assertEdge('.','shared/flowfeel'),/Forbidden/);});
+test('unclassified package fails closed',()=>assert.throws(()=>layer('unknown/package'),/Unclassified/));

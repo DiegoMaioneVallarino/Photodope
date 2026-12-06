@@ -1,0 +1,15 @@
+{
+  "name": "@graphics/flowfeel",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./glass.css": "./src/glass.css",
+    "./base.css": "./src/base.css"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

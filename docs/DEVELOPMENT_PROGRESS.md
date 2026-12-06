@@ -25,3 +25,22 @@ Status: frontend candidate delivered; pending local build and user visual approv
 
 ### Next build
 B002 — Package Boundaries & Dependency Governance. Establish the physical platform layout and dependency checks, formalize the visual component library without changing the approved design. Do not advance until B001 has been reviewed.
+
+## v0.2.0 — B002 / 216
+
+Status: candidate delivered; user indicated continuation after B001, but target build verification has not been reported. 2 / 216 = 0.93% planned build count after acceptance.
+
+- [x] Physical npm workspace and canonical product source location.
+- [x] Shared Flowfeel package (five existing primitives and three style sheets), unchanged visual design.
+- [x] Product-neutral unavailable bridge package.
+- [x] Native Cargo workspace with kernel, operator scaffold and independent probe source.
+- [x] Dependency policy, AST-based JS/TS checks and native metadata checker source.
+- [x] CI workflow for Windows/Linux.
+- [x] Seven policy tests, actual source scan (18 files), two negative source probes, offline transpilation (12 modules), Chromium UI smoke test.
+- [ ] Full npm install, React 19 typecheck and Vite production build on target machine.
+- [ ] Cargo metadata, compilation, native unit tests and probe execution.
+- [ ] CI execution and lockfile generation.
+
+Acceptance: run `npm install && npm test && npm run build`; verify all six workspaces and the v0.2.0 footer. If Rust is available, run `npm run check:native && cargo test --workspace && cargo run -p graphics-native-probe`. Record failures before declaring B002 fully accepted. The native probe must not import a product.
+
+Next: B003 — Universal Action Registry.

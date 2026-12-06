@@ -1,0 +1,10 @@
+[package]
+name = "graphics-native-probe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+graphics-kernel.workspace = true
+graphics-operators.workspace = true

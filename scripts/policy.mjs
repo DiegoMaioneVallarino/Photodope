@@ -1,0 +1,18 @@
+// Architectural policy, not a sandbox. Paths are repository-relative POSIX strings.
+export const allowed = {
+  kernel: [], operators: ['kernel'], shared: ['kernel', 'operators'],
+  integration: ['kernel', 'operators', 'shared'],
+  product: ['kernel', 'operators', 'shared', 'integration'],
+  host: ['product'], examples: ['kernel', 'operators', 'shared', 'integration'],
+};
+export function layer(path) {
+  const p = path.replaceAll('\\', '/').split('/');
+  if (p[0] === 'products' && p.length >= 2) return 'product';
+  if (p[0] === 'src' || p[0] === '.') return 'host';
+  if (Object.hasOwn(allowed, p[0]) && p[0] !== 'product' && p[0] !== 'host') return p[0];
+  throw new Error(`Unclassified package: ${path}`);
+}
+export function assertEdge(from, to) {
+  if (from === to) return;
+  if (!allowed[layer(from)].includes(layer(to))) throw new Error(`Forbidden dependency: ${from} -> ${to}`);
+}
