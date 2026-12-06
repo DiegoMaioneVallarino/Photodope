@@ -150,3 +150,17 @@ Status: cumulative candidate delivered; local acceptance deferred. 10 / 216 = 4.
 - [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
 
 Acceptance: `npm install && npm test && npm run build`; review `fixtures/component-contract-v1.json` and `docs/ARCHITECTURE_B010.md`. Next B011 — Journal, Recovery & Resource Identity.
+
+## v0.11.0 — B011 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred. 11 / 216 = 5.09% planned builds delivered, not feature completion. Phase 1: 11 / 12.
+
+- [x] Portable append-only journal with versioned hash chain, deterministic replay, full-state checkpoints, verified prefix recovery, strict UTF-8 byte recovery and explicit corruption/truncation results.
+- [x] Preview adapter reuses B003/B005/B006 action and transaction semantics, checks action versions/revisions, replays undo/redo and preserves allocation counters. No React integration or autosave yet.
+- [x] SHA-256 content identity, bounded in-memory deduplication, defensive byte copies, resource manifest verification; isolated disk round-trip demo with interrupted final record and blob verification.
+- [x] 18 new Node tests; 129 cumulative Node tests, 26 inherited Python schema cases, 12-package/29-file boundary scan, unchanged action schemas, targeted strict TS check and disk demo passed.
+- [x] UI source unchanged except version labels; no new browser smoke run in B011.
+- [ ] Production file store, crash-consistent commits, autosave, arbitrary graph journal adapter, checkpoint acceleration/compaction, external committed head, native parity and resource GC pending. Hashes are not authentication.
+- [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
+
+Acceptance: `npm install && npm test && npm run demo:recovery && npm run build`. Next B012 — Headless Foundation & Architecture Gate.

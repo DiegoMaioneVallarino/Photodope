@@ -1,6 +1,6 @@
-# Photodope v0.10.0 — Component & Slot Contracts
+# Photodope v0.11.0 — Journal, Recovery & Resource Identity
 
-B010 / 216 · Platform Foundation · Review candidate.
+B011 / 216 · Platform Foundation · Review candidate.
 
 ## Update
 
@@ -18,8 +18,14 @@ npm run check:native && cargo test --workspace && cargo run -p graphics-native-p
 
 ## Changes
 
-New `@graphics/component-contracts`: versioned reusable graph definitions, typed image/text/color/number/clip slots, default values, required values, instance overrides, pinned/follow revision references, immutable validation and deterministic JSON codec. See `docs/ARCHITECTURE_B010.md` and `fixtures/component-contract-v1.json`. Slot resolution produces binding records only; actual graph materialization, layout, resource verification and upgrades are deferred. UI unchanged except version labels.
+New `@graphics/recovery`: versioned hash-chained JSONL journal, full-state checkpoints, deterministic replay and verified prefix recovery, strict UTF-8 byte recovery, SHA-256 resource identity, bounded in-memory deduplication and manifest verification. A preview adapter reuses the existing action and transaction engine. The UI is unchanged except version labels. No automatic saving or production disk store yet.
+
+```cmd
+npm run demo:recovery
+```
+
+The demo uses an isolated temporary directory, simulates an incomplete journal record and verifies a content-addressed blob, then cleans up. See `docs/ARCHITECTURE_B011.md`.
 
 ## Validation
 
-111 Node tests (18 new), 26 inherited Python structural schema cases, 11-package/27-file boundary scan and targeted strict TS check and offline Chromium interaction smoke test (React 18.2) passed. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+129 Node tests (18 new), 26 inherited Python structural schema cases, 12-package/29-file boundary scan, targeted strict TS check and disk demo passed. UI source comparison passed; no new Chromium smoke run. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

@@ -35,6 +35,7 @@
     "shared/temporal/src",
     "shared/parameters/src",
     "shared/graph-document/src",
-    "shared/component-contracts/src"
+    "shared/component-contracts/src",
+    "shared/recovery/src"
   ]
 }
