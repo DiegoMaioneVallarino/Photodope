@@ -1,0 +1,5 @@
+# B001 architecture notes
+
+`src/app` composes the shell and handles UI-only command dispatch. `src/layout` holds stable chrome. `src/workspaces` contains product views. `src/components` holds reusable presentation primitives. `src/stores` holds session preview state; `src/core/contracts.ts` contains UI contracts and an unavailable engine bridge. `src/styles` contains tokens and surface styles. `src/assets` contains static demo artwork.
+
+The local reducer is not the future semantic Operation Engine; no persistence or graph evaluation depends on it. No product code is intended to be imported by the future native kernel. Planned platform structure: `kernel/`, `operators/`, `shared/`, `integration/`, `products/photodope/desktop/`, `products/before-effects/`, `examples/`, `schemas/`, `tests/`. This candidate is drop-in for an existing Vite root, not a physical multi-product workspace. B002 will establish the actual package boundaries and CI enforcement. Do not introduce a second rendering engine in React.
