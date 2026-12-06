@@ -44,6 +44,7 @@
     "kernel/operator-contracts/src",
     "kernel/dependency-planner/src",
     "kernel/incremental-engine/src",
-    "kernel/spatial-domain/src"
+    "kernel/spatial-domain/src",
+    "kernel/temporal-domain/src"
   ]
 }

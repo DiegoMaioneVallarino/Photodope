@@ -37,17 +37,14 @@ import {ParameterGraph} from '@graphics/parameters';
 import {Rational,TimePoint} from '@graphics/temporal';
 import {resolveDependencies,resolveDependencyBatch} from '@graphics/dependency-planner';
 import {coverTiles,DEFAULT_TILE_SIZE} from '@graphics/spatial-domain';
-function preparePlan(text:string,signatureText:string,contractText:string,requestText:string,data:unknown) {
+import {coverFrames,FRAME_LIMITS,TemporalError} from '@graphics/temporal-domain';
+function prepareGraph(text:string,signatureText:string,contractText:string,data:unknown) {
   const catalog=decodeCatalog(signatureText),{document,ir}=compileCompatibleGraphText(text,catalog);
   if(contractText.length>2*1024*1024||new TextEncoder().encode(contractText).length>2*1024*1024)throw new RangeError('contract catalog exceeds 2 MiB');
   const contracts=new ContractCatalog(snapshotJson(JSON.parse(contractText)),catalog);
-  const envelope=snapshotJson(JSON.parse(requestText));
-  if(!envelope||typeof envelope!=='object'||Array.isArray(envelope)||Object.keys(envelope).length!==3||!Object.hasOwn(envelope,'node')||!Object.hasOwn(envelope,'port')||!Object.hasOwn(envelope,'request'))throw new ContractError('INVALID_REQUEST','expected node, port, request');
-  const e=envelope as Readonly<Record<string,unknown>>;
-  const node=ir.nodes.find(n=>n.id===e.node);if(!node||typeof e.port!=='string'||!node.outputs.some(p=>p.id===e.port))throw new ContractError('INVALID_REQUEST','unknown node or output port');
   const {x,y,width,height}=document.spatial;
   const domain:Domain={bounds:{x,y,width,height},...document.temporal};
-  const request=normalizeRequest(e.request,domain),graph=new ParameterGraph(document.temporal.clock,document.parameters);
+  const graph=new ParameterGraph(document.temporal.clock,document.parameters);
   const input=snapshotJson(data);if(!input||typeof input!=='object'||Array.isArray(input))throw new ContractError('BINDING','data must be an object');
   const definitions=new Map(document.parameters.map(d=>[d.id,d]));
   // Sample each reachable node at its own exact time, not the root time.
@@ -58,7 +55,23 @@ function preparePlan(text:string,signatureText:string,contractText:string,reques
     const resources=Object.fromEntries(node.resources.map(b=>[b.slot,b.reference]));
     return {parameters:params,resources};
   }
-  return {document,ir,contracts,domain,node,port:e.port,request,sample};
+  return {document,ir,contracts,domain,sample};
+}
+function envelope(text:string,keys:readonly string[]):Readonly<Record<string,unknown>> {
+  if(new TextEncoder().encode(text).length>2*1024*1024)throw new RangeError('request exceeds 2 MiB');
+  const e=snapshotJson(JSON.parse(text));
+  if(!e||typeof e!=='object'||Array.isArray(e)||Object.keys(e).length!==keys.length||keys.some(k=>!Object.hasOwn(e,k)))throw new ContractError('INVALID_REQUEST','unexpected or missing request fields');
+  return e as Readonly<Record<string,unknown>>;
+}
+function target(ir:CompatibleGraphIR,e:Readonly<Record<string,unknown>>) {
+  const node=ir.nodes.find(n=>n.id===e.node);
+  if(!node||typeof e.port!=='string'||!node.outputs.some(p=>p.id===e.port))throw new ContractError('INVALID_REQUEST','unknown node or output port');
+  return {node,port:e.port};
+}
+function preparePlan(text:string,signatureText:string,contractText:string,requestText:string,data:unknown) {
+  const prepared=prepareGraph(text,signatureText,contractText,data);
+  const e=envelope(requestText,['node','port','request']);
+  return {...prepared,...target(prepared.ir,e),request:normalizeRequest(e.request,prepared.domain)};
 }
 export function planGraphOperator(text:string,signatureText:string,contractText:string,requestText:string,data:unknown={}) {
   const {document,ir,contracts,domain,node,port,request,sample}=preparePlan(text,signatureText,contractText,requestText,data);
@@ -85,4 +98,30 @@ export function planGraphTiles(text:string,signatureText:string,contractText:str
   return Object.freeze({version:1 as const,document:ir.documentId,requested:request,coverage,
     tileRoots:Object.freeze(coverage.tiles.map((tile,i)=>Object.freeze({column:tile.column,row:tile.row,rootTask:batch.rootTasks[i],crop:tile.coverage}))),
     batch,rendering:false as const});
+}
+
+/** B019: one compile and one bounded DAG for a half-open temporal ROI. Frame roots
+ * preserve exact sample instants; tile roots additionally preserve their crop. */
+export function planGraphFrames(text:string,signatureText:string,contractText:string,sequenceText:string,data:unknown={}) {
+  const {ir,contracts,domain,sample}=prepareGraph(text,signatureText,contractText,data);
+  // tileSize is explicit (null for non-tiled modes), avoiding ignored fields.
+  const e=envelope(sequenceText,['node','port','request','temporal','mode','tileSize']);
+  const {node,port}=target(ir,e);
+  if(e.mode!=='region'&&e.mode!=='frame'&&e.mode!=='tiles')throw new ContractError('INVALID_REQUEST','unknown sequence mode');
+  if(e.mode==='tiles'?typeof e.tileSize!=='number':e.tileSize!==null)throw new ContractError('INVALID_REQUEST','tileSize must be numeric for tiles, null otherwise');
+  const raw=e.request;
+  const keys=e.mode==='frame'?['scale','quality','workingColor']:['region','scale','quality','workingColor'];
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).length!==keys.length||keys.some(k=>!Object.hasOwn(raw,k)))throw new ContractError('INVALID_REQUEST','unexpected or missing sequence request fields');
+  const base=raw as Readonly<Record<string,unknown>>;
+  const temporal=coverFrames(domain,e.temporal);
+  if(!temporal.frames.length)throw new TemporalError('EMPTY_SEQUENCE','window contains no frame sample');
+  const first=normalizeRequest({...base,region:e.mode==='frame'?domain.bounds:base.region,time:{clock:temporal.window.clock,seconds:temporal.frames[0].seconds}},domain);
+  const spatial=e.mode==='tiles'?coverTiles(domain.bounds,first.region,e.tileSize as number):null;
+  const regions=spatial?spatial.tiles.map(t=>t.region):[first.region];
+  const rootCount=temporal.frames.length*regions.length;
+  if(rootCount>FRAME_LIMITS.maxRoots)throw new TemporalError('FRAME_LIMIT','combined frame/tile root budget exceeded');
+  const requests=temporal.frames.flatMap(f=>regions.map(region=>({...first,region,time:{clock:temporal.window.clock,seconds:f.seconds}})));
+  const batch=resolveDependencyBatch(ir,contracts,domain,{node:node.index,port:node.outputs.findIndex(p=>p.id===port)},requests,sample);
+  const frames=temporal.frames.map((frame,i)=>Object.freeze({...frame,roots:Object.freeze(regions.map((region,j)=>Object.freeze({rootTask:batch.rootTasks[i*regions.length+j],region,crop:spatial?spatial.tiles[j].coverage:first.region,tile:spatial?Object.freeze({column:spatial.tiles[j].column,row:spatial.tiles[j].row}):null})))}));
+  return Object.freeze({version:1 as const,document:ir.documentId,mode:e.mode,temporal,spatial,frames:Object.freeze(frames),batch,rendering:false as const});
 }

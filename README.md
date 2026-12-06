@@ -1,6 +1,6 @@
-# Photodope v0.18.0 — Spatial ROI & Tile Domains
+# Photodope v0.19.0 — Temporal ROI & Frame Requests
 
-B018 / 216 · Spatiotemporal Graph · Reference spatial planning candidate; full platform acceptance pending.
+B019 / 216 · Spatiotemporal Graph · Reference spatiotemporal planning candidate; full platform acceptance pending.
 
 ## Update
 
@@ -27,6 +27,7 @@ npm run headless -- compile-compatible fixtures/graph-document-v1.json fixtures/
 npm run headless -- plan-operator fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json fixtures/operator-contracts-v1.json fixtures/operator-request-v1.json fixtures/headless-data.json
 npm run headless -- plan-dependencies fixtures/dependency-graph-v1.json fixtures/dependency-signatures-v1.json fixtures/dependency-contracts-v1.json fixtures/dependency-request-v1.json fixtures/headless-data.json
 npm run headless -- plan-tiles fixtures/dependency-graph-v1.json fixtures/dependency-signatures-v1.json fixtures/dependency-contracts-v1.json fixtures/dependency-request-v1.json 128 fixtures/headless-data.json
+npm run headless -- plan-frames fixtures/dependency-graph-v1.json fixtures/dependency-signatures-v1.json fixtures/dependency-contracts-v1.json fixtures/frame-request-v1.json fixtures/headless-data.json
 npm run headless -- sample fixtures/graph-document-v1.json 1 effectiveSize fixtures/headless-data.json
 npm run headless -- resolve fixtures/headless-component.json fixtures/headless-instance.json
 npm run headless -- recover-preview fixtures/headless-preview.jsonl
@@ -43,6 +44,10 @@ Read-only JSON CLI, product-neutral reference facade, explicit preview journal a
 
 `plan-tiles` partitions a requested ROI into canonical tiles and emits one shared multi-root request DAG with a crop per tile. Native pixel scale, zero-anchored grid, default 256 pixels (explicit CLI size), powers of two 16–1024, at most 256 tiles. The fixture uses 128-pixel tiles and yields four roots and 16 unique tasks. Full-frame producers can be shared across roots. No pixel rendering, batch execution or spatial cache yet. See `docs/ARCHITECTURE_B018.md`.
 
+## Temporal planning
+
+`plan-frames` selects exact rational sample instants in a half-open time window and plans tight regions, full frames or canonical tiles in one shared dependency batch. The fixture yields three frames at 30000/1001 fps, twelve roots and 48 tasks. Provisional limits: 256 frames and 256 combined roots. No playback, decoding, rendering or frame cache. See `docs/ARCHITECTURE_B019.md`.
+
 ## Validation
 
-277 Node tests (21 new), 26 Python structural cases, 20-package/37-file boundary scan, 13 neutral/20 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+301 Node tests (24 new), 26 Python structural cases, 21-package/38-file boundary scan, 14 neutral/21 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

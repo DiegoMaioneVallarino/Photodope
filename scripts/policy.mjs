@@ -14,6 +14,7 @@ export function layer(path) {
 }
 export function assertEdge(from, to) {
   if (from === to) return;
+  if (from === 'kernel/temporal-domain' && to === 'kernel/time') return;
   if (from === 'kernel/spatial-domain' && to === 'kernel/operator-contracts') return;
   if (from === 'kernel/incremental-engine' && ['kernel/dependency-planner','kernel/operator-contracts','kernel/graph-ir'].includes(to)) return;
   if (from === 'kernel/dependency-planner' && ['kernel/graph-ir','kernel/operator-contracts'].includes(to)) return;

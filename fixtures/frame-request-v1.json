@@ -1,0 +1,42 @@
+{
+  "node": "mix",
+  "port": "image",
+  "request": {
+    "region": {
+      "x": 100,
+      "y": 100,
+      "width": 128,
+      "height": 128
+    },
+    "scale": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "quality": "final",
+    "workingColor": "linear-srgb"
+  },
+  "temporal": {
+    "clock": {
+      "kind": "document",
+      "id": "study-01"
+    },
+    "rate": {
+      "numerator": "30000",
+      "denominator": "1001"
+    },
+    "origin": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "start": {
+      "numerator": "1001",
+      "denominator": "1000"
+    },
+    "end": {
+      "numerator": "11011",
+      "denominator": "10000"
+    }
+  },
+  "mode": "tiles",
+  "tileSize": 128
+}

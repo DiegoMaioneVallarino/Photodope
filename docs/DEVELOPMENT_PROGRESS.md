@@ -247,3 +247,14 @@ Status: cumulative reference candidate delivered; local acceptance deferred. 18 
 - [ ] Arbitrary scales, pixel execution, batch scheduler, spatial cache, overlapping-region reuse, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; see `ARCHITECTURE_B018.md`. Next B019 — Temporal ROI & Frame Requests.
+
+## v0.19.0 — B019 / 216
+
+Status: cumulative reference candidate delivered; local acceptance deferred. 19 / 216 = 8.80% planned builds delivered, not feature completion. Phase 2: 7 / 12 (58.33%).
+
+- [x] Neutral exact frame grid, half-open temporal ROI, explicit origin and rational rate, negative indices, bounded immutable frame coverage.
+- [x] Combined region/frame/tile sequence planning, shared request DAG, per-frame root/crop mapping, exact temporal dependency reuse, per-task animated sampling, headless CLI.
+- [x] 24 new Node tests (including 150 generated windows), 301 cumulative Node tests, 26 Python structural cases, 21-package/38-file boundary scan, 14 neutral/21 CLI import closure, targeted strict TS, schema check, recovery and incremental demos passed. UI unchanged except version labels; no new browser run.
+- [ ] Actual pixel execution, frame cache, dynamic external streams, media decoding, batch execution, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; see `ARCHITECTURE_B019.md`. Next B020 — CPU Reference Evaluator.
