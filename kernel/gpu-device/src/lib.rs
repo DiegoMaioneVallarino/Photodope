@@ -125,6 +125,35 @@ pub fn open_device() -> ProbeOutcome {
     };
     ProbeOutcome { report: ProbeReport { version: 1, status: if session.is_some() { "device-created" } else { "unavailable" }, adapters: reports, selected, device_limits, truncated }, session }
 }
+/// Surface-aware negotiation is separate from the B025 diagnostic snapshot.
+/// Only adapters supporting this exact surface may be selected.
+pub fn open_surface_device(instance: wgpu::Instance, surface: &wgpu::Surface<'_>) -> Result<DeviceSession, String> {
+    let backends = Backends::DX12 | Backends::VULKAN | Backends::METAL;
+    let mut adapters = instance.enumerate_adapters(backends);
+    adapters.truncate(MAX_ADAPTERS);
+    adapters.sort_by_key(|a| rank(device_type(a.get_info().device_type)));
+    let mut last = String::from("no compatible hardware adapter");
+    for adapter in adapters {
+        let info = adapter.get_info();
+        let usages = TextureUsages::STORAGE_BINDING | TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_SRC | TextureUsages::COPY_DST;
+        if backend(info.backend) == "other" || rank(device_type(info.device_type)) > 2
+            || !adapter.is_surface_supported(surface) || !baseline().check_limits(&adapter.limits())
+            || !adapter.get_downlevel_capabilities().flags.contains(wgpu::DownlevelFlags::COMPUTE_SHADERS)
+            || !adapter.get_texture_format_features(wgpu::TextureFormat::Rgba32Float).allowed_usages.contains(usages) { continue; }
+        let caps = surface.get_capabilities(&adapter);
+        if !caps.usages.contains(TextureUsages::RENDER_ATTACHMENT)
+            || !caps.formats.iter().any(|f| matches!(f, wgpu::TextureFormat::Bgra8UnormSrgb | wgpu::TextureFormat::Rgba8UnormSrgb))
+            || !caps.present_modes.contains(&wgpu::PresentMode::Fifo)
+            || !caps.alpha_modes.iter().any(|a| matches!(a, wgpu::CompositeAlphaMode::Opaque | wgpu::CompositeAlphaMode::PreMultiplied)) { continue; }
+        match pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+            label: Some("graphics-surface-device"), required_features: wgpu::Features::empty(), required_limits: baseline(),
+        }, None)) {
+            Ok((device, queue)) => return Ok(DeviceSession { instance, adapter, device, queue }),
+            Err(e) => last = e.to_string().chars().take(1024).collect(),
+        }
+    }
+    Err(last)
+}
 #[cfg(test)]
 mod tests {
     use super::*;

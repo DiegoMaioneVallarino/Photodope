@@ -14,6 +14,7 @@ export function layer(path) {
 }
 export function assertEdge(from, to) {
   if (from === to) return;
+  if (from === 'kernel/gpu-surface' && to === 'kernel/gpu-device') return;
   if (from === 'kernel/temporal-domain' && to === 'kernel/time') return;
   if (from === 'kernel/spatial-domain' && to === 'kernel/operator-contracts') return;
   if (from === 'kernel/evaluation-scheduler' && to === 'kernel/dependency-planner') return;

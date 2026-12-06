@@ -327,3 +327,14 @@ Status: cumulative GPU negotiation candidate delivered; native acceptance open. 
 - [ ] Cargo resolution, native tests, actual GPU/driver acceptance, format/shader conformance, device-loss handling, surface integration, lockfiles, full Vite build, browser regression and Windows/user acceptance pending.
 
 Acceptance: `cargo test --workspace`, `node scripts/check-native.mjs`, native `--gpu-json` probe and `npm run inspect:gpu -- gpu-probe.json`; see `ARCHITECTURE_B025.md`. Next B026 — GPU Surface & Presentation.
+
+## v0.26.0 — B026 / 216
+
+Status: cumulative presentation source candidate delivered; native/latency acceptance open. 26 / 216 = 12.04% planned builds delivered, not feature completion. Phase 3: 2 / 12 (16.67% delivered).
+
+- [x] Product-neutral surface-aware adapter selection, native owned surface/configure/acquire/clear/submit/present candidate, resize/minimize, bounded retry and terminal OOM handling. Manual winit window and CPU-side timing instrumentation. Native code uncompiled/unrun.
+- [x] Standalone TS policy model with deterministic sRGB/FIFO configuration, physical extent validation, immutable frame leases, suspend/reconfigure/terminal transitions. 26 new tests including 100 lifecycle cycles.
+- [x] 491 cumulative Node tests, 26 optional Python cases, strict reference TS, 25-package/42-source boundary scan, 16 neutral/23 CLI closure, recovery and 48-case CPU conformance passed. UI unchanged except version label.
+- [ ] Cargo resolution and four new Rust tests, hardware surface presentation, device-loss callback/recreation, actual latency gate, native-to-React integration, lockfiles, Vite build, browser regression, remote CI and Windows/user acceptance pending.
+
+Acceptance: `npm run gate:graph`, `cargo test --workspace`, `node scripts/check-native.mjs`, `npm run demo:surface`; manual hardware checklist in `ARCHITECTURE_B026.md`. Next B027 — Texture, Buffer & Memory Management.

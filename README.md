@@ -104,3 +104,12 @@ npm run inspect:gpu -- gpu-probe.json
 ```
 
 The new product-neutral `graphics-gpu-device` Rust crate targets wgpu 0.19.4 and provides native adapter enumeration, capability preflight, device request fallback and a live device/queue session. The TypeScript `@graphics/gpu-device` package validates versioned diagnostic snapshots. Test the parser without hardware with `npm run inspect:gpu -- fixtures/gpu-probe-synthetic-v1.json`. A report never enables GPU execution; the existing CPU renderer remains active. Native compilation/device creation is unverified because Cargo is unavailable here. See `docs/ARCHITECTURE_B025.md` for provisional limits and acceptance steps. 465 cumulative Node tests and 26 optional Python cases passed; full native/platform acceptance remains pending.
+
+### B026 — Native GPU surface & presentation candidate
+
+```cmd
+npm run test:gpu-surface
+npm run demo:surface
+```
+
+The second command requires Cargo, a graphical desktop and compatible hardware. It opens a separate native winit window candidate, negotiates a surface-compatible wgpu device, configures an sRGB FIFO surface, and clears/presents it without pixel readback. The probe prints CPU-side acquisition/submit/present-call timings, not display latency. The TypeScript surface lifecycle model passed 26 tests; native compilation, actual presentation and the latency gate are still open. No GPU graph evaluation or React canvas integration. See `docs/ARCHITECTURE_B026.md`.

@@ -10,3 +10,5 @@ graphics-kernel.workspace = true
 graphics-operators.workspace = true
 graphics-gpu-device.workspace = true
 serde_json = "1"
+graphics-gpu-surface.workspace = true
+winit = { version = "=0.29.15", default-features = false, features = ["rwh_06", "x11"] }
