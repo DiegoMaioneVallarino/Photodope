@@ -35,7 +35,7 @@ import {ContractCatalog,ContractError,normalizeRequest,requiredInputs} from '@gr
 import type {Domain,Request} from '@graphics/operator-contracts';
 import {ParameterGraph} from '@graphics/parameters';
 import {Rational,TimePoint} from '@graphics/temporal';
-import {resolveDependencies,resolveDependencyBatch} from '@graphics/dependency-planner';
+import {resolveDependencies,resolveDependencyBatch,PLAN_LIMITS} from '@graphics/dependency-planner';
 import {coverTiles,DEFAULT_TILE_SIZE} from '@graphics/spatial-domain';
 import {coverFrames,FRAME_LIMITS,TemporalError} from '@graphics/temporal-domain';
 function prepareGraph(text:string,signatureText:string,contractText:string,data:unknown) {
@@ -124,4 +124,19 @@ export function planGraphFrames(text:string,signatureText:string,contractText:st
   const batch=resolveDependencyBatch(ir,contracts,domain,{node:node.index,port:node.outputs.findIndex(p=>p.id===port)},requests,sample);
   const frames=temporal.frames.map((frame,i)=>Object.freeze({...frame,roots:Object.freeze(regions.map((region,j)=>Object.freeze({rootTask:batch.rootTasks[i*regions.length+j],region,crop:spatial?spatial.tiles[j].coverage:first.region,tile:spatial?Object.freeze({column:spatial.tiles[j].column,row:spatial.tiles[j].row}):null})))}));
   return Object.freeze({version:1 as const,document:ir.documentId,mode:e.mode,temporal,spatial,frames:Object.freeze(frames),batch,rendering:false as const});
+}
+
+/** B021: trusted single-root plans for sequential tile execution. Compile once;
+ * bound the sum of tasks/edges (including duplicates) across all tile plans. */
+export function planGraphTileEvaluations(text:string,signatureText:string,contractText:string,requestText:string,tileSize=DEFAULT_TILE_SIZE,data:unknown={}) {
+  const {ir,contracts,domain,node,port,request,sample}=preparePlan(text,signatureText,contractText,requestText,data);
+  const coverage=coverTiles(domain.bounds,request.region,tileSize),address={node:node.index,port:node.outputs.findIndex(p=>p.id===port)};
+  let tasks=0,dependencies=0;
+  const plans=coverage.tiles.map(tile=>{
+    const plan=resolveDependencies(ir,contracts,domain,address,{...request,region:tile.region},sample);
+    tasks+=plan.statistics.tasks;dependencies+=plan.statistics.dependencies;
+    if(tasks>PLAN_LIMITS.tasks||dependencies>PLAN_LIMITS.dependencies)throw new RangeError('tile execution plan budget exceeded');
+    return plan;
+  });
+  return Object.freeze({coverage,plans:Object.freeze(plans)});
 }

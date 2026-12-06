@@ -2,14 +2,15 @@
 import { open, stat as statPath, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { deflateSync } from 'node:zlib';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, toSrgb8, CPU_OPERATORS } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, toSrgb8, CPU_OPERATORS } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B020)
+const usage = `Graphics Platform headless (B021)
   capabilities
+  render-cpu-tiles <graph.json> <request.json> <tile-size> <output.png> [data.json]
   render-cpu <graph.json> <request.json> <new-output.png> [data.json]
   validate <graph.json>
   compile-ir <graph.json> <signatures.json>
@@ -24,7 +25,7 @@ const usage = `Graphics Platform headless (B020)
   recover-preview <journal.jsonl>
   verify-resource <graph.json> <sha256:hash> <blob>
 Exit 0: success; 1: invalid input/error; 2: partial recovery, resource mismatch or incompatible ports.
-Only render-cpu writes a file; existing output files are never overwritten. CPU reference subset only.`;
+Only render-cpu and render-cpu-tiles write files; existing output files are never overwritten. CPU reference subset only.`;
 
 // Bound reads even if a regular file grows between stat and read.
 async function readBounded(path, max) {
@@ -62,6 +63,12 @@ function png(width,height,rgba){
 }
 async function run([command, ...args]) {
   switch (command) {
+    case 'render-cpu-tiles': {
+      arity(args,4,5);if(!/^[1-9][0-9]{0,3}$/.test(args[2])||!/\.png$/i.test(args[3]))throw new Error('integer tile size and .png output required');
+      const r=new CpuSpatialSession().render(await readText(args[0]),await readText(args[1]),Number(args[2]),args[4]?JSON.parse(await readText(args[4])):{});
+      const image=png(r.region.width,r.region.height,toSrgb8(r.root,r.region));await writeFile(args[3],image,{flag:'wx'});
+      return {rendering:true,backend:'cpu-reference-tiled',pixelFormat:r.pixelFormat,region:r.region,output:args[3],pngBytes:image.length,statistics:r.statistics,tiles:r.tiles};
+    }
     case 'render-cpu': {
       arity(args,3,4); if(!/\.png$/i.test(args[2]))throw new Error('output must be a .png file');
       const r=new CpuReferenceSession().render(await readText(args[0]),await readText(args[1]),args[3]?JSON.parse(await readText(args[3])):{});

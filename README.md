@@ -1,6 +1,6 @@
 # Photodope v0.20.0 — CPU Reference Evaluator
 
-B020 / 216 · Spatiotemporal Graph · CPU reference rendering candidate; full platform acceptance pending.
+B021 / 216 · Spatiotemporal Graph · spatial cache and tiled CPU rendering candidate; full platform acceptance pending.
 
 ## Update
 
@@ -38,11 +38,11 @@ JSON CLI (read-only except explicit render-cpu), product-neutral reference facad
 
 ## Incremental evaluation
 
-`npm run demo:incremental` runs a trusted synthetic byte-artifact evaluator over the diamond graph. It demonstrates cold, unchanged and partially invalidated generations. The engine retains only the last successful request DAG, compares local semantics and producer tokens, and rejects nonpure operators and serialized plans. This synthetic demo remains separate from the real CPU rendering path. See `docs/ARCHITECTURE_B017.md` for host obligations and provisional memory limits.
+`npm run demo:incremental` runs a trusted synthetic byte-artifact evaluator over the diamond graph. It demonstrates cold, unchanged and partially invalidated generations. By default the engine retains only the last successful request DAG, compares local semantics and producer tokens, and rejects nonpure operators and serialized plans. This synthetic demo remains separate from the real CPU rendering path. See `docs/ARCHITECTURE_B017.md` for host obligations and provisional memory limits.
 
 ## Spatial planning
 
-`plan-tiles` partitions a requested ROI into canonical tiles and emits one shared multi-root request DAG with a crop per tile. Native pixel scale, zero-anchored grid, default 256 pixels (explicit CLI size), powers of two 16–1024, at most 256 tiles. The fixture uses 128-pixel tiles and yields four roots and 16 unique tasks. Full-frame producers can be shared across roots. No pixel rendering, batch execution or spatial cache yet. See `docs/ARCHITECTURE_B018.md`.
+`plan-tiles` partitions a requested ROI into canonical tiles and emits one shared multi-root request DAG with a crop per tile. Native pixel scale, zero-anchored grid, default 256 pixels (explicit CLI size), powers of two 16–1024, at most 256 tiles. The fixture uses 128-pixel tiles and yields four roots and 16 unique tasks. Full-frame producers can be shared across roots. The B018 batch remains inspection-only; B021 adds sequential tile execution and a spatial cache. See `docs/ARCHITECTURE_B018.md`.
 
 ## Temporal planning
 
@@ -54,8 +54,17 @@ JSON CLI (read-only except explicit render-cpu), product-neutral reference facad
 npm run headless -- render-cpu fixtures/cpu-graph-v1.json fixtures/cpu-request-v1.json cpu-render.png
 ```
 
-The explicit command writes a new PNG (no overwrite). Five host-owned CPU operators: solid, gradient, checker, box blur and source-over. The fixture renders 640×384 pixels using six tasks. Internally packed premultiplied linear-sRGB RGBA Float32 LE; export converts to straight sRGB RGBA8. `CpuReferenceSession` reuses valid results from the last successful generation. Provisional limits: 524,288 pixels per artifact, radius 64, 32 MiB blur scratch, inherited incremental cache limits. No resource decoding, tile-batch execution, native/GPU rendering or UI integration. See `docs/ARCHITECTURE_B020.md`.
+The explicit command writes a new PNG (no overwrite). Five host-owned CPU operators: solid, gradient, checker, box blur and source-over. The fixture renders 640×384 pixels using six tasks. Internally packed premultiplied linear-sRGB RGBA Float32 LE; export converts to straight sRGB RGBA8. `CpuReferenceSession` reuses valid results from the last successful generation. Provisional limits: 524,288 pixels per artifact, radius 64, 32 MiB blur scratch, inherited incremental cache limits. No resource decoding, native/GPU rendering or UI integration. See `docs/ARCHITECTURE_B020.md`.
+
+## Spatial cache and tiled CPU rendering
+
+```cmd
+npm run demo:spatial-cache
+npm run headless -- render-cpu-tiles fixtures/cpu-graph-v1.json fixtures/cpu-request-v1.json 128 tiled.png
+```
+
+`CpuSpatialSession` retains exact request artifacts between renders and assembles canonical tiles. `IncrementalEngine` spatial retention is opt-in; trusted hosts can notify `invalidateRegion` before changing mutable source pixels. Cached reverse dependencies propagate dirty regions through halos. In the demo, 16 changed source pixels invalidate six of 96 task visits; edited tiles match cold evaluation byte-for-byte. No actual painting tool, disk cache, GPU or temporal-range invalidation yet. Tile execution commits per tile, not atomically across a batch. See `docs/ARCHITECTURE_B021.md`.
 
 ## Validation
 
-322 Node tests (21 new), 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module import closure, targeted strict TypeScript, PNG verification and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+342 Node tests (20 new), 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module import closure, targeted strict TypeScript, PNG verification and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

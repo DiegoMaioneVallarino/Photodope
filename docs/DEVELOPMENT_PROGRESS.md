@@ -269,3 +269,15 @@ Status: cumulative CPU reference candidate delivered; local acceptance deferred.
 - [ ] Image resource decoding, batch tile/sequence execution, spatial/temporal caches, Rust/GPU parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; render using `npm run headless -- render-cpu fixtures/cpu-graph-v1.json fixtures/cpu-request-v1.json cpu-render.png` (new output path). See `ARCHITECTURE_B020.md`. Next B021 — Spatial Cache & Dirty Regions.
+
+
+## v0.21.0 — B021 / 216
+
+Status: cumulative spatial cache candidate delivered; local acceptance deferred. 21 / 216 = 9.72% planned builds delivered, not feature completion. Phase 2: 9 / 12 (75%).
+
+- [x] Opt-in bounded spatial retention, cohort-recency eviction, exact request identity, explicit dirty region notifications and reverse token propagation; default B017 latest behavior unchanged.
+- [x] Sequential canonical tile CPU execution, crop assembly, per-tile diagnostics, tiled PNG CLI. Trusted source pixel edit demo: 6 recalculated / 90 reused tasks, 2 changed output tiles, byte-identical to cold tiled render.
+- [x] 20 new Node tests, 342 cumulative Node tests, 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module closure, targeted strict TS, schema drift check, recovery/incremental/spatial demos passed. UI unchanged except version labels; no new browser run.
+- [ ] Temporal range invalidation, arbitrary ROI stitching, atomic multi-root execution, disk/GPU caches, real raster edit integration, full npm install, Vite build, Rust/native conformance, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run demo:spatial-cache && npm run build`; see `ARCHITECTURE_B021.md`. Next B022 — Temporal Cache & Invalidation.

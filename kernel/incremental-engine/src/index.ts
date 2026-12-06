@@ -3,32 +3,59 @@
  * No executable code is loaded from a document or a serialized plan. */
 import {planContext} from '@graphics/dependency-planner';
 import type {DependencyPlan,PlanTask} from '@graphics/dependency-planner';
-import type {Domain,Request,OperatorContract} from '@graphics/operator-contracts';
+import {rect} from '@graphics/operator-contracts';
+import type {Rect,Domain,Request,OperatorContract} from '@graphics/operator-contracts';
 import type {OperatorSignature} from '@graphics/graph-ir';
 export const INCREMENTAL_LIMITS=Object.freeze({resultBytes:8*1024*1024,cacheBytes:64*1024*1024,metadataBytes:16*1024*1024,inputBytes:64*1024*1024});
 export type EvaluationInput=Readonly<{port:string;requested:Request;produced:Request;bytes:Uint8Array}>;
 export type EvaluationTask=Readonly<{document:string;domain:Domain;node:string;port:string;plan:PlanTask['plan'];contract:OperatorContract;signature:OperatorSignature;inputs:readonly EvaluationInput[]}>;
 export type ArtifactEvaluator=(task:EvaluationTask)=>Uint8Array;
 export type TaskTrace=Readonly<{task:number;node:string;port:string;status:'evaluated'|'reused';reason:'new-request'|'local-change'|'dependency-change'|'unchanged';bytes:number}>;
-export type EvaluationResult=Readonly<{generation:number;root:Uint8Array;produced:Request;requested:Request;trace:readonly TaskTrace[];statistics:Readonly<{evaluated:number;reused:number;retainedBytes:number;estimatedKeyBytes:number}>}>;
+export type EvaluationResult=Readonly<{generation:number;root:Uint8Array;produced:Request;requested:Request;trace:readonly TaskTrace[];statistics:Readonly<{evaluated:number;reused:number;retainedBytes:number;estimatedKeyBytes:number;evicted?:number}>}>;
 export class EvaluationError extends Error {
   readonly code:'UNSUPPORTED'|'LIMIT'|'INVALID_RESULT'|'BUSY';
   constructor(code:EvaluationError['code'],message:string){super(message);this.name='EvaluationError';this.code=code;}
 }
-type Entry=Readonly<{token:bigint;local:string;definition:string;dependencies:readonly bigint[];bytes:Uint8Array}>;
+export type CacheOptions=Readonly<{retention?:'latest'|'spatial';cacheBytes?:number}>;
+export type DirtyRegion=Readonly<{document:string;node:string;port?:string;region:Rect}>;
+export type DirtyReport=Readonly<{direct:number;transitive:number;removed:number;releasedBytes:number}>;
+type Entry=Readonly<{token:bigint;local:string;definition:string;dependencies:readonly bigint[];bytes:Uint8Array;node:string;port:string;region:Rect;keyBytes:number}>;
+const overlaps=(a:Rect,b:Rect)=>a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;
+const MAX_ENTRIES=4096;
 const identity=(t:PlanTask)=>JSON.stringify([t.node,t.port,t.plan.request]);
 const same=(a:readonly bigint[],b:readonly bigint[])=>a.length===b.length&&a.every((v,i)=>v===b[i]);
-/** Retains only the most recent successful request DAG. A failed run leaves that
+/** Default retains only the most recent successful request DAG. Spatial mode retains older exact requests within budgets. A failed run leaves that
  * generation intact. Buffers are copied at the host boundary, not shared mutably.
  * Limits cover retained artifacts, input copies and estimated key text separately,
  * not total process memory or allocations inside trusted evaluators. */
 export class IncrementalEngine {
   readonly #evaluate:ArtifactEvaluator;
   #entries=new Map<string,Entry>();
-  #scope='';#token=0n;#generation=0;#busy=false;
-  constructor(evaluate:ArtifactEvaluator){if(typeof evaluate!=='function')throw new TypeError('trusted evaluator required');this.#evaluate=evaluate;}
+  #scope='';#document='';#token=0n;#generation=0;#busy=false;
+  readonly #retention:'latest'|'spatial';readonly #budget:number;
+  constructor(evaluate:ArtifactEvaluator,options:CacheOptions={}){
+    if(typeof evaluate!=='function')throw new TypeError('trusted evaluator required');
+    this.#evaluate=evaluate;this.#retention=options.retention??'latest';this.#budget=options.cacheBytes??INCREMENTAL_LIMITS.cacheBytes;
+    if(!['latest','spatial'].includes(this.#retention)||!Number.isSafeInteger(this.#budget)||this.#budget<1||this.#budget>INCREMENTAL_LIMITS.cacheBytes)throw new RangeError('invalid cache options');
+  }
+  get cache(){let bytes=0,keyBytes=2*this.#scope.length;for(const e of this.#entries.values()){bytes+=e.bytes.byteLength;keyBytes+=e.keyBytes;}return Object.freeze({entries:this.#entries.size,bytes,estimatedKeyBytes:keyBytes,retention:this.#retention});}
+  /** Trusted host must notify before the next render when mutable source pixels change.
+   * All times/qualities are invalidated conservatively. Follow actual cached dependency tokens,
+   * including halo and full-frame producers; no inference from visual layer names. */
+  invalidateRegion(change:DirtyRegion):DirtyReport {
+    if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');
+    if(typeof change.document!=='string'||!change.document||typeof change.node!=='string'||!change.node||(change.port!==undefined&&(typeof change.port!=='string'||!change.port)))throw new TypeError('invalid dirty target');
+    const region=rect(change.region),dirty=new Set<bigint>(),reverse=new Map<bigint,bigint[]>(),queue:bigint[]=[];
+    if(change.document===this.#document)for(const e of this.#entries.values()){
+      if(e.node===change.node&&(change.port===undefined||e.port===change.port)&&overlaps(e.region,region)){dirty.add(e.token);queue.push(e.token);}
+      for(const d of e.dependencies){let list=reverse.get(d);if(!list){list=[];reverse.set(d,list);}list.push(e.token);}
+    }
+    const direct=dirty.size;for(let i=0;i<queue.length;i++)for(const t of reverse.get(queue[i])??[]){if(!dirty.has(t)){dirty.add(t);queue.push(t);}}
+    let releasedBytes=0;for(const [key,e] of this.#entries)if(dirty.has(e.token)){releasedBytes+=e.bytes.byteLength;this.#entries.delete(key);}
+    return Object.freeze({direct,transitive:dirty.size-direct,removed:dirty.size,releasedBytes});
+  }
   get generation(){return this.#generation;}
-  reset(){if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');this.#entries.clear();this.#scope='';}
+  reset(){if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');this.#entries.clear();this.#scope='';this.#document='';}
   run(plan:DependencyPlan):EvaluationResult {
     if(this.#busy)throw new EvaluationError('BUSY','evaluation in progress');
     const {domain,catalog}=planContext(plan);
@@ -47,7 +74,8 @@ export class IncrementalEngine {
         if(!def){const {id,version}=t.plan.operator,contract=catalog.get(id,version),signature=catalog.signature(id,version);def={key:JSON.stringify([contract,signature]),contract,signature};definitions.set(opKey,def);}
         const dependencies=t.dependencies.map(d=>ordered[d.sourceTask].token);
         // Conservative accounting: repeated definition strings are charged per task.
-        estimatedKeyBytes+=2*(key.length+local.length+def.key.length)+32*dependencies.length;
+        const keyBytes=2*(key.length+local.length+def.key.length)+32*dependencies.length;
+        estimatedKeyBytes+=keyBytes;
         if(estimatedKeyBytes>INCREMENTAL_LIMITS.metadataBytes)throw new EvaluationError('LIMIT','key metadata budget exceeded');
         const old=previous.get(key);
         let entry:Entry,reason:TaskTrace['reason'];
@@ -60,18 +88,27 @@ export class IncrementalEngine {
           const inputs=Object.freeze(t.dependencies.map(d=>Object.freeze({port:d.input,requested:d.requested,produced:plan.tasks[d.sourceTask].plan.request,bytes:ordered[d.sourceTask].bytes.slice()})));
           const result=this.#evaluate(Object.freeze({document:plan.document,domain,node:t.node,port:t.port,plan:t.plan,contract:def.contract,signature:def.signature,inputs}));
           if(!(result instanceof Uint8Array))throw new EvaluationError('INVALID_RESULT','evaluator must return Uint8Array');
-          if(result.byteLength>INCREMENTAL_LIMITS.resultBytes||retainedBytes+result.byteLength>INCREMENTAL_LIMITS.cacheBytes)throw new EvaluationError('LIMIT','artifact budget exceeded');
+          if(result.byteLength>INCREMENTAL_LIMITS.resultBytes||retainedBytes+result.byteLength>this.#budget)throw new EvaluationError('LIMIT','artifact budget exceeded');
           // Uint8Array.from also detaches Node Buffer views from host memory.
-          entry=Object.freeze({token:++token,local,definition:def.key,dependencies:Object.freeze(dependencies),bytes:Uint8Array.from(result)});evaluated++;
+          entry=Object.freeze({token:++token,local,definition:def.key,dependencies:Object.freeze(dependencies),bytes:Uint8Array.from(result),node:t.node,port:t.port,region:t.plan.request.region,keyBytes});evaluated++;
         }
         retainedBytes+=entry.bytes.byteLength;
-        if(retainedBytes>INCREMENTAL_LIMITS.cacheBytes)throw new EvaluationError('LIMIT','retained artifact budget exceeded');
+        if(retainedBytes>this.#budget)throw new EvaluationError('LIMIT','retained artifact budget exceeded');
         next.set(key,entry);ordered.push(entry);
         trace.push(Object.freeze({task:t.id,node:t.node,port:t.port,status:reason==='unchanged'?'reused':'evaluated',reason,bytes:entry.bytes.byteLength}));
       }
+      // Current DAG must fit in full. Keep newest older requests only within remaining budgets.
+      // Old entries with evicted dependencies cannot falsely hit: recomputed tokens never repeat.
+      let evicted=0;
+      if(this.#retention==='spatial'){
+        const older=[...previous].filter(([key])=>!next.has(key));const kept:[string,Entry][]=[];
+        for(let i=older.length-1;i>=0;i--){const [key,e]=older[i];if(next.size+kept.length>=MAX_ENTRIES||retainedBytes+e.bytes.byteLength>this.#budget||estimatedKeyBytes+e.keyBytes>INCREMENTAL_LIMITS.metadataBytes){evicted++;continue;}kept.push([key,e]);retainedBytes+=e.bytes.byteLength;estimatedKeyBytes+=e.keyBytes;}
+        // Map order is oldest to newest; current tasks are the newest cohort.
+        const current=[...next];next.clear();for(const [key,e] of kept.reverse())next.set(key,e);for(const [key,e] of current)next.set(key,e);
+      }
       const root=ordered[plan.rootTask].bytes.slice(),generation=this.#generation+1;
-      const result=Object.freeze({generation,root,produced:plan.tasks[plan.rootTask].plan.request,requested:plan.requested,trace:Object.freeze(trace),statistics:Object.freeze({evaluated,reused,retainedBytes,estimatedKeyBytes})});
-      this.#entries=next;this.#scope=scope;this.#token=token;this.#generation=generation;
+      const result=Object.freeze({generation,root,produced:plan.tasks[plan.rootTask].plan.request,requested:plan.requested,trace:Object.freeze(trace),statistics:Object.freeze({evaluated,reused,retainedBytes,estimatedKeyBytes,...(this.#retention==='spatial'?{evicted}: {})})});
+      this.#entries=next;this.#scope=scope;this.#document=plan.document;this.#token=token;this.#generation=generation;
       return result;
     }finally{this.#busy=false;}
   }

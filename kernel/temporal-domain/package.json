@@ -1,1 +1,1 @@
-{"name":"@graphics/temporal-domain","version":"0.20.0","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@graphics/kernel-time":"0.20.0"}}
+{"name":"@graphics/temporal-domain","version":"0.21.0","private":true,"type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@graphics/kernel-time":"0.21.0"}}

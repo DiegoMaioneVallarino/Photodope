@@ -1,5 +1,5 @@
 /** B012: product-neutral reference host. No filesystem, UI or renderer dependencies. */
-import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies, planGraphTiles, planGraphFrames } from '@graphics/graph-compiler';
+import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies, planGraphTiles, planGraphFrames, planGraphTileEvaluations } from '@graphics/graph-compiler';
 import { decodeDocument, snapshotJson } from '@graphics/graph-document';
 import { ParameterGraph } from '@graphics/parameters';
 import { Rational, TimePoint, TimeRange } from '@graphics/temporal';
@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -83,7 +83,7 @@ export const inspectTilePlan = planGraphTiles;
 export const inspectFramePlan = planGraphFrames;
 
 import {IncrementalEngine} from '@graphics/incremental-engine';
-import {CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,CPU_OPERATORS,PIXEL_FORMAT,evaluateCpu,toSrgb8} from '@graphics/cpu-reference';
+import {CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,CPU_OPERATORS,CPU_LIMITS,PIXEL_FORMAT,evaluateCpu,toSrgb8} from '@graphics/cpu-reference';
 export {CPU_OPERATORS,PIXEL_FORMAT,toSrgb8};
 /** Reference host: explicit fixed catalog; no executable code from documents. */
 export class CpuReferenceSession {
@@ -94,4 +94,33 @@ export class CpuReferenceSession {
     return Object.freeze({...result,pixelFormat:PIXEL_FORMAT,region:result.produced.region});
   }
   reset(){this.#engine.reset();}
+}
+
+import type {DirtyRegion} from '@graphics/incremental-engine';
+/** B021: fixed CPU catalog, persistent in-memory exact request cache and sequential
+ * canonical tile assembly. Each tile commits independently; not a batch transaction. */
+export class CpuSpatialSession {
+  readonly #engine:IncrementalEngine;
+  constructor(cacheBytes?:number){this.#engine=new IncrementalEngine(evaluateCpu,{retention:'spatial',cacheBytes});}
+  get cache(){return this.#engine.cache;}
+  reset(){this.#engine.reset();}
+  invalidateRegion(change:DirtyRegion){return this.#engine.invalidateRegion(change);}
+  render(text:string,requestText:string,tileSize=256,data:unknown={}) {
+    const {coverage,plans}=planGraphTileEvaluations(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,requestText,tileSize,data);
+    const region=coverage.roi,pixels=region.width*region.height;
+    if(!Number.isSafeInteger(pixels)||pixels>CPU_LIMITS.pixels)throw new RangeError('assembled pixel budget exceeded');
+    const root=new Uint8Array(pixels*16),tiles=[];
+    let evaluated=0,reused=0,evicted=0;
+    for(const [i,tile] of coverage.tiles.entries()){
+      const result=this.#engine.run(plans[i]),p=result.produced.region,c=tile.coverage;
+      // Copy the requested intersection, not the whole tile or promoted frame.
+      for(let y=c.y;y<c.y+c.height;y++){
+        const from=((y-p.y)*p.width+c.x-p.x)*16,to=((y-region.y)*region.width+c.x-region.x)*16;
+        root.set(result.root.subarray(from,from+c.width*16),to);
+      }
+      evaluated+=result.statistics.evaluated;reused+=result.statistics.reused;evicted+=result.statistics.evicted??0;
+      tiles.push(Object.freeze({column:tile.column,row:tile.row,region:tile.region,crop:c,trace:result.trace,statistics:result.statistics}));
+    }
+    return Object.freeze({root,region,pixelFormat:PIXEL_FORMAT,tiles:Object.freeze(tiles),coverage,statistics:Object.freeze({evaluated,reused,evicted,retainedBytes:this.cache.bytes,entries:this.cache.entries})});
+  }
 }
