@@ -1,0 +1,19 @@
+{
+  "format": "graphics.component-instance",
+  "version": 1,
+  "id": "soft",
+  "component": {
+    "id": "graphic-study",
+    "revision": 1,
+    "policy": "pinned"
+  },
+  "overrides": {
+    "accent": [
+      0.95,
+      0.42,
+      0.04,
+      0.78
+    ],
+    "softness": 14
+  }
+}

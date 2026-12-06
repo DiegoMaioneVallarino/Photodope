@@ -57,6 +57,7 @@
     "operators/generators/src",
     "operators/filters/src",
     "operators/compositing/src",
-    "operators/color/src"
+    "operators/color/src",
+    "shared/component-runtime/src"
   ]
 }

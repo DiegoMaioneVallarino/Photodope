@@ -1,6 +1,6 @@
-# Photodope v0.31.0 — Shared Operator Packages
+# Photodope v0.32.0 — Component Runtime & Typed Slots
 
-B031 / 216 · Shared Graphics Runtime · static shared CPU operator library passed; native acceptance pending.
+B032 / 216 · Shared Graphics Runtime · isolated component specialization and numeric/color CPU rendering passed; native acceptance pending.
 
 ## Update
 
@@ -157,3 +157,13 @@ npm run demo:operator-library
 ```
 
 The default six CPU operators are now composed from four versioned logical packages. The extended profile adds `color.invert@1` without editing the kernel. Host-selected static packages only, pure synchronous CPU evaluation; no dynamic loading, GPU dispatch or arbitrary-package persistent cache. Existing CPU sessions remain compatible. 48 B030 ROI digests, four frame digests and four cache keys matched. See `docs/ARCHITECTURE_B031.md` and `docs/validation/B031-operator-library-report.json`. Next B032 — Component Runtime & Typed Slots.
+
+## Component runtime (B032)
+
+```cmd
+npm run demo:component-runtime
+npm run headless -- materialize-component fixtures/headless-component.json fixtures/headless-instance.json
+npm run headless -- render-component reference fixtures/component-runtime-definition-v1.json fixtures/component-runtime-amber-v1.json fixtures/component-runtime-request-v1.json amber.png
+```
+
+Standalone immutable graph specialization; numeric/color slots render through the existing CPU operator library. Image/clip slots replace resource references; text slots are explicit external input bindings. The CPU render command rejects external media/text rather than ignoring them. Output must be a new PNG path. Exact component revisions, optional fallback to original sources, resource descriptor conflict checks and sequential variant cache reuse. See `docs/ARCHITECTURE_B032.md` and `docs/validation/B032-component-runtime-report.json`. Next B033 — Component Instances & Constraints.

@@ -390,3 +390,14 @@ Status: static shared CPU operator library delivered; native acceptance open. 31
 - [ ] Dynamic/sandboxed plugins, arbitrary-package persistent caching, GPU graph chaining and native package registration, Cargo (unavailable), Vite, browser regression, lockfiles, remote CI and Windows/user acceptance pending. UI unchanged except version label.
 
 Acceptance: `npm run gate:graph`, `npm run demo:operator-library`; see `ARCHITECTURE_B031.md`. Next B032 — Component Runtime & Typed Slots.
+
+
+## v0.32.0 — B032 / 216
+
+Status: standalone component materialization and numeric/color CPU variants delivered; native acceptance open. 32 / 216 = 14.81% planned builds delivered; phase 3: 8 / 12 (66.67%).
+
+- [x] Immutable specialization, typed slot resolution, constant parameter overrides, resource manifest rebinding and conflict checks, explicit text/media binding manifest, optional catalog checks, fail-closed CPU component session and PNG CLI.
+- [x] 27 new Node tests, 684 cumulative Node tests (all test files together; strengthened final assertion rerun), 26 Python cases, strict reference TS, 34-package/52-source boundary scan, 24 neutral/32 CLI closure, schema drift, recovery, B024 conformance and B028/B030/B031 demos passed. Three variants byte-identical to manual reference, 73,728 pixels; 6/0, 3/3, 2/4 evaluated/reused; immediate repeats 0/6.
+- [ ] Parent-graph instance expansion, constraints execution, media decoding, typography, nested components, version migration, GPU graph chaining, Cargo (unavailable), Vite, browser regression, lockfiles, CI and local acceptance pending. UI unchanged except version label.
+
+Acceptance: `npm run gate:graph`, `npm run demo:component-runtime`; see `ARCHITECTURE_B032.md`. Next B033 — Component Instances & Constraints.

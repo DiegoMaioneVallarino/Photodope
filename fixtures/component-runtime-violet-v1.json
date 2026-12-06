@@ -1,0 +1,11 @@
+{
+  "format": "graphics.component-instance",
+  "version": 1,
+  "id": "violet",
+  "component": {
+    "id": "graphic-study",
+    "revision": 1,
+    "policy": "pinned"
+  },
+  "overrides": {}
+}

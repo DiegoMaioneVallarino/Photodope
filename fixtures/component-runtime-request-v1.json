@@ -1,0 +1,28 @@
+{
+  "node": "mix",
+  "port": "image",
+  "request": {
+    "region": {
+      "x": -32,
+      "y": -16,
+      "width": 192,
+      "height": 128
+    },
+    "time": {
+      "clock": {
+        "kind": "document",
+        "id": "cpu-study"
+      },
+      "seconds": {
+        "numerator": "1",
+        "denominator": "1"
+      }
+    },
+    "scale": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "quality": "final",
+    "workingColor": "linear-srgb"
+  }
+}

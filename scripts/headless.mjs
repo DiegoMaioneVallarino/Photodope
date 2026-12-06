@@ -3,7 +3,7 @@ import { open, stat as statPath, writeFile, mkdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS, OperatorPackageSession, operatorPackageProfile } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, materializeComponentText, ComponentRenderSession, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS, OperatorPackageSession, operatorPackageProfile } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
@@ -11,7 +11,7 @@ import { previewJournalAdapter } from '../products/photodope/desktop/src/core/re
 
 import { DiskFrameCache } from './disk-frame-cache.mjs';
 
-const usage = `Graphics Platform headless (B031)
+const usage = `Graphics Platform headless (B032)
   render-cpu-cached-sequence <graph.json> <sequence.json> <cache-directory> <1|2|4> <new-output-directory> [data.json]
   capabilities
   list-operators <reference|extended>
@@ -30,6 +30,8 @@ const usage = `Graphics Platform headless (B031)
   plan-frames <graph.json> <signatures.json> <contracts.json> <sequence.json> [data.json]
   sample <graph.json> <seconds or n/d> <parameter or *> [data.json]
   resolve <component.json> <instance.json>
+  materialize-component <component.json> <instance.json> [signatures.json]
+  render-component <reference|extended> <component.json> <instance.json> <request.json> <new-output.png> [data.json]
   recover-preview <journal.jsonl>
   verify-resource <graph.json> <sha256:hash> <blob>
 Exit 0: success; 1: invalid input/error; 2: partial recovery, resource mismatch or incompatible ports.
@@ -147,6 +149,13 @@ async function run([command, ...args]) {
     case 'plan-operator': arity(args,4,5); return inspectOperatorPlan(await readText(args[0]),await readText(args[1]),await readText(args[2]),await readText(args[3]),args[4]?JSON.parse(await readText(args[4])):{});
     case 'validate': arity(args,1); return inspectGraph(await readText(args[0]));
     case 'sample': arity(args,3,4); return sampleParameters(await readText(args[0]), timeWire(args[1]), args[2], args[3] ? JSON.parse(await readText(args[3])) : {});
+    case 'materialize-component': arity(args,2,3); return materializeComponentText(await readText(args[0]),await readText(args[1]),args[2]?await readText(args[2]):undefined);
+    case 'render-component': {
+      arity(args,5,6);if(!/\.png$/i.test(args[4]))throw new Error('output must be a .png file');
+      const r=new ComponentRenderSession(operatorPackageProfile(args[0])).render(await readText(args[1]),await readText(args[2]),await readText(args[3]),args[5]?JSON.parse(await readText(args[5])):{});
+      const image=png(r.region.width,r.region.height,toSrgb8(r.root,r.region));await writeFile(args[4],image,{flag:'wx'});
+      return {rendering:true,backend:'cpu-component',component:r.component,revision:r.revision,instance:r.instance,region:r.region,output:args[4],pngBytes:image.length,statistics:r.statistics};
+    }
     case 'resolve': arity(args,2); return resolveComponent(await readText(args[0]), await readText(args[1]));
     case 'recover-preview': {
       arity(args,1); const result = await recoverJournal(previewJournalAdapter, await readBounded(args[0], JOURNAL_LIMITS.totalBytes));

@@ -9,7 +9,7 @@ const read = file => JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const manifest = read('package.json');
 const packages = new Map(manifest.workspaces.map(dir => [read(`${dir}/package.json`).name,{dir,manifest:read(`${dir}/package.json`)}]));
 const rel = p => path.relative(root,p).split(path.sep).join('/');
-const shared = /^shared\/(action-registry|operation-engine|temporal|parameters|graph-document|component-contracts|recovery)\/src\//;
+const shared = /^shared\/(action-registry|operation-engine|temporal|parameters|graph-document|component-contracts|component-runtime|recovery)\/src\//;
 function closure(entry, cli) {
   const visited = new Set();
   function visit(file) {

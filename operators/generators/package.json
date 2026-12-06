@@ -1,13 +1,13 @@
 {
   "name": "@graphics/generators",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/pixel-core": "0.31.0",
-    "@graphics/operator-library": "0.31.0"
+    "@graphics/pixel-core": "0.32.0",
+    "@graphics/operator-library": "0.32.0"
   }
 }

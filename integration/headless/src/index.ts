@@ -1,15 +1,16 @@
 /** B012: product-neutral reference host. No filesystem, UI or renderer dependencies. */
 import { compileGraphText, decodeCatalog, inspectPortCompatibility, compileCompatibleGraphText, planGraphOperator, planGraphDependencies, planGraphTiles, planGraphFrames, planGraphTileEvaluations, planGraphFrameEvaluations } from '@graphics/graph-compiler';
-import { decodeDocument, snapshotJson } from '@graphics/graph-document';
+import { decodeDocument, encodeDocument, snapshotJson } from '@graphics/graph-document';
 import { ParameterGraph } from '@graphics/parameters';
 import { Rational, TimePoint, TimeRange } from '@graphics/temporal';
 import { decodeComponent, decodeInstance, resolveSlots } from '@graphics/component-contracts';
+import {materializeComponent} from '@graphics/component-runtime';
 import { Journal, verifyResource } from '@graphics/recovery';
 import type { JournalAdapter } from '@graphics/recovery';
 
 export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
-  graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
+  graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true, componentMaterialization: 'isolated-graph-specialization', componentRendering: 'numeric-color-cpu-subset',
   journalRecovery: true, resourceVerification: true,
   operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', frameCache: 'trusted-adapter-content-addressed', proxyFactors: Object.freeze([1,2,4]), operatorPackages: 'trusted-static-cpu-library', gpuRendering: false, nativeTransport: false, server: false,
 } as const);
@@ -255,4 +256,22 @@ export function operatorPackageProfile(profile:unknown):readonly OperatorPackage
   if(profile==='reference')return REFERENCE_PACKAGES;
   if(profile==='extended')return EXTENDED_PACKAGES;
   throw new RangeError('operator profile must be reference or extended');
+}
+
+/** B032: explicit materialization. Text and media bindings are not silently discarded. */
+export function materializeComponentText(definitionText:string,instanceText:string,catalogText?:string){
+  const d=decodeComponent(definitionText),i=decodeInstance(instanceText,d);
+  return materializeComponent(d,i,catalogText===undefined?undefined:decodeCatalog(catalogText));
+}
+/** A host-owned library and incremental cache, shared across isolated variants. */
+export class ComponentRenderSession {
+  readonly #session:OperatorPackageSession;
+  constructor(packages:readonly OperatorPackage[]=REFERENCE_PACKAGES){this.#session=new OperatorPackageSession(packages);}
+  reset(){this.#session.reset();}
+  render(definitionText:string,instanceText:string,requestText:string,data:unknown={}){
+    const materialized=materializeComponentText(definitionText,instanceText,this.#session.library.signaturesJson);
+    if(materialized.requiresExternalInputs)throw new Error('component requires external text/media input support; CPU component rendering unavailable');
+    const result=this.#session.render(encodeDocument(materialized.graph),requestText,data);
+    return Object.freeze({...result,component:materialized.component,revision:materialized.revision,instance:materialized.instance});
+  }
 }

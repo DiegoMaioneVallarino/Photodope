@@ -1,0 +1,44 @@
+{
+  "build": "B032",
+  "status": "pass",
+  "scope": "isolated-component-cpu-reference",
+  "variants": [
+    {
+      "instance": "violet",
+      "pixels": 24576,
+      "evaluated": 6,
+      "reused": 0,
+      "warmReused": 6,
+      "sha256": "f888f09b7e0b5446eac72c094316be6d64ca194b65b26a38bca1a1e3c95dacc4",
+      "manualByteEqual": true
+    },
+    {
+      "instance": "amber",
+      "pixels": 24576,
+      "evaluated": 3,
+      "reused": 3,
+      "warmReused": 6,
+      "sha256": "2ddcca9c88bca64d6a3b881b89c1362f60f0bdd897c9f58ab9ba392a806c6dba",
+      "manualByteEqual": true
+    },
+    {
+      "instance": "soft",
+      "pixels": 24576,
+      "evaluated": 2,
+      "reused": 4,
+      "warmReused": 6,
+      "sha256": "01a9c8614918daf6a3c033ed254e88590f4760165b92e80b113f91f4ca5ad524",
+      "manualByteEqual": true
+    }
+  ],
+  "media": {
+    "bindings": 2,
+    "textBindings": 1,
+    "textPortValidation": "unverified",
+    "requiresExternalInputs": true,
+    "dependentParameter": 33.75
+  },
+  "nativeValidated": false,
+  "gpuValidated": false,
+  "uiValidated": false
+}
