@@ -349,3 +349,13 @@ Status: cumulative GPU resource management candidate delivered; native acceptanc
 - [ ] Cargo resolution and five Rust tests, hardware allocation/clear/reuse, asynchronous native fences, physical VRAM telemetry, device-loss recovery, GPU dispatch, full Vite build, browser regression, remote CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm run gate:graph`, `npm run demo:resources`, `cargo test --workspace`, `npm run check:native`, `npm run probe:resources`; see `ARCHITECTURE_B027.md`. Next B028 — GPU Tile Evaluation.
+
+## v0.28.0 — B028 / 216
+
+Status: cumulative GPU compute source candidate delivered; native acceptance open. 28 / 216 = 12.96% planned builds delivered; phase 3: 4 / 12 (33.33%).
+
+- [x] Fixed WGSL compute source for five operators, native storage-buffer dispatch/readback candidate using B027 pool, bounded diagnostic ABI, independent TS model and native comparison command.
+- [x] 65 new Node tests, 580 cumulative Node tests, 26 Python schema cases, strict reference TS, 27-package/44-source boundary scan, recovery and 48-case CPU conformance passed. ABI model: 288 tasks, 106,068 channels, maximum error 5.960464477539063e-8. No GPU execution.
+- [ ] Cargo resolution, four new Rust tests (including Naga shader validation), hardware comparison, GPU graph chaining and scheduler registration, asynchronous synchronization, Vite, browser regression, lockfiles, remote CI and local acceptance pending. UI unchanged except version label.
+
+Acceptance: `npm run gate:graph`, `npm run demo:gpu-tile`, `cargo test --workspace`, `npm run check:native`, `npm run probe:gpu-tile`; see `ARCHITECTURE_B028.md`. Next B029 — Full Frame Evaluation.

@@ -1,0 +1,16 @@
+[package]
+name = "graphics-gpu-tile"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+graphics-gpu-device.workspace = true
+graphics-gpu-resources.workspace = true
+wgpu = "=0.19.4"
+pollster = "=0.3.0"
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+naga = { version = "=0.19.2", features = ["wgsl-in"] }

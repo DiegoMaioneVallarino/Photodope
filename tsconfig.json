@@ -50,6 +50,7 @@
     "kernel/evaluation-scheduler/src",
     "kernel/gpu-device/src",
     "kernel/gpu-surface/src",
-    "kernel/gpu-resources/src"
+    "kernel/gpu-resources/src",
+    "kernel/gpu-tile/src"
   ]
 }

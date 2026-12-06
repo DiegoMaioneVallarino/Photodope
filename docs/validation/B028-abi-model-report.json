@@ -1,0 +1,4619 @@
+{
+  "mode": "typescript-abi-model",
+  "gpuExecuted": false,
+  "jobs": 288,
+  "channels": 106068,
+  "maxError": 5.960464477539063e-08,
+  "passed": true,
+  "comparisons": [
+    {
+      "id": "matrix-01/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 16,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 144
+      },
+      "channels": 4,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-01/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 16,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 144
+      },
+      "channels": 4,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-01/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 16,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 144
+      },
+      "channels": 4,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-01/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 16,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 144
+      },
+      "channels": 4,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-01/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 16,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 144
+      },
+      "channels": 4,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-01/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 16,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 144
+      },
+      "channels": 4,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-02/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-02/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 240,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 592
+      },
+      "channels": 60,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-02/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-02/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 432
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-02/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 272
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-02/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 272
+      },
+      "channels": 12,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-03/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 400,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 912
+      },
+      "channels": 100,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-03/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1008,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2128
+      },
+      "channels": 252,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-03/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 400,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 912
+      },
+      "channels": 100,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-03/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 400,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1904
+      },
+      "channels": 100,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-03/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 400,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1680
+      },
+      "channels": 100,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-03/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 400,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1680
+      },
+      "channels": 100,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-04/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 4,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 9280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 18672
+      },
+      "channels": 2320,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-04/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 4,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 9280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 18672
+      },
+      "channels": 2320,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-04/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 4,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 9280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 18672
+      },
+      "channels": 2320,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-04/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 4,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 9280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 27936
+      },
+      "channels": 2320,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-04/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 4,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 9280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 37200
+      },
+      "channels": 2320,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-04/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 4,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 9280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 37200
+      },
+      "channels": 2320,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-05/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-05/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 784,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1680
+      },
+      "channels": 196,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-05/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 12,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-05/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 976
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-05/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 272
+      },
+      "channels": 12,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-05/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 272
+      },
+      "channels": 12,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-06/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 640,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1392
+      },
+      "channels": 160,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-06/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 2320,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4752
+      },
+      "channels": 580,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-06/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 640,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1392
+      },
+      "channels": 160,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-06/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 640,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3696
+      },
+      "channels": 160,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-06/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 640,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2640
+      },
+      "channels": 160,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-06/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 640,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2640
+      },
+      "channels": 160,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-07/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2672
+      },
+      "channels": 320,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-07/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2672
+      },
+      "channels": 320,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-07/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2672
+      },
+      "channels": 320,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-07/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3936
+      },
+      "channels": 320,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-07/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 5200
+      },
+      "channels": 320,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-07/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 5200
+      },
+      "channels": 320,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-08/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 240
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-08/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 448,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1008
+      },
+      "channels": 112,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-08/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 240
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-08/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 672
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-08/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-08/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-09/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-09/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 192,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 496
+      },
+      "channels": 48,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-09/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-09/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 352
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-09/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-09/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-10/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 624,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1360
+      },
+      "channels": 156,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-10/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 624,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1360
+      },
+      "channels": 156,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-10/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 624,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1360
+      },
+      "channels": 156,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-10/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 624,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1968
+      },
+      "channels": 156,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-10/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 624,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2576
+      },
+      "channels": 156,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-10/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 624,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2576
+      },
+      "channels": 156,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-11/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 448,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1008
+      },
+      "channels": 112,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-11/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 2112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4336
+      },
+      "channels": 528,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-11/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 448,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1008
+      },
+      "channels": 112,
+      "maxError": 7.450580596923828e-09,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-11/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 448,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3104
+      },
+      "channels": 112,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-11/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 448,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1872
+      },
+      "channels": 112,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-11/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 448,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1872
+      },
+      "channels": 112,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-12/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 144,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 400
+      },
+      "channels": 36,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-12/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 3120,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 6352
+      },
+      "channels": 780,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-12/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 144,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 400
+      },
+      "channels": 36,
+      "maxError": 7.450580596923828e-09,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-12/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 144,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3504
+      },
+      "channels": 36,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-12/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 144,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 656
+      },
+      "channels": 36,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-12/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 144,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 656
+      },
+      "channels": 36,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-13/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 272,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 656
+      },
+      "channels": 68,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-13/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 272,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 656
+      },
+      "channels": 68,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-13/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 272,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 656
+      },
+      "channels": 68,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-13/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 272,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 912
+      },
+      "channels": 68,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-13/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 272,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1168
+      },
+      "channels": 68,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-13/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 272,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1168
+      },
+      "channels": 68,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-14/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 240
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-14/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 368
+      },
+      "channels": 32,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-14/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 240
+      },
+      "channels": 16,
+      "maxError": 7.450580596923828e-09,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-14/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 352
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-14/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 16,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-14/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 16,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-15/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1008,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2128
+      },
+      "channels": 252,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-15/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2288,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4688
+      },
+      "channels": 572,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-15/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1008,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2128
+      },
+      "channels": 252,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-15/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1008,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4400
+      },
+      "channels": 252,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-15/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1008,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4112
+      },
+      "channels": 252,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-15/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1008,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4112
+      },
+      "channels": 252,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-16/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2080,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4272
+      },
+      "channels": 520,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-16/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2080,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4272
+      },
+      "channels": 520,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-16/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2080,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4272
+      },
+      "channels": 520,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-16/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2080,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 6336
+      },
+      "channels": 520,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-16/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2080,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 8400
+      },
+      "channels": 520,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-16/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2080,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 8400
+      },
+      "channels": 520,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-17/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 432
+      },
+      "channels": 40,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-17/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 960,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2032
+      },
+      "channels": 240,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-17/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 432
+      },
+      "channels": 40,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-17/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1376
+      },
+      "channels": 40,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-17/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 720
+      },
+      "channels": 40,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-17/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 720
+      },
+      "channels": 40,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-18/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 624
+      },
+      "channels": 64,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-18/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1152,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2416
+      },
+      "channels": 288,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-18/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 624
+      },
+      "channels": 64,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-18/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1760
+      },
+      "channels": 64,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-18/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1104
+      },
+      "channels": 64,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-18/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1104
+      },
+      "channels": 64,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-19/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4800,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 9712
+      },
+      "channels": 1200,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-19/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4800,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 9712
+      },
+      "channels": 1200,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-19/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4800,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 9712
+      },
+      "channels": 1200,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-19/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4800,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 14496
+      },
+      "channels": 1200,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-19/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4800,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 19280
+      },
+      "channels": 1200,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-19/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4800,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 19280
+      },
+      "channels": 1200,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-20/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 224,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 560
+      },
+      "channels": 56,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-20/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1280,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2672
+      },
+      "channels": 320,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-20/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 224,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 560
+      },
+      "channels": 56,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-20/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 224,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1824
+      },
+      "channels": 56,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-20/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 224,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 976
+      },
+      "channels": 56,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-20/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 224,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 976
+      },
+      "channels": 56,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-21/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 4000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 8112
+      },
+      "channels": 1000,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-21/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 4992,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 10096
+      },
+      "channels": 1248,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-21/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 4000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 8112
+      },
+      "channels": 1000,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-21/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 4000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 13088
+      },
+      "channels": 1000,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-21/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 4000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 16080
+      },
+      "channels": 1000,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-21/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 4000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 16080
+      },
+      "channels": 1000,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-22/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 896,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1904
+      },
+      "channels": 224,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-22/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 896,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1904
+      },
+      "channels": 224,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-22/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 896,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1904
+      },
+      "channels": 224,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-22/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 896,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2784
+      },
+      "channels": 224,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-22/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 896,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3664
+      },
+      "channels": 224,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-22/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 896,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3664
+      },
+      "channels": 224,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-23/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 320,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 752
+      },
+      "channels": 80,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-23/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 880,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1872
+      },
+      "channels": 220,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-23/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 320,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 752
+      },
+      "channels": 80,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-23/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 320,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1616
+      },
+      "channels": 80,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-23/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 320,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1360
+      },
+      "channels": 80,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-23/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 320,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1360
+      },
+      "channels": 80,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-24/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-24/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1040,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2192
+      },
+      "channels": 260,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-24/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-24/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1200
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-24/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-24/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-25/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 416,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 944
+      },
+      "channels": 104,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-25/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 416,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 944
+      },
+      "channels": 104,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-25/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 416,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 944
+      },
+      "channels": 104,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-25/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 416,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1344
+      },
+      "channels": 104,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-25/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 416,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1744
+      },
+      "channels": 104,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-25/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 416,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1744
+      },
+      "channels": 104,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-26/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-26/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 480,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1072
+      },
+      "channels": 120,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-26/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-26/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 640
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-26/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-26/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-27/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 240,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 592
+      },
+      "channels": 60,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-27/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 336,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 784
+      },
+      "channels": 84,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-27/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 240,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 592
+      },
+      "channels": 60,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-27/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 240,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 912
+      },
+      "channels": 60,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-27/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 240,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1040
+      },
+      "channels": 60,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-27/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 240,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1040
+      },
+      "channels": 60,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-28/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 432,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 976
+      },
+      "channels": 108,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-28/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 432,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 976
+      },
+      "channels": 108,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-28/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 432,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 976
+      },
+      "channels": 108,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-28/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 432,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1392
+      },
+      "channels": 108,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-28/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 432,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1808
+      },
+      "channels": 108,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-28/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 432,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1808
+      },
+      "channels": 108,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-29/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 336,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 784
+      },
+      "channels": 84,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-29/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 2080,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4272
+      },
+      "channels": 520,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-29/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 336,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 784
+      },
+      "channels": 84,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-29/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 336,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2848
+      },
+      "channels": 84,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-29/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 336,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1424
+      },
+      "channels": 84,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-29/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 336,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1424
+      },
+      "channels": 84,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-30/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-30/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 576,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1264
+      },
+      "channels": 144,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-30/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-30/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 896
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-30/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 528
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-30/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 528
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-31/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-31/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-31/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-31/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 432
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-31/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 528
+      },
+      "channels": 28,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-31/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 112,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 528
+      },
+      "channels": 28,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-32/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 864,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1840
+      },
+      "channels": 216,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-32/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 3696,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 7504
+      },
+      "channels": 924,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-32/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 864,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1840
+      },
+      "channels": 216,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-32/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 864,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 5520
+      },
+      "channels": 216,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-32/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 864,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3536
+      },
+      "channels": 216,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-32/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 864,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3536
+      },
+      "channels": 216,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-33/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-33/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 368
+      },
+      "channels": 32,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-33/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-33/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 288
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-33/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-33/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-34/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 5,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 16000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 32112
+      },
+      "channels": 4000,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-34/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 5,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 16000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 32112
+      },
+      "channels": 4000,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-34/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 5,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 16000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 32112
+      },
+      "channels": 4000,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-34/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 5,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 16000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 48096
+      },
+      "channels": 4000,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-34/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 5,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 16000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 64080
+      },
+      "channels": 4000,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-34/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 5,
+        "y": 4,
+        "z": 1,
+        "outputBytes": 16000,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 64080
+      },
+      "channels": 4000,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-35/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1024,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2160
+      },
+      "channels": 256,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-35/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4224,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 8560
+      },
+      "channels": 1056,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-35/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1024,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2160
+      },
+      "channels": 256,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-35/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1024,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 6368
+      },
+      "channels": 256,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-35/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1024,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4176
+      },
+      "channels": 256,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-35/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1024,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4176
+      },
+      "channels": 256,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-36/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 4,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4032,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 8176
+      },
+      "channels": 1008,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-36/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 5,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 10656,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 21424
+      },
+      "channels": 2664,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-36/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 4,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4032,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 8176
+      },
+      "channels": 1008,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-36/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 4,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4032,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 18816
+      },
+      "channels": 1008,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-36/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 4,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4032,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 16208
+      },
+      "channels": 1008,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-36/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 4,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 4032,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 16208
+      },
+      "channels": 1008,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-37/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 368
+      },
+      "channels": 32,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-37/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 368
+      },
+      "channels": 32,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-37/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 368
+      },
+      "channels": 32,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-37/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 480
+      },
+      "channels": 32,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-37/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 592
+      },
+      "channels": 32,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-37/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 128,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 592
+      },
+      "channels": 32,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-38/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 240
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-38/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 288,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 688
+      },
+      "channels": 72,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-38/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 240
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-38/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 512
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-38/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 16,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-38/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 64,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 336
+      },
+      "channels": 16,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-39/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 288,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 688
+      },
+      "channels": 72,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-39/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 832,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1776
+      },
+      "channels": 208,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-39/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 288,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 688
+      },
+      "channels": 72,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-39/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 288,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1504
+      },
+      "channels": 72,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-39/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 288,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1232
+      },
+      "channels": 72,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-39/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 288,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1232
+      },
+      "channels": 72,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-40/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 192,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 496
+      },
+      "channels": 48,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-40/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 192,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 496
+      },
+      "channels": 48,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-40/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 192,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 496
+      },
+      "channels": 48,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-40/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 192,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 672
+      },
+      "channels": 48,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-40/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 192,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 848
+      },
+      "channels": 48,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-40/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 192,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 848
+      },
+      "channels": 48,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-41/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 624
+      },
+      "channels": 64,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-41/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 352,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 816
+      },
+      "channels": 88,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-41/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 624
+      },
+      "channels": 64,
+      "maxError": 3.725290298461914e-09,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-41/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 960
+      },
+      "channels": 64,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-41/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1104
+      },
+      "channels": 64,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-41/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 256,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1104
+      },
+      "channels": 64,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-42/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 432
+      },
+      "channels": 40,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-42/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1568,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3248
+      },
+      "channels": 392,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-42/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 432
+      },
+      "channels": 40,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-42/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1984
+      },
+      "channels": 40,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-42/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 720
+      },
+      "channels": 40,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-42/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 160,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 720
+      },
+      "channels": 40,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-43/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 368,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 848
+      },
+      "channels": 92,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-43/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 368,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 848
+      },
+      "channels": 92,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-43/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 368,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 848
+      },
+      "channels": 92,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-43/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 368,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1200
+      },
+      "channels": 92,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-43/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 368,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1552
+      },
+      "channels": 92,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-43/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 368,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 1552
+      },
+      "channels": 92,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-44/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-44/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 352,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 816
+      },
+      "channels": 88,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-44/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 176
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-44/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 512
+      },
+      "channels": 8,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-44/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-44/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 32,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 8,
+      "maxError": 2.9802322387695312e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-45/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1040,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2192
+      },
+      "channels": 260,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-45/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1680,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3472
+      },
+      "channels": 420,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-45/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1040,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 2192
+      },
+      "channels": 260,
+      "maxError": 1.4901161193847656e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-45/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1040,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3856
+      },
+      "channels": 260,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-45/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1040,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4240
+      },
+      "channels": 260,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-45/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 1040,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 4240
+      },
+      "channels": 260,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-46/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 8832,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 17776
+      },
+      "channels": 2208,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-46/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 8832,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 17776
+      },
+      "channels": 2208,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-46/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 8832,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 17776
+      },
+      "channels": 2208,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-46/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 8832,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 26592
+      },
+      "channels": 2208,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-46/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 8832,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 35408
+      },
+      "channels": 2208,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-46/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 8832,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 35408
+      },
+      "channels": 2208,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-47/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-47/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 336,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 784
+      },
+      "channels": 84,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-47/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 208
+      },
+      "channels": 12,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-47/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 528
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-47/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 272
+      },
+      "channels": 12,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-47/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+        "outputBytes": 48,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 272
+      },
+      "channels": 12,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-48/base",
+      "operator": "cpu.solid",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1584,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3280
+      },
+      "channels": 396,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-48/checker",
+      "operator": "cpu.checker",
+      "dispatch": {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "outputBytes": 9216,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 18544
+      },
+      "channels": 2304,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-48/gradient",
+      "operator": "cpu.gradient",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1584,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 3280
+      },
+      "channels": 396,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-48/blur",
+      "operator": "cpu.box-blur",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1584,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 12480
+      },
+      "channels": 396,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-48/background",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1584,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 6416
+      },
+      "channels": 396,
+      "maxError": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "id": "matrix-48/mix",
+      "operator": "cpu.over",
+      "dispatch": {
+        "x": 2,
+        "y": 2,
+        "z": 1,
+        "outputBytes": 1584,
+        "parameterBytes": 80,
+        "logicalBufferBytes": 6416
+      },
+      "channels": 396,
+      "maxError": 5.960464477539063e-08,
+      "mismatches": 0,
+      "passed": true
+    }
+  ],
+  "cases": 48
+}

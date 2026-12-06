@@ -1,6 +1,6 @@
-# Photodope v0.27.0 — Texture, Buffer & Memory Management
+# Photodope v0.28.0 — GPU Tile Evaluation
 
-B027 / 216 · Shared Graphics Runtime · reference resource model passed; native acceptance pending.
+B028 / 216 · Shared Graphics Runtime · compute ABI model passed; native acceptance pending.
 
 ## Update
 
@@ -122,3 +122,7 @@ npm run probe:resources
 ```
 
 The first command exercises the TypeScript accounting model; the second requires Cargo and compatible GPU hardware. Exact-descriptor texture/buffer reuse, lease generations, pending quarantine, idle eviction, logical budgets and 256-byte row alignment are implemented. Native candidate allocates wgpu handles and conservatively waits for completion before reclaiming released resources. Host must submit all commands and unmap staging buffers before release; reused contents require initialization. Default logical pool budget 64 MiB, 1024 entries; not measured VRAM. 24 new Node tests, 515 cumulative Node tests, 26 Python cases, strict reference TS and graph conformance passed. Native code and five Rust tests remain uncompiled. No GPU graph dispatch or UI changes beyond version label. See `docs/ARCHITECTURE_B027.md`.
+
+## GPU tile evaluation (B028)
+
+`npm run demo:gpu-tile` compares 288 isolated model tasks to CPU reference results. `npm run probe:gpu-tile` invokes the native WGSL diagnostic on 48 tasks and compares readbacks. Requires Cargo and compatible hardware. Native compilation and execution are unverified here; CPU remains the only registered backend. See `docs/ARCHITECTURE_B028.md`.
