@@ -1,2 +1,6 @@
-// Compatibility entry for the original root Vite project.
-import '@photodope/desktop';
+// Product selection at the root; neither product imports the other.
+if (new URLSearchParams(window.location.search).get('motion-host') === '1') {
+  void import('@graphics/motion-host');
+} else {
+  void import('@photodope/desktop');
+}

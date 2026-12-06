@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.34.0",
+  "version": "0.35.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame && npm run test:frame-cache && npm run test:operator-library && npm run test:component-runtime && npm run test:component-instances && npm run test:paint-host",
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame && npm run test:frame-cache && npm run test:operator-library && npm run test:component-runtime && npm run test:component-instances && npm run test:paint-host && npm run test:motion-host",
     "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs",
     "schema:generate": "node --experimental-strip-types scripts/generate-contracts.mjs",
     "schema:check": "node --experimental-strip-types scripts/generate-contracts.mjs --check",
@@ -69,12 +69,15 @@
     "test:component-instances": "node --experimental-strip-types --test tests/component-instances.test.mjs",
     "demo:component-instances": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/component-instances-demo.mjs",
     "test:paint-host": "node --experimental-strip-types --test tests/paint-host.test.mjs",
-    "demo:paint-host": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/paint-host-demo.mjs"
+    "demo:paint-host": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/paint-host-demo.mjs",
+    "test:motion-host": "node --experimental-strip-types --test tests/motion-host.test.mjs",
+    "demo:motion-host": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/motion-host-demo.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.34.0"
+    "@photodope/desktop": "0.35.0",
+    "@graphics/motion-host": "0.35.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
@@ -117,6 +120,7 @@
     "operators/compositing",
     "operators/color",
     "shared/component-runtime",
-    "operators/strokes"
+    "operators/strokes",
+    "products/before-effects/motion-host"
   ]
 }

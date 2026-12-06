@@ -422,3 +422,14 @@ Status: opt-in CPU paint host delivered; native acceptance open. 34 / 216 = 15.7
 - [ ] Full React 19/Vite build, query-route integration smoke, native Cargo/GPU, physical pen, production brush, public action/journal integration, persistence, layers, worker, UI integration, CI and user acceptance pending.
 
 Acceptance: `npm run gate:graph`, `npm run demo:paint-host`; see `ARCHITECTURE_B034.md`. Next B035 — Minimal Motion Host.
+
+
+## v0.35.0 — B035 / 216
+
+Status: separate CPU motion host delivered; native acceptance open. 35 / 216 = 16.20% planned builds delivered; phase 3: 11 / 12 (91.67%).
+
+- [x] Separate product package, immutable position keyframes, exact rational seeking, shared animated stroke/gradient graph, host-local undo/redo, best-effort playback and explicit query route. Photodope workspace unchanged except version label.
+- [x] 27 new Node tests, 761 cumulative Node tests (all test files together), 26 Python schema cases, strict reference TS, 36-package/59-source boundaries, 25 neutral/33 CLI closure, schema drift, recovery, B024/B028/B030/B031/B032/B033/B034 demos passed separately. 48 distinct CPU frames match generic headless replay byte-for-byte, 737,280 pixels; 144 immediate-repeat tasks reused; one edit 1 evaluated/2 reused; exact undo/redo. Offline Chromium/React 18.2 view smoke passed after fixing stale history button state.
+- [ ] Official Vite/React 19 build and query route smoke, native Cargo/GPU, audio, production motion timeline, cross-time cache optimization, persistent motion document, public action/journal integration, CI and user acceptance pending.
+
+Acceptance: `npm run gate:graph`, `npm run demo:motion-host`; see `ARCHITECTURE_B035.md`. Next B036 — Cross-product Rendering & API Smoke Test.

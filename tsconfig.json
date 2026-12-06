@@ -59,6 +59,7 @@
     "operators/compositing/src",
     "operators/color/src",
     "shared/component-runtime/src",
-    "operators/strokes/src"
+    "operators/strokes/src",
+    "products/before-effects/motion-host/src"
   ]
 }

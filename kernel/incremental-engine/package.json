@@ -1,16 +1,16 @@
 {
   "name": "@graphics/incremental-engine",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/dependency-planner": "0.34.0",
-    "@graphics/operator-contracts": "0.34.0",
-    "@graphics/graph-ir": "0.34.0",
-    "@graphics/kernel-time": "0.34.0",
-    "@graphics/evaluation-scheduler": "0.34.0"
+    "@graphics/dependency-planner": "0.35.0",
+    "@graphics/operator-contracts": "0.35.0",
+    "@graphics/graph-ir": "0.35.0",
+    "@graphics/kernel-time": "0.35.0",
+    "@graphics/evaluation-scheduler": "0.35.0"
   }
 }

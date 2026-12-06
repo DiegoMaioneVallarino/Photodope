@@ -1,6 +1,6 @@
-# Photodope v0.34.0 — Minimal Paint Host
+# Photodope v0.35.0 — Minimal Motion Host
 
-B034 / 216 · Shared Graphics Runtime · experimental CPU paint host and offline Chromium smoke passed; native acceptance pending.
+B035 / 216 · Shared Graphics Runtime · separate CPU motion host and shared graph replay passed; native acceptance pending.
 
 ## Update
 
@@ -179,12 +179,19 @@ npm run headless -- render-component-scene reference fixtures/component-scene-li
 Immutable definition library with exact revision resolution and explicit follow upgrades. Flat CPU scene of component instances with fit/fill/native crop, anchor/focal alignment, opacity and source-over order. Native source resolution and nearest-neighbor placement, not nested graph expansion or responsive per-node constraints. The scene refuses unsupported media/text. See `docs/ARCHITECTURE_B033.md` and `docs/validation/B033-component-instances-report.json`. Next B034 — Minimal Paint Host.
 
 
-### B034 — Minimal Paint Host
-
-Run `npm run dev` after installing dependencies. Open the printed Vite URL with `?paint-host=1` appended (e.g. `http://localhost:5173/?paint-host=1`). The ordinary URL opens the unchanged approved workspace. The opt-in harness supports mouse strokes, browser pen pressure, size, three colors, undo/redo and cancellation. The draft preview is approximate; release evaluates the actual graph. Fixed 320×192 canvas, 48 segments total, session-only history.
+## Experimental paint host (B034)
 
 ```cmd
-npm run demo:paint-host -- paint-demo.png
+npm run demo:paint-host -- new-paint.png
 ```
 
-The demo writes a new PNG and reports actual CPU evaluation statistics. See `docs/ARCHITECTURE_B034.md` and `docs/validation/B034-paint-host-report.json`. 734 cumulative Node tests, 26 Python cases, strict reference TS, boundaries, schema drift, conformance and offline Chromium harness smoke passed. Full React 19/Vite build, native/GPU, physical pen and local acceptance remain pending.
+With Vite running, open `http://localhost:5173/?paint-host=1`. Pressure samples, stroke graph, CPU render on commit, undo/redo and cancel. See `docs/ARCHITECTURE_B034.md`.
+
+## Experimental motion host (B035)
+
+```cmd
+npm run test:motion-host
+npm run demo:motion-host -- new-motion-frames
+```
+
+With Vite running, open `http://localhost:5173/?motion-host=1`. Seek using the timeline, pause and click the preview to insert or replace a position key, play/pause, loop, undo/redo. The default Photodope workspace and paint-host route remain available. The demo writes 48 PNG frames to a new directory; omit the directory for report only. The motion host consumes the same shared operator library as the paint host, without importing Photodope. See `docs/ARCHITECTURE_B035.md` and `docs/validation/B035-motion-host-report.json`. Official Vite/React 19, query routing smoke and native GPU validation remain pending. Next B036 — Cross-product Rendering & API Smoke Test.
