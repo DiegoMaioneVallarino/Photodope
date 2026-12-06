@@ -1,24 +1,25 @@
 {
   "name": "@photodope/desktop",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/main.tsx",
     "./paint-host": "./src/core/paint-host.ts",
     "./canvas-surface": "./src/core/canvas-surface.ts",
-    "./viewport": "./src/core/viewport.ts"
+    "./viewport": "./src/core/viewport.ts",
+    "./canvas-layers": "./src/core/canvas-layers.ts"
   },
   "dependencies": {
-    "@graphics/flowfeel": "0.38.0",
-    "@graphics/engine-bridge": "0.38.0",
+    "@graphics/flowfeel": "0.39.0",
+    "@graphics/engine-bridge": "0.39.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@graphics/action-registry": "0.38.0",
-    "@graphics/operation-engine": "0.38.0",
-    "@graphics/recovery": "0.38.0",
-    "@graphics/headless": "0.38.0",
-    "@graphics/graph-document": "0.38.0",
-    "@graphics/pixel-core": "0.38.0"
+    "@graphics/action-registry": "0.39.0",
+    "@graphics/operation-engine": "0.39.0",
+    "@graphics/recovery": "0.39.0",
+    "@graphics/headless": "0.39.0",
+    "@graphics/graph-document": "0.39.0",
+    "@graphics/pixel-core": "0.39.0"
   }
 }

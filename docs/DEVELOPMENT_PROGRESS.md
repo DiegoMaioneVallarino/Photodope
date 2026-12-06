@@ -467,3 +467,13 @@ Status: viewport navigation delivered. 38 / 216 = 17.59% planned builds delivere
 - [ ] Official Vite/React 19 build, native Cargo/GPU, hardware touch/pen, frame-rate profiling, camera persistence, actual-pixel zoom, live document editing and local acceptance pending.
 
 Acceptance: `npm run test:viewport`, `npm run demo:canvas-surface`; see `ARCHITECTURE_B038.md`.
+
+## v0.39.0 — B039 / 216
+
+Status: layer binding delivered. 39 / 216 = 18.06% planned builds delivered; phase 4: 3 / 8 (37.5%).
+
+- [x] Product-owned layer lowering, independent transparent stroke branches, source-over composition, visibility/history binding, empty layers, transparent output, canonical render key. Existing branding, layout, reference and B037 demo unchanged.
+- [x] 21 new tests, 837 cumulative Node tests, 26 Python schema cases, strict reference TS, 36-package/64-source boundaries, headless closure, schema drift, B024/B036/B037 regressions. Five headless comparisons and two CLI PNG matches. Chromium auxiliary smoke passed with no extra writes for selection, blank layers or navigation.
+- [ ] Fixed source content; no arbitrary layer painting, reorder UI, opacity/blend, persistence or live thumbnails. Official Vite/React 19, Cargo/GPU, physical input, performance and local acceptance pending.
+
+Acceptance: `npm run test:layers`, `npm run demo:layers`; see `ARCHITECTURE_B039.md`.

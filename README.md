@@ -227,3 +227,15 @@ npm run demo:canvas-surface
 ```
 
 Wheel zooms at the cursor; middle drag or Space+left drag pans; two touch pointers pinch and pan. Focus the viewport for arrows, +/- and Home. The existing radial reset restores the camera. Both reference and live modes use a fit-relative camera, 25–200%, with no document pixel changes. HUDs stay fixed. See `docs/ARCHITECTURE_B038.md` and `docs/validation/B038-viewport-report.json`.
+
+## Canvas document & layer binding (B039)
+
+Live Graph now binds the existing layer eye controls to three independent stroke branches and a solid base. Existing Undo/Redo restores visibility and pixels; adding/selecting empty layers has no pixel cost. The static reference, illustrative thumbnails and shader controls are unchanged. The model supports reordered stroke sources, but no reorder gesture or opacity/blend controls yet.
+
+```cmd
+npm run test:layers
+npm run demo:layers
+npm run headless -- render-exchange fixtures/canvas-layers-full-v1.json new-layers.png
+```
+
+See `docs/ARCHITECTURE_B039.md` and `docs/validation/B039-canvas-layers-report.json`.

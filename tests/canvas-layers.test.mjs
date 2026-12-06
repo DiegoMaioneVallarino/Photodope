@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compileLayerGraph,compileCanvasLayers,describeLayers,layerRenderKey} from '@photodope/desktop/canvas-layers';
+import {CanvasSurfaceSession} from '@photodope/desktop/canvas-surface';
+import {SharedRenderSession} from '@graphics/headless';
+import {registry,action} from '../products/photodope/desktop/src/core/actions.ts';
+import {initialState} from '../products/photodope/desktop/src/core/preview-state.ts';
+const layers=initialState.doc.layers,full=layerRenderKey(layers),hide=id=>layers.map(l=>({...l,visible:l.id!==id}));
+const compiled=compileLayerGraph(full),g=JSON.parse(compiled.graph),q=JSON.parse(compiled.request);
+const session=new SharedRenderSession();
+const render=key=>{const c=compileLayerGraph(key);return session.render(c.graph,c.request);};
+const all=render(full);
+const branches=Object.fromEntries(['base','ribbon','swirl','strokes'].map(id=>[id,new SharedRenderSession().render(compiled.graph,JSON.stringify({...q,node:g.outputs[id].node})).root]));
+// Independent compositor, with Float32 rounding after each source-over stage.
+function oracle(key){const out=new Uint8Array(all.root.length),d=new DataView(out.buffer);for(const id of key.split(',').filter(Boolean).reverse()){const v=new DataView(branches[id].buffer,branches[id].byteOffset,branches[id].byteLength);for(let i=0;i<out.length;i+=16){const k=1-v.getFloat32(i+12,true),a=Math.min(1,Math.max(0,v.getFloat32(i+12,true)+d.getFloat32(i+12,true)*k));for(let c=0;c<3;c++)d.setFloat32(i+c*4,Math.min(a,Math.max(0,v.getFloat32(i+c*4,true)+d.getFloat32(i+c*4,true)*k)),true);d.setFloat32(i+12,a,true);}}return out;}
+const execute=(s,a)=>{const r=registry.execute(s,a);assert.equal(r.ok,true);return r.value;};
+test('initial stack binds three stroke sources and base',()=>{assert.deepEqual(describeLayers(layers).map(l=>l.kind),['stroke','stroke','stroke','background']);assert.equal(full,'ribbon,swirl,strokes,base');});
+test('descriptions are immutable detached values',()=>{const raw=structuredClone(layers),d=describeLayers(raw);raw[0].visible=false;assert.equal(d[0].visible,true);assert.ok(Object.isFrozen(d)&&Object.isFrozen(d[0]));});
+test('canonical graph deterministic',()=>assert.deepEqual(compileCanvasLayers(layers),compiled));
+test('layer outputs are independent and main is composited',()=>{assert.equal(g.nodes.length,26);assert.equal(g.outputs.main.node,'layer-over-ribbon');assert.equal(g.edges.filter(e=>e.from.node==='layer-clear').length,3);assert.equal(g.outputs.base.node,'paper');});
+test('graph document clock matches request',()=>{assert.equal(g.id,g.temporal.clock.id);assert.deepEqual(q.request.time.clock,g.temporal.clock);});
+for(const id of ['ribbon','swirl','strokes','base'])test(`hide ${id} changes pixels and matches independent composition`,()=>{const k=layerRenderKey(hide(id)),r=render(k);assert.notDeepEqual(r.root,all.root);assert.deepEqual(r.root,oracle(k));});
+test('full composition matches independent source-over',()=>assert.deepEqual(all.root,oracle(full)));
+test('reordered stroke stack matches oracle and changes overlap',()=>{const k='strokes,swirl,ribbon,base',r=render(k);assert.deepEqual(r.root,oracle(k));assert.notDeepEqual(r.root,all.root);});
+test('all hidden yields fully transparent image',()=>assert.ok(render('').root.every(v=>v===0)));
+test('base alone equals its source',()=>assert.deepEqual(render('base').root,branches.base));
+test('blank layers have no render cost',()=>{const blank={id:'layer-1',visible:true};assert.equal(layerRenderKey([blank,...layers]),full);assert.deepEqual(compileCanvasLayers([{...blank,visible:false},...layers]),compiled);});
+test('selection and display metadata are not graph inputs',()=>assert.deepEqual(compileCanvasLayers(layers.map(l=>({...l,name:'Renamed',hue:5,kind:'changed'}))),compiled));
+test('duplicate, unknown, missing, malformed and misplaced layers rejected',()=>{for(const bad of [[...layers,layers[0]],[{id:'other',visible:true},...layers],layers.slice(1),[{...layers[0],visible:1},...layers.slice(1)],[layers[3],...layers.slice(0,3)]])assert.throws(()=>compileCanvasLayers(bad));});
+test('invalid render keys rejected',()=>{for(const k of ['base,ribbon','ribbon,ribbon','layer-1','ribbon,','__proto__'])assert.throws(()=>compileLayerGraph(k));});
+test('visibility action and undo/redo share the existing operation history',()=>{const a=execute(initialState,action.toggleLayer('swirl')),b=execute(a,action.undo()),c=execute(b,action.redo());assert.equal(layerRenderKey(a.doc.layers),'ribbon,strokes,base');assert.equal(layerRenderKey(b.doc.layers),full);assert.equal(layerRenderKey(c.doc.layers),layerRenderKey(a.doc.layers));});
+test('add and select through action registry do not change render key',()=>{const a=execute(initialState,action.addLayer()),b=execute(a,action.selectLayer('base'));assert.equal(a.doc.layers[0].id,'layer-1');assert.equal(layerRenderKey(a.doc.layers),full);assert.equal(layerRenderKey(b.doc.layers),full);});
+test('incremental visibility edit reuses unaffected branches',()=>{const s=new CanvasSurfaceSession(),a=s.render(compiled.graph,compiled.request),c=compileLayerGraph('ribbon,strokes,base'),b=s.render(c.graph,c.request),again=s.render(compiled.graph,compiled.request);assert.equal(a.statistics.evaluated,26);assert.equal(b.statistics.reused,17);assert.equal(b.statistics.evaluated,1);assert.deepEqual(again.rgba,a.rgba);});
+test('warm render skips all tasks',()=>{const s=new CanvasSurfaceSession();s.render(compiled.graph,compiled.request);const r=s.render(compiled.graph,compiled.request);assert.equal(r.statistics.evaluated,0);assert.equal(r.statistics.reused,26);});

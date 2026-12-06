@@ -12,7 +12,8 @@
     "products/photodope/desktop/src/core/paint-host.ts",
     "products/before-effects/motion-host/src/core.ts",
     "products/photodope/desktop/src/core/canvas-surface.ts",
-    "products/photodope/desktop/src/core/viewport.ts"
+    "products/photodope/desktop/src/core/viewport.ts",
+    "products/photodope/desktop/src/core/canvas-layers.ts"
   ],
   "exclude": [
     "shared/flowfeel",
