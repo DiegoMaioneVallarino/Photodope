@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 //! Product-agnostic foundation. Evaluation and action contracts arrive later.
 
+pub mod time;
+
 pub const KERNEL_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

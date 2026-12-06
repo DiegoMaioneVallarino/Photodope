@@ -99,3 +99,15 @@ Status: cumulative candidate delivered; user acceptance deferred. 6 / 216 = 2.78
 - [ ] Full npm install, React 19/Vite production build, Cargo, CI, lockfiles and target acceptance deferred. No actual graphics engine, authenticated identity, remote transactions, distributed causality, durable journal or transaction UI.
 
 Acceptance: `npm install && npm test && npm run build`; review existing UI navigation/history and transaction tests. Next B007 — Rational Time & Temporal Domains.
+
+## v0.7.0 — B007 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred. 7 / 216 = 3.24% planned builds delivered, not feature completion. Phase 1: 7 / 12.
+
+- [x] Exact rational arithmetic, frame rate conversion with explicit rounding, six domain kinds, time points, half-open ranges and affine clock mapping in a neutral TS package.
+- [x] Native Rust counterpart source and unit tests; 14 shared conformance vectors. Native execution pending (Cargo unavailable).
+- [x] 61 Node tests (11 new temporal tests), 19 Python JSON Schema fixtures, 8-package/24-file boundary scan, strict temporal TypeScript check, offline Chromium shell smoke test.
+- [x] No visual design changes; version label updated and inherited incorrect B005 build number corrected.
+- [ ] Full npm installation, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance deferred. No timeline, actual playback clock, media decoding, timecode, native transport or rendering.
+
+Acceptance: `npm install && npm test && npm run build`; `npm run check:native && cargo test --workspace` on Rust-enabled host. Next B008 — Animatable Parameter System.
