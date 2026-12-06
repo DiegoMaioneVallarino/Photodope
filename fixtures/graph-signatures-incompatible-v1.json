@@ -1,0 +1,4 @@
+[
+  {"id":"example.image","version":1,"inputs":[],"outputs":[{"id":"image","type":{"kind":"image"}}]},
+  {"id":"example.blur","version":2,"inputs":[{"id":"input","type":{"kind":"mask"}},{"id":"strength","type":{"kind":"number"},"required":true},{"id":"label","type":{"kind":"text"},"required":false}],"outputs":[{"id":"image","type":{"kind":"image"}}]}
+]

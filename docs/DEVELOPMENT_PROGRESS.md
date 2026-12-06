@@ -189,3 +189,15 @@ Status: cumulative candidate delivered; local acceptance deferred. 13 / 216 = 6.
 - [ ] B014 port compatibility/required-input rules, B015 operator contracts, dependency planning, evaluation, native IR/conformance, full npm install, React 19/Vite production build, native compilation, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run build`; inspect fixture via `npm run headless -- compile-ir fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json`. See `ARCHITECTURE_B013.md`. Next B014 — Node & Port Compatibility.
+
+## v0.14.0 — B014 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred. 14 / 216 = 6.48% planned builds delivered, not feature completion. Phase 2: 2 / 12.
+
+- [x] Exact nominal port compatibility and vector dimensions; input signatures normalize required/optional metadata (legacy inputs required); no implicit conversion or default value.
+- [x] Deterministic named diagnostics, strict compatible IR boundary, non-mutating connection preflight for type/occupancy/cycle; structural editing IR retained. Neither IR is executable.
+- [x] Headless `check-ports` and `compile-compatible`, incompatible signature fixture, 20 new Node tests (81 type combinations within matrix test), 186 cumulative Node tests, 26 Python schema cases, 15-package/32-file boundary scan, 8 neutral/15 CLI import closure, targeted strict TS, schema drift check and disk recovery demo passed.
+- [x] UI source unchanged except version labels; no new Chromium run.
+- [ ] Explicit converter implementations, finer image/geometry types, parameter/resource binding compatibility, executable operator contracts, native IR/conformance, full npm install, React 19/Vite build, native compilation, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run build`; inspect `npm run headless -- check-ports fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json`. See `ARCHITECTURE_B014.md`. Next B015 — Spatiotemporal Operator Contract.

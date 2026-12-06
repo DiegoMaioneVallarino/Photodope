@@ -1,11 +1,11 @@
 {
   "name": "@graphics/graph-compiler",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "type": "module",
   "exports": {".": "./src/index.ts"},
   "dependencies": {
-    "@graphics/graph-ir": "0.13.0",
-    "@graphics/graph-document": "0.13.0"
+    "@graphics/graph-ir": "0.14.0",
+    "@graphics/graph-document": "0.14.0"
   }
 }

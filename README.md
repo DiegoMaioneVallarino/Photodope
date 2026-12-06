@@ -1,6 +1,6 @@
-# Photodope v0.13.0 — Typed Graph IR
+# Photodope v0.14.0 — Node & Port Compatibility
 
-B013 / 216 · Spatiotemporal Graph · Reference IR candidate; full platform acceptance pending.
+B014 / 216 · Spatiotemporal Graph · Reference compatibility candidate; full platform acceptance pending.
 
 ## Update
 
@@ -22,14 +22,16 @@ npm run check:native && cargo test --workspace && cargo run -p graphics-native-p
 npm run headless -- capabilities
 npm run headless -- validate fixtures/graph-document-v1.json
 npm run headless -- compile-ir fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json
+npm run headless -- check-ports fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json
+npm run headless -- compile-compatible fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json
 npm run headless -- sample fixtures/graph-document-v1.json 1 effectiveSize fixtures/headless-data.json
 npm run headless -- resolve fixtures/headless-component.json fixtures/headless-instance.json
 npm run headless -- recover-preview fixtures/headless-preview.jsonl
 npm run headless -- verify-resource fixtures/graph-document-v1.json sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad fixtures/headless-resource.bin
 ```
 
-Read-only JSON CLI, product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. Port compatibility, required inputs and operator evaluation are pending. No rendering, native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract.
+Read-only JSON CLI, product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. `check-ports` reports exact type compatibility and required inputs (exit 2 for incompatibility); `compile-compatible` rejects incompatible graphs and emits checked, still non-executable IR. No implicit conversions. Operator evaluation is pending. No rendering, native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract; see `docs/ARCHITECTURE_B014.md` for compatibility policy and CLI diagnostics.
 
 ## Validation
 
-166 Node tests (20 new), 26 Python structural cases, 15-package/32-file boundary scan, 8 neutral/15 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+186 Node tests (20 new), 26 Python structural cases, 15-package/32-file boundary scan, 8 neutral/15 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

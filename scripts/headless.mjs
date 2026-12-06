@@ -1,21 +1,23 @@
 /** Node CLI composition root. No automatic file writes or operator execution. */
 import { open, stat as statPath } from 'node:fs/promises';
 import { constants } from 'node:fs';
-import { capabilities, inspectGraph, inspectGraphIR, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B013)
+const usage = `Graphics Platform headless (B014)
   capabilities
   validate <graph.json>
   compile-ir <graph.json> <signatures.json>
+  check-ports <graph.json> <signatures.json>
+  compile-compatible <graph.json> <signatures.json>
   sample <graph.json> <seconds or n/d> <parameter or *> [data.json]
   resolve <component.json> <instance.json>
   recover-preview <journal.jsonl>
   verify-resource <graph.json> <sha256:hash> <blob>
-Exit 0: success; 1: invalid input/error; 2: partial recovery or resource mismatch.
+Exit 0: success; 1: invalid input/error; 2: partial recovery, resource mismatch or incompatible ports.
 Read-only. Structural validation and reference evaluation only; no rendering.`;
 
 // Bound reads even if a regular file grows between stat and read.
@@ -49,6 +51,12 @@ async function run([command, ...args]) {
   switch (command) {
     case 'capabilities': arity(args,0); return capabilities;
     case 'compile-ir': arity(args,2); return inspectGraphIR(await readText(args[0]), new TextDecoder('utf-8', {fatal:true}).decode(await readBounded(args[1], 2*1024*1024)));
+    case 'check-ports': {
+      arity(args,2); const report=inspectGraphPorts(await readText(args[0]),new TextDecoder('utf-8',{fatal:true}).decode(await readBounded(args[1],2*1024*1024)));
+      if(!report.compatible)process.exitCode=2;
+      return report;
+    }
+    case 'compile-compatible': arity(args,2); return inspectCompatibleGraphIR(await readText(args[0]),new TextDecoder('utf-8',{fatal:true}).decode(await readBounded(args[1],2*1024*1024)));
     case 'validate': arity(args,1); return inspectGraph(await readText(args[0]));
     case 'sample': arity(args,3,4); return sampleParameters(await readText(args[0]), timeWire(args[1]), args[2], args[3] ? JSON.parse(await readText(args[3])) : {});
     case 'resolve': arity(args,2); return resolveComponent(await readText(args[0]), await readText(args[1]));
@@ -71,5 +79,5 @@ try {
   else console.log(JSON.stringify({ok: true, result: await run(args)}, null, 2));
 } catch (error) {
   process.exitCode = 1;
-  console.error(JSON.stringify({ok: false, error: {code: typeof error?.code === 'string' ? error.code : 'HEADLESS_ERROR', message: error instanceof Error ? error.message : String(error)}}));
+  console.error(JSON.stringify({ok: false, error: {code: typeof error?.code === 'string' ? error.code : 'HEADLESS_ERROR', message: error instanceof Error ? error.message : String(error), ...(error?.code==='PORT_COMPATIBILITY' ? {report:error.report} : {})}}));
 }
