@@ -1,0 +1,138 @@
+{
+  "format": "graphics.component-scene",
+  "version": 1,
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 320
+  },
+  "instances": [
+    {
+      "instance": {
+        "format": "graphics.component-instance",
+        "version": 1,
+        "id": "violet",
+        "component": {
+          "id": "graphic-study",
+          "revision": 1,
+          "policy": "pinned"
+        },
+        "overrides": {}
+      },
+      "frame": {
+        "x": 16,
+        "y": 16,
+        "width": 160,
+        "height": 288
+      },
+      "layout": {
+        "fit": "fill",
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "focal": [
+          0.7,
+          0.5
+        ]
+      },
+      "opacity": 1,
+      "output": "main",
+      "seconds": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "data": {}
+    },
+    {
+      "instance": {
+        "format": "graphics.component-instance",
+        "version": 1,
+        "id": "amber",
+        "component": {
+          "id": "graphic-study",
+          "revision": 1,
+          "policy": "pinned"
+        },
+        "overrides": {
+          "accent": [
+            0.95,
+            0.42,
+            0.04,
+            0.78
+          ]
+        }
+      },
+      "frame": {
+        "x": 192,
+        "y": 16,
+        "width": 224,
+        "height": 224
+      },
+      "layout": {
+        "fit": "fit",
+        "anchor": [
+          0.5,
+          0
+        ],
+        "focal": [
+          0.5,
+          0.5
+        ]
+      },
+      "opacity": 1,
+      "output": "main",
+      "seconds": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "data": {}
+    },
+    {
+      "instance": {
+        "format": "graphics.component-instance",
+        "version": 1,
+        "id": "soft",
+        "component": {
+          "id": "graphic-study",
+          "revision": 1,
+          "policy": "pinned"
+        },
+        "overrides": {
+          "accent": [
+            0.95,
+            0.42,
+            0.04,
+            0.78
+          ],
+          "softness": 14
+        }
+      },
+      "frame": {
+        "x": 432,
+        "y": 16,
+        "width": 192,
+        "height": 112
+      },
+      "layout": {
+        "fit": "crop",
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "focal": [
+          0.5,
+          0.85
+        ]
+      },
+      "opacity": 1,
+      "output": "main",
+      "seconds": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "data": {}
+    }
+  ]
+}

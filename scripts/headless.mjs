@@ -3,7 +3,7 @@ import { open, stat as statPath, writeFile, mkdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, materializeComponentText, ComponentRenderSession, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS, OperatorPackageSession, operatorPackageProfile } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, materializeComponentText, ComponentRenderSession, ComponentLibrary, renderComponentScene, recoverJournal, verifyGraphResource, CpuReferenceSession, CpuSpatialSession, CpuScheduledSession, CpuFrameSession, toSrgb8, CPU_OPERATORS, OperatorPackageSession, operatorPackageProfile } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
@@ -11,7 +11,7 @@ import { previewJournalAdapter } from '../products/photodope/desktop/src/core/re
 
 import { DiskFrameCache } from './disk-frame-cache.mjs';
 
-const usage = `Graphics Platform headless (B032)
+const usage = `Graphics Platform headless (B033)
   render-cpu-cached-sequence <graph.json> <sequence.json> <cache-directory> <1|2|4> <new-output-directory> [data.json]
   capabilities
   list-operators <reference|extended>
@@ -31,6 +31,7 @@ const usage = `Graphics Platform headless (B032)
   sample <graph.json> <seconds or n/d> <parameter or *> [data.json]
   resolve <component.json> <instance.json>
   materialize-component <component.json> <instance.json> [signatures.json]
+  render-component-scene <reference|extended> <definitions.json> <scene.json> <new-output.png>
   render-component <reference|extended> <component.json> <instance.json> <request.json> <new-output.png> [data.json]
   recover-preview <journal.jsonl>
   verify-resource <graph.json> <sha256:hash> <blob>
@@ -150,6 +151,12 @@ async function run([command, ...args]) {
     case 'validate': arity(args,1); return inspectGraph(await readText(args[0]));
     case 'sample': arity(args,3,4); return sampleParameters(await readText(args[0]), timeWire(args[1]), args[2], args[3] ? JSON.parse(await readText(args[3])) : {});
     case 'materialize-component': arity(args,2,3); return materializeComponentText(await readText(args[0]),await readText(args[1]),args[2]?await readText(args[2]):undefined);
+    case 'render-component-scene': {
+      arity(args,4);if(!/\.png$/i.test(args[3]))throw new Error('output must be a .png file');
+      const r=renderComponentScene(new ComponentLibrary(JSON.parse(await readText(args[1]))),JSON.parse(await readText(args[2])),operatorPackageProfile(args[0]));
+      const image=png(r.region.width,r.region.height,toSrgb8(r.root,r.region));await writeFile(args[3],image,{flag:'wx'});
+      return {rendering:true,backend:'cpu-component-scene',region:r.region,output:args[3],pngBytes:image.length,instances:r.instances,statistics:r.statistics};
+    }
     case 'render-component': {
       arity(args,5,6);if(!/\.png$/i.test(args[4]))throw new Error('output must be a .png file');
       const r=new ComponentRenderSession(operatorPackageProfile(args[0])).render(await readText(args[1]),await readText(args[2]),await readText(args[3]),args[5]?JSON.parse(await readText(args[5])):{});

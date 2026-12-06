@@ -1,13 +1,13 @@
 {
   "name": "@graphics/dependency-planner",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/graph-ir": "0.32.0",
-    "@graphics/operator-contracts": "0.32.0"
+    "@graphics/graph-ir": "0.33.0",
+    "@graphics/operator-contracts": "0.33.0"
   }
 }

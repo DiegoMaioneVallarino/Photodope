@@ -57,3 +57,5 @@ export function materializeComponent(rawDefinition:unknown,rawInstance:unknown,c
     unsetSlots:Object.freeze(d.slots.filter(s=>!resolved.has(s.id)).map(s=>s.id)),textBindings:Object.freeze(textBindings),mediaBindings:Object.freeze(mediaBindings),
     requiresExternalInputs:textBindings.length>0||graph.resources.length>0,materialized:true,rendering:false});
 }
+export {ComponentLibrary,solvePlacement,frameRect,instanceLayout,INSTANCE_LIMITS} from './instances.ts';
+export type {FrameRect,Placement} from './instances.ts';

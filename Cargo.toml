@@ -3,14 +3,14 @@ resolver = "2"
 members = ["kernel/core", "operators/builtin", "integration/native-probe", "kernel/gpu-device", "kernel/gpu-surface", "kernel/gpu-resources", "kernel/gpu-tile"]
 
 [workspace.package]
-version = "0.32.0"
+version = "0.33.0"
 edition = "2021"
 rust-version = "1.75"
 
 [workspace.dependencies]
-graphics-kernel = { path = "kernel/core", version = "0.32.0" }
-graphics-operators = { path = "operators/builtin", version = "0.32.0" }
-graphics-gpu-device = { path = "kernel/gpu-device", version = "0.32.0" }
-graphics-gpu-surface = { path = "kernel/gpu-surface", version = "0.32.0" }
-graphics-gpu-resources = { path = "kernel/gpu-resources", version = "0.32.0" }
-graphics-gpu-tile = { path = "kernel/gpu-tile", version = "0.32.0" }
+graphics-kernel = { path = "kernel/core", version = "0.33.0" }
+graphics-operators = { path = "operators/builtin", version = "0.33.0" }
+graphics-gpu-device = { path = "kernel/gpu-device", version = "0.33.0" }
+graphics-gpu-surface = { path = "kernel/gpu-surface", version = "0.33.0" }
+graphics-gpu-resources = { path = "kernel/gpu-resources", version = "0.33.0" }
+graphics-gpu-tile = { path = "kernel/gpu-tile", version = "0.33.0" }

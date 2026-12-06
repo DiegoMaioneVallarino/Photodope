@@ -401,3 +401,13 @@ Status: standalone component materialization and numeric/color CPU variants deli
 - [ ] Parent-graph instance expansion, constraints execution, media decoding, typography, nested components, version migration, GPU graph chaining, Cargo (unavailable), Vite, browser regression, lockfiles, CI and local acceptance pending. UI unchanged except version label.
 
 Acceptance: `npm run gate:graph`, `npm run demo:component-runtime`; see `ARCHITECTURE_B032.md`. Next B033 — Component Instances & Constraints.
+
+## v0.33.0 — B033 / 216
+
+Status: bounded flat CPU instance scene and explicit revision upgrades delivered; native acceptance open. 33 / 216 = 15.28% planned builds delivered; phase 3: 9 / 12 (75%).
+
+- [x] Immutable definition library, exact revision resolution, explicit follow upgrades preserving compatible overrides, fit/fill/native crop, anchor/focal geometry, clipped nearest-neighbor source-over CPU composition and exclusive PNG CLI.
+- [x] 25 new Node tests, 709 cumulative Node tests, 26 Python schema cases, strict reference TS, 34-package/53-source boundaries, 25 neutral/33 CLI closure, schema drift, recovery, B024/B028/B030/B031/B032 demos passed. Three-instance 640x320 scene matches independent pixel oracle byte-for-byte; 11 evaluated / 7 reused tasks.
+- [ ] Nested/parent-graph instances, per-node constraints, media decoding, typography, high-quality resampling, persistent scene cache, GPU graph chaining, Cargo (unavailable), Vite, browser regression, lockfiles, CI and local acceptance pending. UI unchanged except version label.
+
+Acceptance: `npm run gate:graph`, `npm run demo:component-instances`; see `ARCHITECTURE_B033.md`. Next B034 — Minimal Paint Host.

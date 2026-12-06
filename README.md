@@ -1,6 +1,6 @@
-# Photodope v0.32.0 — Component Runtime & Typed Slots
+# Photodope v0.33.0 — Component Instances & Constraints
 
-B032 / 216 · Shared Graphics Runtime · isolated component specialization and numeric/color CPU rendering passed; native acceptance pending.
+B033 / 216 · Shared Graphics Runtime · flat CPU component scenes and explicit revision upgrades passed; native acceptance pending.
 
 ## Update
 
@@ -167,3 +167,13 @@ npm run headless -- render-component reference fixtures/component-runtime-defini
 ```
 
 Standalone immutable graph specialization; numeric/color slots render through the existing CPU operator library. Image/clip slots replace resource references; text slots are explicit external input bindings. The CPU render command rejects external media/text rather than ignoring them. Output must be a new PNG path. Exact component revisions, optional fallback to original sources, resource descriptor conflict checks and sequential variant cache reuse. See `docs/ARCHITECTURE_B032.md` and `docs/validation/B032-component-runtime-report.json`. Next B033 — Component Instances & Constraints.
+
+
+## Component instances and constraints (B033)
+
+```cmd
+npm run demo:component-instances
+npm run headless -- render-component-scene reference fixtures/component-scene-library-v1.json fixtures/component-scene-v1.json new-scene.png
+```
+
+Immutable definition library with exact revision resolution and explicit follow upgrades. Flat CPU scene of component instances with fit/fill/native crop, anchor/focal alignment, opacity and source-over order. Native source resolution and nearest-neighbor placement, not nested graph expansion or responsive per-node constraints. The scene refuses unsupported media/text. See `docs/ARCHITECTURE_B033.md` and `docs/validation/B033-component-instances-report.json`. Next B034 — Minimal Paint Host.

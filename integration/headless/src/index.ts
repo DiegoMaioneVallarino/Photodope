@@ -10,7 +10,7 @@ import type { JournalAdapter } from '@graphics/recovery';
 
 export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
-  graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true, componentMaterialization: 'isolated-graph-specialization', componentRendering: 'numeric-color-cpu-subset',
+  graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true, componentMaterialization: 'isolated-graph-specialization', componentRendering: 'numeric-color-cpu-subset', componentScenes: 'flat-cpu-placement',
   journalRecovery: true, resourceVerification: true,
   operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', frameCache: 'trusted-adapter-content-addressed', proxyFactors: Object.freeze([1,2,4]), operatorPackages: 'trusted-static-cpu-library', gpuRendering: false, nativeTransport: false, server: false,
 } as const);
@@ -274,4 +274,49 @@ export class ComponentRenderSession {
     const result=this.#session.render(encodeDocument(materialized.graph),requestText,data);
     return Object.freeze({...result,component:materialized.component,revision:materialized.revision,instance:materialized.instance});
   }
+}
+
+/** B033: a bounded, flat scene of independently evaluated component instances.
+ * No parent graph flattening, media decoding or implicit time-domain conversion. */
+import {ComponentLibrary,solvePlacement,frameRect,INSTANCE_LIMITS} from '@graphics/component-runtime';
+import {checkPixels,view,write} from '@graphics/pixel-core';
+export {ComponentLibrary,solvePlacement};
+function sceneObject(raw:unknown,keys:readonly string[]):Record<string,unknown>{if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).length!==keys.length||keys.some(k=>!Object.hasOwn(raw,k)))throw new TypeError(`expected ${keys.join(', ')}`);return raw as Record<string,unknown>;}
+export function renderComponentScene(library:ComponentLibrary,rawScene:unknown,packages:readonly OperatorPackage[]=REFERENCE_PACKAGES){
+  const s=sceneObject(snapshotJson(rawScene),['format','version','region','instances']);
+  if(s.format!=='graphics.component-scene'||s.version!==1)throw new Error('unsupported component scene version');
+  const region=frameRect(s.region),pixels=region.width*region.height;
+  if(pixels>INSTANCE_LIMITS.pixels||!Array.isArray(s.instances)||s.instances.length>INSTANCE_LIMITS.instances)throw new RangeError('scene budget exceeded');
+  const session=new OperatorPackageSession(packages),catalog=decodeCatalog(session.library.signaturesJson),ids=new Set<string>();let sourcePixels=0,graphBytes=0;
+  // Validate all placements, revisions and external input requirements before evaluation.
+  const items=s.instances.map(raw=>{
+    const item=sceneObject(raw,['instance','frame','layout','opacity','output','seconds','data']);
+    const {definition,instance}=library.resolve(item.instance);if(ids.has(instance.id))throw new Error('duplicate scene instance id');ids.add(instance.id);
+    const materialized=materializeComponent(definition,instance,catalog);if(materialized.requiresExternalInputs)throw new Error('scene requires unsupported external text/media inputs');
+    const {unit:_,...source}=materialized.graph.spatial;const placement=solvePlacement(source,item.frame,item.layout);
+    const n=source.width*source.height;sourcePixels+=n;if(n>INSTANCE_LIMITS.pixels||sourcePixels>INSTANCE_LIMITS.sourcePixels)throw new RangeError('scene source pixel budget exceeded');
+    if(typeof item.opacity!=='number'||!Number.isFinite(item.opacity)||item.opacity<0||item.opacity>1)throw new TypeError('opacity must be in [0,1]');
+    if(typeof item.output!=='string'||!Object.hasOwn(materialized.graph.outputs,item.output))throw new Error('unknown component output');
+    if(!item.data||typeof item.data!=='object'||Array.isArray(item.data))throw new TypeError('instance data must be an object');
+    const output=materialized.graph.outputs[item.output],seconds=Rational.fromWire(item.seconds).toWire();
+    const request={node:output.node,port:output.port,request:{region:source,time:{clock:materialized.graph.temporal.clock,seconds},scale:{numerator:'1',denominator:'1'},quality:'final',workingColor:'linear-srgb'}};
+    const graph=encodeDocument(materialized.graph);graphBytes+=new TextEncoder().encode(graph).length;if(graphBytes>16*1024*1024)throw new RangeError('scene graph byte budget exceeded');
+    return {instance,graph,request:JSON.stringify(request),placement,opacity:item.opacity,data:item.data};
+  });
+  const root=new Uint8Array(pixels*16),dst=view(root),results=[];let evaluated=0,reused=0;
+  // Source-over in array order. Nearest-neighbor samples at destination pixel centers.
+  // Scene result is published only after all instances have rendered successfully.
+  for(const item of items){
+    const r=session.render(item.graph,item.request,item.data),p=item.placement,src=checkPixels(r.root,r.region);
+    if(r.region.x!==p.source.x||r.region.y!==p.source.y||r.region.width!==p.source.width||r.region.height!==p.source.height)throw new Error('unexpected component source region');
+    const x0=Math.max(region.x,Math.ceil(p.visible.x-.5)),y0=Math.max(region.y,Math.ceil(p.visible.y-.5)),x1=Math.min(region.x+region.width,Math.ceil(p.visible.x+p.visible.width-.5)),y1=Math.min(region.y+region.height,Math.ceil(p.visible.y+p.visible.height-.5));
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+      const sx=Math.max(0,Math.min(p.source.width-1,Math.floor((x+.5-p.content.x)/p.scale))),sy=Math.max(0,Math.min(p.source.height-1,Math.floor((y+.5-p.content.y)/p.scale)));
+      const si=(sy*p.source.width+sx)*16,di=((y-region.y)*region.width+x-region.x)*16,a=src.getFloat32(si+12,true)*item.opacity,k=1-a;
+      write(dst,di,[0,1,2,3].map(c=>src.getFloat32(si+c*4,true)*item.opacity+dst.getFloat32(di+c*4,true)*k));
+    }
+    evaluated+=r.statistics.evaluated;reused+=r.statistics.reused;
+    results.push(Object.freeze({instance:item.instance.id,component:item.instance.component.id,revision:item.instance.component.revision,placement:p,statistics:r.statistics}));
+  }
+  return Object.freeze({version:1,region,root,pixelFormat:PIXEL_FORMAT,instances:Object.freeze(results),statistics:Object.freeze({evaluated,reused,sourcePixels,outputPixels:pixels})});
 }

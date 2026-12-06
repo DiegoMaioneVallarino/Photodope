@@ -1,0 +1,186 @@
+{
+  "build": "B033",
+  "status": "pass",
+  "scope": "flat-component-scene-cpu-reference",
+  "statistics": {
+    "evaluated": 11,
+    "reused": 7,
+    "sourcePixels": 73728,
+    "outputPixels": 204800
+  },
+  "coveredPixels": 100960,
+  "byteEqualToIndependentPlacement": true,
+  "sha256": "ad83a888d032241d5137d4bfbb9401fd6a48e1761b8ca1d8008f1ab6b6abc79c",
+  "placements": [
+    {
+      "id": "violet",
+      "revision": 1,
+      "placement": {
+        "source": {
+          "x": -32,
+          "y": -16,
+          "width": 192,
+          "height": 128
+        },
+        "frame": {
+          "x": 16,
+          "y": 16,
+          "width": 160,
+          "height": 288
+        },
+        "layout": {
+          "fit": "fill",
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "focal": [
+            0.7,
+            0.5
+          ]
+        },
+        "scale": 2.25,
+        "content": {
+          "x": -206.39999999999998,
+          "y": 16,
+          "width": 432,
+          "height": 288
+        },
+        "visible": {
+          "x": 16,
+          "y": 16,
+          "width": 160,
+          "height": 288
+        },
+        "sourceWindow": {
+          "x": 66.84444444444443,
+          "y": -16,
+          "width": 71.11111111111111,
+          "height": 128
+        }
+      },
+      "statistics": {
+        "evaluated": 6,
+        "reused": 0,
+        "retainedBytes": 2359296,
+        "estimatedKeyBytes": 19446
+      }
+    },
+    {
+      "id": "amber",
+      "revision": 1,
+      "placement": {
+        "source": {
+          "x": -32,
+          "y": -16,
+          "width": 192,
+          "height": 128
+        },
+        "frame": {
+          "x": 192,
+          "y": 16,
+          "width": 224,
+          "height": 224
+        },
+        "layout": {
+          "fit": "fit",
+          "anchor": [
+            0.5,
+            0
+          ],
+          "focal": [
+            0.5,
+            0.5
+          ]
+        },
+        "scale": 1.1666666666666667,
+        "content": {
+          "x": 192,
+          "y": 16,
+          "width": 224,
+          "height": 149.33333333333334
+        },
+        "visible": {
+          "x": 192,
+          "y": 16,
+          "width": 224,
+          "height": 149.33333333333334
+        },
+        "sourceWindow": {
+          "x": -32,
+          "y": -16,
+          "width": 192,
+          "height": 128
+        }
+      },
+      "statistics": {
+        "evaluated": 3,
+        "reused": 3,
+        "retainedBytes": 2359296,
+        "estimatedKeyBytes": 19448
+      }
+    },
+    {
+      "id": "soft",
+      "revision": 1,
+      "placement": {
+        "source": {
+          "x": -32,
+          "y": -16,
+          "width": 192,
+          "height": 128
+        },
+        "frame": {
+          "x": 432,
+          "y": 16,
+          "width": 192,
+          "height": 112
+        },
+        "layout": {
+          "fit": "crop",
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "focal": [
+            0.5,
+            0.85
+          ]
+        },
+        "scale": 1,
+        "content": {
+          "x": 432,
+          "y": 0,
+          "width": 192,
+          "height": 128
+        },
+        "visible": {
+          "x": 432,
+          "y": 16,
+          "width": 192,
+          "height": 112
+        },
+        "sourceWindow": {
+          "x": -32,
+          "y": 0,
+          "width": 192,
+          "height": 112
+        }
+      },
+      "statistics": {
+        "evaluated": 2,
+        "reused": 4,
+        "retainedBytes": 2359296,
+        "estimatedKeyBytes": 19450
+      }
+    }
+  ],
+  "upgrade": {
+    "oldRevision": 1,
+    "newRevision": 2,
+    "preservedOverride": 9
+  },
+  "nativeValidated": false,
+  "gpuValidated": false,
+  "uiValidated": false
+}
