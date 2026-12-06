@@ -27,8 +27,8 @@ test('unknown action and source rejected',()=>{
  assert.equal(registry.execute(start(),invoke('unknown.action')).code,'unknown-action');
  assert.equal(registry.execute(start(),{...action.undo(),source:'bogus'}).code,'unsupported-source');
 });
-test('all 17 descriptors unique; ten palette presets valid',()=>{
- const ds=registry.list();assert.equal(ds.length,17);assert.equal(new Set(ds.map(d=>d.id)).size,17);assert.equal(commands('').length,10);
+test('all 21 descriptors unique; ten palette presets valid',()=>{
+ const ds=registry.list();assert.equal(ds.length,21);assert.equal(new Set(ds.map(d=>d.id)).size,21);assert.equal(commands('').length,10);
  for(const c of commands('')) assert.equal(registry.execute(start(),invoke(c.id,c.payload,'palette')).ok,true);
  assert.equal(commands('COMPONENTS')[0].label,'Open Components');
 });

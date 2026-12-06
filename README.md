@@ -239,3 +239,14 @@ npm run headless -- render-exchange fixtures/canvas-layers-full-v1.json new-laye
 ```
 
 See `docs/ARCHITECTURE_B039.md` and `docs/validation/B039-canvas-layers-report.json`.
+
+## Layer stack operations (B040)
+
+Drag a layer row to reorder, or use the up/down controls. Duplicate shares the immutable demo source but has independent opacity and visibility. Hold the delete control for 650 ms (pointer or keyboard) to remove a non-Base layer. Opacity previews on Live Graph and commits to history on release. Base is protected; the experimental stack is bounded to 20 layers. Four new semantic actions are included in the generated local API schema. The reference artwork and existing branding are unchanged.
+
+```cmd
+npm run test:layer-stack
+npm run demo:layer-stack
+```
+
+See `docs/ARCHITECTURE_B040.md` and `docs/validation/B040-layer-stack-report.json`. The original layer contents are still fixed demo sources. Official Vite/React 19 and native acceptance remain pending.

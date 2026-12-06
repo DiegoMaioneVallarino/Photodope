@@ -477,3 +477,14 @@ Status: layer binding delivered. 39 / 216 = 18.06% planned builds delivered; pha
 - [ ] Fixed source content; no arbitrary layer painting, reorder UI, opacity/blend, persistence or live thumbnails. Official Vite/React 19, Cargo/GPU, physical input, performance and local acceptance pending.
 
 Acceptance: `npm run test:layers`, `npm run demo:layers`; see `ARCHITECTURE_B039.md`.
+
+## v0.40.0 — B040 / 216
+
+Status: layer stack operations delivered. 40 / 216 = 18.52% planned builds delivered; phase 4: 4 / 8 (50%).
+
+- [x] Reversible move, duplicate, delete and opacity actions; 21-action generated schema; canonical render keys, shared immutable sources, optional premultiplied opacity operator, protected Base and bounded 20-layer stack.
+- [x] Desktop drag/drop with blue insertion highlight, move buttons, live opacity draft and one-gesture history, 650ms hold-to-delete. Existing branding and artwork retained.
+- [x] 19 new tests, 856 cumulative Node tests passed; independent compositor, max-stack budget, exact undo, incremental reuse, seven fresh API comparisons. 26 Python cases, strict reference TypeScript, boundary/headless/schema gates and B024/B036/B037/B039 demos passed. Auxiliary Chromium/React 18.2 smoke passed.
+- [ ] Official Vite/React 19, native Cargo/GPU, touch drag, physical pen, screen-reader hold behavior, persistence, editable layer content, production performance and local acceptance pending. Old journals beyond the new layer cap need migration.
+
+Acceptance: `npm run test:layer-stack`, `npm run demo:layer-stack`; see `ARCHITECTURE_B040.md`.

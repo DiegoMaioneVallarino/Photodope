@@ -44,6 +44,102 @@
       }
     },
     {
+      "id": "preview.layer.delete",
+      "version": 1,
+      "label": "Delete layer",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.layer.duplicate",
+      "version": 1,
+      "label": "Duplicate layer",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.layer.move",
+      "version": 1,
+      "label": "Move layer",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "index": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 18
+          }
+        },
+        "required": [
+          "id",
+          "index"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.layer.opacity.set",
+      "version": 1,
+      "label": "Set layer opacity",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "preview.layer.select",
       "version": 1,
       "label": "Select layer",

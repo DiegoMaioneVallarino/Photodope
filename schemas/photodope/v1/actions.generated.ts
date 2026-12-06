@@ -4,6 +4,10 @@ export type ActionRequest = { protocolVersion: 1; requestId: string } & (
   | { action: "history.redo"; actionVersion: 1; payload: Record<string, never> }
   | { action: "history.undo"; actionVersion: 1; payload: Record<string, never> }
   | { action: "preview.layer.add"; actionVersion: 1; payload: Record<string, never> }
+  | { action: "preview.layer.delete"; actionVersion: 1; payload: { "id": string } }
+  | { action: "preview.layer.duplicate"; actionVersion: 1; payload: { "id": string } }
+  | { action: "preview.layer.move"; actionVersion: 1; payload: { "id": string; "index": number } }
+  | { action: "preview.layer.opacity.set"; actionVersion: 1; payload: { "id": string; "value": number } }
   | { action: "preview.layer.select"; actionVersion: 1; payload: { "id": string } }
   | { action: "preview.layer.visibility.toggle"; actionVersion: 1; payload: { "id": string } }
   | { action: "preview.parameter.blend.set"; actionVersion: 1; payload: { "value": "Add" | "Normal" | "Multiply" | "Screen" } }

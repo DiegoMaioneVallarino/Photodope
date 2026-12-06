@@ -8,27 +8,45 @@ import type {Layer} from './contracts.ts';
 const sources=Object.freeze({ribbon:3,swirl:2,strokes:1} as const);
 type StrokeLayer=keyof typeof sources;
 const isStroke=(id:string):id is StrokeLayer=>Object.hasOwn(sources,id);
-export type LayerBinding=Readonly<{id:string;kind:'stroke'|'background'|'empty';visible:boolean}>;
-export function describeLayers(layers:readonly Pick<Layer,'id'|'visible'>[]):readonly LayerBinding[]{
-  if(!Array.isArray(layers))throw new TypeError('expected layer stack');
+import {MAX_LAYERS} from './contracts.ts';
+export {MAX_LAYERS};
+export type LayerInput=Pick<Layer,'id'|'visible'|'source'|'opacity'>;
+export type LayerBinding=Readonly<{id:string;kind:'stroke'|'background'|'empty';visible:boolean;source:StrokeLayer|'base'|null;opacity:number}>;
+const isNew=(id:string)=>/^layer-[1-9][0-9]{0,14}$/.test(id);
+export function describeLayers(layers:readonly LayerInput[]):readonly LayerBinding[]{
+  if(!Array.isArray(layers)||layers.length<1||layers.length>MAX_LAYERS)throw new TypeError('invalid layer stack size');
   const seen=new Set<string>();
   const result=Array.from(layers,l=>{
-    if(!l||typeof l.id!=='string'||typeof l.visible!=='boolean'||seen.has(l.id)||!(isStroke(l.id)||l.id==='base'||/^layer-[1-9][0-9]*$/.test(l.id)))throw new RangeError('invalid layer binding');
-    seen.add(l.id);return Object.freeze({id:l.id,kind:isStroke(l.id)?'stroke' as const:l.id==='base'?'background' as const:'empty' as const,visible:l.visible});
+    if(!l||typeof l.id!=='string'||typeof l.visible!=='boolean'||seen.has(l.id)||!(isStroke(l.id)||l.id==='base'||isNew(l.id)))throw new RangeError('invalid layer binding');
+    if(l.source!==undefined&&(!isNew(l.id)||!isStroke(l.source)))throw new RangeError('invalid layer source');
+    const opacity=l.opacity===undefined?100:l.opacity;
+    if(!Number.isInteger(opacity)||opacity<0||opacity>100)throw new RangeError('invalid layer opacity');
+    const source=isStroke(l.id)?l.id:l.id==='base'?'base':l.source??null;
+    seen.add(l.id);return Object.freeze({id:l.id,kind:source==='base'?'background' as const:source?'stroke' as const:'empty' as const,visible:l.visible,source,opacity});
   });
-  if(!['ribbon','swirl','strokes','base'].every(id=>seen.has(id))||result.at(-1)?.id!=='base')throw new RangeError('missing source or base not bottommost');
+  if(result.at(-1)?.id!=='base')throw new RangeError('base not bottommost');
   return Object.freeze(result);
 }
-/** Selection, labels, hue and empty layers are deliberately not render inputs. */
-export function layerRenderKey(layers:readonly Pick<Layer,'id'|'visible'>[]):string{
-  return describeLayers(layers).filter(l=>l.visible&&l.kind!=='empty').map(l=>l.id).join(',');
+/** Selection, labels, empty and fully transparent layers are not render inputs. */
+const token=(l:LayerBinding)=>l.id===l.source&&l.opacity===100?l.id:`${l.id}:${l.source}:${l.opacity}`;
+export function layerRenderKey(layers:readonly LayerInput[]):string{
+  return describeLayers(layers).filter(l=>l.visible&&l.source&&l.opacity>0).map(token).join(',');
+}
+function parseKey(key:string):readonly LayerBinding[]{
+  if(typeof key!=='string'||key.length>4096)throw new RangeError('invalid layer render key');
+  const items=key===''?[]:key.split(',');
+  const raw:LayerInput[]=items.map(t=>{const parts=t.split(':');if(parts.length===1){if(!isStroke(t)&&t!=='base')throw new RangeError('invalid layer token');return {id:t,visible:true};}const [id,source,op]=parts;if(parts.length!==3||!(/^(?:[1-9][0-9]?|100)$/.test(op))||!(isStroke(source)||source==='base')||(isNew(id)?source==='base':id!==source))throw new RangeError('invalid layer token');return {id,visible:true,opacity:Number(op),...(isNew(id)?{source:source as StrokeLayer}:{})};});
+  const hasBase=raw.some(l=>l.id==='base');
+  const bindings=describeLayers(hasBase?raw:[...raw,{id:'base',visible:false}]);
+  const visible=bindings.filter(l=>l.visible);
+  if(visible.map(token).join(',')!==key)throw new RangeError('noncanonical layer key');
+  return visible;
 }
 const port=(node:string):PortRef=>({node,port:'image'});
 const link=(node:string,target:string,input:string):Edge=>({from:port(node),to:{node:target,port:input}});
 /** Compile a canonical render key, with no UI or document-history dependency. */
 export function compileLayerGraph(key:string){
-  const visible=key===''?[]:key.split(',');
-  if(visible.length>4||new Set(visible).size!==visible.length||visible.some(id=>!isStroke(id)&&id!=='base')||(visible.includes('base')&&visible.at(-1)!=='base'))throw new RangeError('invalid layer render key');
+  const bindings=parseKey(key),visible=bindings.map(l=>l.id);
   const demo=canvasDemoGraph(),source=decodeDocument(demo.graph);
   const nodes:Node[]=[...source.nodes,{id:'layer-clear',operator:'cpu.solid',version:1,parameters:{color:'layer-clear-color'},resources:{}}];
   const parameters=[...source.parameters,{id:'layer-clear-color',type:{kind:'vector',size:4},source:{kind:'constant',value:[0,0,0,0]}}];
@@ -38,18 +56,20 @@ export function compileLayerGraph(key:string){
     const prefix=`stroke-${sources[id]}-`,branch=source.nodes.filter(n=>n.id.startsWith(prefix));
     outputs[id]=port(branch.at(-1)!.id);
   }
-  let last=visible.includes('base')?'paper':'layer-clear';
-  for(const id of [...visible].reverse()){
-    if(!isStroke(id))continue;
+  let last='layer-clear';
+  for(const l of [...bindings].reverse()){
+    const id=l.id;let foreground=outputs[l.source!].node;
+    if(l.opacity!==100){const op=`layer-opacity-${id}`,param=`layer-alpha-${id}`;nodes.push({id:op,operator:'composite.opacity',version:1,parameters:{opacity:param},resources:{}});parameters.push({id:param,type:{kind:'number'},source:{kind:'constant',value:l.opacity/100}});edges.push(link(foreground,op,'image'));foreground=op;}
+    if(id==='base'){last=foreground;continue;}
     const mix=`layer-over-${id}`;
     nodes.push({id:mix,operator:'cpu.over',version:1,parameters:{},resources:{}});
-    edges.push(link(last,mix,'background'),link(outputs[id].node,mix,'foreground'));last=mix;
+    edges.push(link(last,mix,'background'),link(foreground,mix,'foreground'));last=mix;
   }
   outputs.main=port(last);
   const clock={...source.temporal.clock,id:'canvas-layers'};
-  const graph=encodeDocument({...source,id:clock.id,temporal:{...source.temporal,clock},nodes,parameters,edges,outputs,extensions:{...source.extensions,'photodope.layer-composition':{version:1,visible,order:'top-first',sources}}});
+  const graph=encodeDocument({...source,id:clock.id,temporal:{...source.temporal,clock},nodes,parameters,edges,outputs,extensions:{...source.extensions,'photodope.layer-composition':{version:1,visible,order:'top-first',sources,...(key.includes(':')?{bindings}: {})}}});
   const q=JSON.parse(demo.request);
   const request=JSON.stringify({...q,node:last,request:{...q.request,time:{...q.request.time,clock}}});
   return Object.freeze({graph,request});
 }
-export function compileCanvasLayers(layers:readonly Pick<Layer,'id'|'visible'>[]){return compileLayerGraph(layerRenderKey(layers));}
+export function compileCanvasLayers(layers:readonly LayerInput[]){return compileLayerGraph(layerRenderKey(layers));}

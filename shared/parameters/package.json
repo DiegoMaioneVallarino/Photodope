@@ -1,12 +1,12 @@
 {
   "name": "@graphics/parameters",
-  "version": "0.39.0",
+  "version": "0.40.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/temporal": "0.39.0"
+    "@graphics/temporal": "0.40.0"
   }
 }
