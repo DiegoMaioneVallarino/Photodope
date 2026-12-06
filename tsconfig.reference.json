@@ -8,7 +8,8 @@
     "operators/**/src/**/*.ts",
     "shared/**/src/**/*.ts",
     "integration/**/src/**/*.ts",
-    "schemas/photodope/v1/actions.generated.ts"
+    "schemas/photodope/v1/actions.generated.ts",
+    "products/photodope/desktop/src/core/paint-host.ts"
   ],
   "exclude": [
     "shared/flowfeel",

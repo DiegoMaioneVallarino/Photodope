@@ -1,0 +1,60 @@
+{
+  "build": "B034",
+  "status": "pass",
+  "scope": "cpu-paint-host",
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 192
+  },
+  "strokes": 3,
+  "segments": 18,
+  "steps": [
+    {
+      "segments": 8,
+      "evaluated": 8,
+      "reused": 1,
+      "sha256": "fd3f5f57255574e503275f44c7b569a933761f534722fc25c75f0d364107d0f2"
+    },
+    {
+      "segments": 14,
+      "evaluated": 6,
+      "reused": 9,
+      "sha256": "afc59a37afc38350a624c173fdb374981346fd1a4bf2b7df62573bd61d4c7c1b"
+    },
+    {
+      "segments": 18,
+      "evaluated": 4,
+      "reused": 15,
+      "sha256": "edac46561069b325a527ffddb95513946e3230e162d18ca3495040759e5c27a3"
+    }
+  ],
+  "undoRedoByteEqual": true,
+  "coldReplayByteEqual": true,
+  "sha256": "edac46561069b325a527ffddb95513946e3230e162d18ca3495040759e5c27a3",
+  "nativeValidated": false,
+  "gpuValidated": false,
+  "browserSmoke": {
+    "status": "pass",
+    "browser": "Chromium",
+    "react": "18.2.0",
+    "bundle": "offline transpiled CommonJS, harness only",
+    "mouseStrokes": 2,
+    "undoRedoByteEqual": true,
+    "syntheticPointerCancelRestored": true,
+    "pageErrors": 0,
+    "viteValidated": false,
+    "physicalPenValidated": false
+  },
+  "validation": {
+    "nodeTests": 734,
+    "newNodeTests": 25,
+    "pythonSchemaCases": 26,
+    "strictReferenceTypeScript": true,
+    "packages": 35,
+    "sourceStyleFiles": 56,
+    "headlessNeutralModules": 25,
+    "headlessCliModules": 33
+  }
+}

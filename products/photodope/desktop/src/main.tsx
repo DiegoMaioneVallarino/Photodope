@@ -1,8 +1,10 @@
-import { StrictMode } from 'react';
+import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './app/App';
 import '@graphics/flowfeel/tokens.css';
 import '@graphics/flowfeel/base.css';
 import '@graphics/flowfeel/glass.css';
 import './styles/workspace.css';
-createRoot(document.getElementById('root')!).render(<StrictMode><App/></StrictMode>);
+const PaintHostView=lazy(()=>import('./workspaces/PaintHost'));
+const experimental=new URLSearchParams(window.location.search).get('paint-host')==='1';
+createRoot(document.getElementById('root')!).render(<StrictMode>{experimental?<Suspense fallback={<p>Loading paint host…</p>}><PaintHostView/></Suspense>:<App/>}</StrictMode>);

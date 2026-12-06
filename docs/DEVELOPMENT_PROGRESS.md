@@ -411,3 +411,14 @@ Status: bounded flat CPU instance scene and explicit revision upgrades delivered
 - [ ] Nested/parent-graph instances, per-node constraints, media decoding, typography, high-quality resampling, persistent scene cache, GPU graph chaining, Cargo (unavailable), Vite, browser regression, lockfiles, CI and local acceptance pending. UI unchanged except version label.
 
 Acceptance: `npm run gate:graph`, `npm run demo:component-instances`; see `ARCHITECTURE_B033.md`. Next B034 — Minimal Paint Host.
+
+
+## v0.34.0 — B034 / 216
+
+Status: opt-in CPU paint host delivered; native acceptance open. 34 / 216 = 15.74% planned builds delivered; phase 3: 10 / 12 (83.33%).
+
+- [x] Static strokes operator package, immutable pressure samples and stroke documents, bounded graph lowering, CPU evaluation on commit, undo/redo, cancel, explicit experimental browser harness. Existing approved workspace unchanged; only version and lazy entry selection modified.
+- [x] 25 new Node tests, 734 cumulative Node tests, 26 Python schema cases, strict reference TS, 35-package/56-source boundaries, 25 neutral/33 CLI closure, schema drift, recovery, B024 conformance and B028/B030/B031/B032/B033 demos passed. Three strokes / 18 segments: 8/1, 6/9, 4/15 evaluated/reused; exact undo/redo and independent replay. Offline Chromium/React 18.2 harness: two mouse strokes, undo/redo and synthetic cancel, no page errors.
+- [ ] Full React 19/Vite build, query-route integration smoke, native Cargo/GPU, physical pen, production brush, public action/journal integration, persistence, layers, worker, UI integration, CI and user acceptance pending.
+
+Acceptance: `npm run gate:graph`, `npm run demo:paint-host`; see `ARCHITECTURE_B034.md`. Next B035 — Minimal Motion Host.

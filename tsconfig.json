@@ -58,6 +58,7 @@
     "operators/filters/src",
     "operators/compositing/src",
     "operators/color/src",
-    "shared/component-runtime/src"
+    "shared/component-runtime/src",
+    "operators/strokes/src"
   ]
 }

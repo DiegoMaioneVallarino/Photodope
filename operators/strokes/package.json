@@ -1,0 +1,5 @@
+{
+  "name": "@graphics/strokes", "version": "0.34.0", "private": true, "type": "module",
+  "exports": {".": "./src/index.ts"},
+  "dependencies": {"@graphics/pixel-core": "0.34.0", "@graphics/operator-library": "0.34.0"}
+}

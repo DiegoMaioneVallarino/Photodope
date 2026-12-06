@@ -1,18 +1,23 @@
 {
   "name": "@photodope/desktop",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/main.tsx"
+    ".": "./src/main.tsx",
+    "./paint-host": "./src/core/paint-host.ts"
   },
   "dependencies": {
-    "@graphics/flowfeel": "0.33.0",
-    "@graphics/engine-bridge": "0.33.0",
+    "@graphics/flowfeel": "0.34.0",
+    "@graphics/engine-bridge": "0.34.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@graphics/action-registry": "0.33.0",
-    "@graphics/operation-engine": "0.33.0",
-    "@graphics/recovery": "0.33.0"
+    "@graphics/action-registry": "0.34.0",
+    "@graphics/operation-engine": "0.34.0",
+    "@graphics/recovery": "0.34.0",
+    "@graphics/strokes": "0.34.0",
+    "@graphics/headless": "0.34.0",
+    "@graphics/graph-document": "0.34.0",
+    "@graphics/pixel-core": "0.34.0"
   }
 }
