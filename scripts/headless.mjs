@@ -1,15 +1,16 @@
 /** Node CLI composition root. No automatic file writes or operator execution. */
 import { open, stat as statPath } from 'node:fs/promises';
 import { constants } from 'node:fs';
-import { capabilities, inspectGraph, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource } from '@graphics/headless';
+import { capabilities, inspectGraph, inspectGraphIR, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B012)
+const usage = `Graphics Platform headless (B013)
   capabilities
   validate <graph.json>
+  compile-ir <graph.json> <signatures.json>
   sample <graph.json> <seconds or n/d> <parameter or *> [data.json]
   resolve <component.json> <instance.json>
   recover-preview <journal.jsonl>
@@ -47,6 +48,7 @@ function arity(args, min, max = min) { if (args.length < min || args.length > ma
 async function run([command, ...args]) {
   switch (command) {
     case 'capabilities': arity(args,0); return capabilities;
+    case 'compile-ir': arity(args,2); return inspectGraphIR(await readText(args[0]), new TextDecoder('utf-8', {fatal:true}).decode(await readBounded(args[1], 2*1024*1024)));
     case 'validate': arity(args,1); return inspectGraph(await readText(args[0]));
     case 'sample': arity(args,3,4); return sampleParameters(await readText(args[0]), timeWire(args[1]), args[2], args[3] ? JSON.parse(await readText(args[3])) : {});
     case 'resolve': arity(args,2); return resolveComponent(await readText(args[0]), await readText(args[1]));

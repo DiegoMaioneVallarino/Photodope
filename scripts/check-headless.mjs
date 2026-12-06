@@ -14,7 +14,7 @@ function closure(entry, cli) {
   const visited = new Set();
   function visit(file) {
     if (visited.has(file)) return;
-    if (!(shared.test(file) || file.startsWith('integration/headless/src/') || (cli && (file === 'scripts/headless.mjs' || file.startsWith('products/photodope/desktop/src/core/')))) || !/\.(ts|mjs)$/.test(file)) throw new Error(`Headless dependency outside permitted core: ${file}`);
+    if (!(shared.test(file) || file.startsWith('integration/headless/src/') || file.startsWith('integration/graph-compiler/src/') || file.startsWith('kernel/graph-ir/src/') || (cli && (file === 'scripts/headless.mjs' || file.startsWith('products/photodope/desktop/src/core/')))) || !/\.(ts|mjs)$/.test(file)) throw new Error(`Headless dependency outside permitted core: ${file}`);
     visited.add(file);
     const source = ts.createSourceFile(file,fs.readFileSync(path.join(root,file),'utf8'),ts.ScriptTarget.Latest,true);
     function follow(spec) {

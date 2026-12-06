@@ -1,0 +1,7 @@
+{
+  "name": "@graphics/graph-ir",
+  "version": "0.13.0",
+  "private": true,
+  "type": "module",
+  "exports": {".": "./src/index.ts"}
+}

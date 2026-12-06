@@ -37,6 +37,8 @@
     "shared/graph-document/src",
     "shared/component-contracts/src",
     "shared/recovery/src",
-    "integration/headless/src"
+    "integration/headless/src",
+    "kernel/graph-ir/src",
+    "integration/graph-compiler/src"
   ]
 }

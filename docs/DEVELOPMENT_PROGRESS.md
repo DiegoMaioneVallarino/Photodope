@@ -177,3 +177,15 @@ Status: cumulative candidate delivered; TypeScript reference architecture gate p
 - [ ] Full npm install, React 19/Vite production build, native compilation and temporal conformance, native boundaries, CI execution, lockfiles and Windows/user acceptance remain deferred. No native renderer, server, arbitrary graph execution, component materialization or production autosave.
 
 Reference acceptance: `npm run gate:foundation`; full platform acceptance requires `npm install && npm run gate:foundation && npm run build` and `npm run check:native && cargo test --workspace && cargo run -p graphics-native-probe` on a Rust-enabled host. See `ARCHITECTURE_B012.md`. Next B013 — Typed Graph IR.
+
+## v0.13.0 — B013 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred. 13 / 216 = 6.02% planned builds delivered, not feature completion. Phase 2: 1 / 12.
+
+- [x] Dependency-free TypeScript kernel IR and explicit versioned operator signature catalog, seven coarse port kinds, dense topological indices, deterministic immutable lowering, direction-aware port resolution and named outputs.
+- [x] Document-to-IR adapter retains validated source document and references; headless `compile-ir` command accepts explicit signature JSON. No plugin loading or execution. IR explicitly marks compatibility unchecked and non-executable.
+- [x] 20 new Node tests, 166 cumulative Node tests, 26 Python schema cases, 15-package/32-file boundary scan, 8 neutral/15 CLI module import closure, targeted strict TS check, schema drift check and disk recovery demo passed.
+- [x] UI source unchanged except version labels; no new Chromium run in B013.
+- [ ] B014 port compatibility/required-input rules, B015 operator contracts, dependency planning, evaluation, native IR/conformance, full npm install, React 19/Vite production build, native compilation, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run build`; inspect fixture via `npm run headless -- compile-ir fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json`. See `ARCHITECTURE_B013.md`. Next B014 — Node & Port Compatibility.

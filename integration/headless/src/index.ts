@@ -1,4 +1,5 @@
 /** B012: product-neutral reference host. No filesystem, UI or renderer dependencies. */
+import { compileGraphText, decodeCatalog } from '@graphics/graph-compiler';
 import { decodeDocument, snapshotJson } from '@graphics/graph-document';
 import { ParameterGraph } from '@graphics/parameters';
 import { Rational, TimePoint, TimeRange } from '@graphics/temporal';
@@ -8,7 +9,7 @@ import type { JournalAdapter } from '@graphics/recovery';
 
 export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
-  graphValidation: 'structural', parameterEvaluation: true, slotResolution: true,
+  graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: false, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
   rendering: false, nativeTransport: false, server: false,
 } as const);
@@ -57,4 +58,9 @@ export async function verifyGraphResource(text: string, hash: string, bytes: Uin
   if (!resource) throw new Error('resource not declared in document');
   return Object.freeze({hash: resource.hash, expectedBytes: resource.bytes, actualBytes: bytes.byteLength,
     verified: await verifyResource(resource, bytes)});
+}
+
+/** Lower a document with an explicitly supplied signature catalog. No execution. */
+export function inspectGraphIR(text:string, catalogText:string) {
+  return compileGraphText(text, decodeCatalog(catalogText)).ir;
 }

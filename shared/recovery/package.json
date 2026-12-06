@@ -1,8 +1,8 @@
 {
   "name": "@graphics/recovery",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
   "exports": {".": "./src/index.ts"},
-  "dependencies": {"@graphics/graph-document": "0.12.0"}
+  "dependencies": {"@graphics/graph-document": "0.13.0"}
 }
