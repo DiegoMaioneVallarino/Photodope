@@ -9,7 +9,10 @@ import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B029)
+import { DiskFrameCache } from './disk-frame-cache.mjs';
+
+const usage = `Graphics Platform headless (B030)
+  render-cpu-cached-sequence <graph.json> <sequence.json> <cache-directory> <1|2|4> <new-output-directory> [data.json]
   capabilities
   render-cpu-sequence <graph.json> <sequence.json> <new-output-directory> [data.json]
   render-cpu-tiles <graph.json> <request.json> <tile-size> <output.png> [data.json]
@@ -66,6 +69,24 @@ function png(width,height,rgba){
 }
 async function run([command, ...args]) {
   switch (command) {
+    case 'render-cpu-cached-sequence': {
+      arity(args,5,6);if(!['1','2','4'].includes(args[3]))throw new Error('proxy factor must be 1, 2 or 4');
+      const graph=await readText(args[0]),sequence=await readText(args[1]),data=args[5]?JSON.parse(await readText(args[5])):{};
+      // Reserve output before modifying the disposable cache. No overwrite.
+      await mkdir(args[4]);
+      const cache=new DiskFrameCache(args[2]);
+      try{
+        const r=await new CpuFrameSession().renderCached(graph,sequence,cache,Number(args[3]),{},data),frames=[];
+        for(const [i,f] of r.frames.entries()){
+          const file=`frame-${String(i).padStart(4,'0')}.png`,image=png(r.region.width,r.region.height,toSrgb8(f.root,r.region));
+          await writeFile(join(args[4],file),image,{flag:'wx'});
+          frames.push({index:f.index,seconds:f.seconds,file,pngBytes:image.length,key:f.key,sourceKey:f.sourceKey,cacheStatus:f.cacheStatus});
+        }
+        const manifest={version:1,document:r.document,mode:r.mode,region:r.region,sourceRegion:r.sourceRegion,proxyFactor:r.proxyFactor,previewOnly:r.previewOnly,pixelFormat:r.pixelFormat,exportFormat:'png-rgba8-srgb',temporal:r.temporal,frames,statistics:r.statistics,disk:cache.statistics};
+        await writeFile(join(args[4],'manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+        return {rendering:true,backend:'cpu-reference-cached-sequence',output:args[4],...manifest};
+      }finally{cache.close();}
+    }
     case 'render-cpu-sequence': {
       arity(args,3,4);
       const r=new CpuFrameSession().render(await readText(args[0]),await readText(args[1]),{},args[3]?JSON.parse(await readText(args[3])):{});

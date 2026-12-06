@@ -1,0 +1,181 @@
+{
+  "build": "B030",
+  "backend": "cpu-reference",
+  "gpuExecuted": false,
+  "frames": 4,
+  "cold": {
+    "region": {
+      "x": -16,
+      "y": -8,
+      "width": 96,
+      "height": 64
+    },
+    "previewOnly": false,
+    "hits": 0,
+    "misses": 4,
+    "sourceHits": 0,
+    "rendered": 4,
+    "evaluated": 16,
+    "reused": 0,
+    "writes": 4,
+    "outputBytes": 393216,
+    "disk": {
+      "hits": 0,
+      "misses": 4,
+      "corrupt": 0,
+      "writes": 4,
+      "evicted": 0,
+      "skipped": 0,
+      "entries": 4,
+      "bytes": 393504,
+      "budgetBytes": 268435456,
+      "maxEntries": 4096
+    }
+  },
+  "reopened": {
+    "region": {
+      "x": -16,
+      "y": -8,
+      "width": 96,
+      "height": 64
+    },
+    "previewOnly": false,
+    "hits": 4,
+    "misses": 0,
+    "sourceHits": 0,
+    "rendered": 0,
+    "evaluated": 0,
+    "reused": 0,
+    "writes": 0,
+    "outputBytes": 393216,
+    "disk": {
+      "hits": 4,
+      "misses": 0,
+      "corrupt": 0,
+      "writes": 0,
+      "evicted": 0,
+      "skipped": 0,
+      "entries": 4,
+      "bytes": 393504,
+      "budgetBytes": 268435456,
+      "maxEntries": 4096
+    }
+  },
+  "half": {
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 32
+    },
+    "previewOnly": true,
+    "hits": 0,
+    "misses": 4,
+    "sourceHits": 4,
+    "rendered": 0,
+    "evaluated": 0,
+    "reused": 0,
+    "writes": 4,
+    "outputBytes": 98304,
+    "disk": {
+      "hits": 4,
+      "misses": 4,
+      "corrupt": 0,
+      "writes": 4,
+      "evicted": 0,
+      "skipped": 0,
+      "entries": 8,
+      "bytes": 492096,
+      "budgetBytes": 268435456,
+      "maxEntries": 4096
+    }
+  },
+  "quarter": {
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 16
+    },
+    "previewOnly": true,
+    "hits": 0,
+    "misses": 4,
+    "sourceHits": 4,
+    "rendered": 0,
+    "evaluated": 0,
+    "reused": 0,
+    "writes": 4,
+    "outputBytes": 24576,
+    "disk": {
+      "hits": 4,
+      "misses": 4,
+      "corrupt": 0,
+      "writes": 4,
+      "evicted": 0,
+      "skipped": 0,
+      "entries": 12,
+      "bytes": 516960,
+      "budgetBytes": 268435456,
+      "maxEntries": 4096
+    }
+  },
+  "reopenedHalf": {
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 48,
+      "height": 32
+    },
+    "previewOnly": true,
+    "hits": 4,
+    "misses": 0,
+    "sourceHits": 0,
+    "rendered": 0,
+    "evaluated": 0,
+    "reused": 0,
+    "writes": 0,
+    "outputBytes": 98304,
+    "disk": {
+      "hits": 4,
+      "misses": 0,
+      "corrupt": 0,
+      "writes": 0,
+      "evicted": 0,
+      "skipped": 0,
+      "entries": 12,
+      "bytes": 516960,
+      "budgetBytes": 268435456,
+      "maxEntries": 4096
+    }
+  },
+  "corruptionRepair": {
+    "region": {
+      "x": -16,
+      "y": -8,
+      "width": 96,
+      "height": 64
+    },
+    "previewOnly": false,
+    "hits": 3,
+    "misses": 1,
+    "sourceHits": 0,
+    "rendered": 1,
+    "evaluated": 4,
+    "reused": 0,
+    "writes": 1,
+    "outputBytes": 393216,
+    "disk": {
+      "hits": 3,
+      "misses": 1,
+      "corrupt": 1,
+      "writes": 1,
+      "evicted": 0,
+      "skipped": 0,
+      "entries": 12,
+      "bytes": 516960,
+      "budgetBytes": 268435456,
+      "maxEntries": 4096
+    }
+  },
+  "byteEqual": true
+}

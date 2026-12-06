@@ -14,11 +14,11 @@ function closure(entry, cli) {
   const visited = new Set();
   function visit(file) {
     if (visited.has(file)) return;
-    if (!(shared.test(file) || file.startsWith('integration/headless/src/') || file.startsWith('integration/graph-compiler/src/') || file.startsWith('kernel/graph-ir/src/') || file.startsWith('kernel/time/src/') || file.startsWith('kernel/operator-contracts/src/') || file.startsWith('kernel/dependency-planner/src/') || file.startsWith('kernel/incremental-engine/src/') || file.startsWith('kernel/evaluation-scheduler/src/') || file.startsWith('kernel/spatial-domain/src/') || file.startsWith('kernel/temporal-domain/src/') || file.startsWith('operators/cpu-reference/src/') || (cli && (file === 'scripts/headless.mjs' || file.startsWith('products/photodope/desktop/src/core/')))) || !/\.(ts|mjs)$/.test(file)) throw new Error(`Headless dependency outside permitted core: ${file}`);
+    if (!(shared.test(file) || file.startsWith('integration/headless/src/') || file.startsWith('integration/graph-compiler/src/') || file.startsWith('kernel/graph-ir/src/') || file.startsWith('kernel/time/src/') || file.startsWith('kernel/operator-contracts/src/') || file.startsWith('kernel/dependency-planner/src/') || file.startsWith('kernel/incremental-engine/src/') || file.startsWith('kernel/evaluation-scheduler/src/') || file.startsWith('kernel/spatial-domain/src/') || file.startsWith('kernel/temporal-domain/src/') || file.startsWith('operators/cpu-reference/src/') || (cli && (['scripts/headless.mjs','scripts/disk-frame-cache.mjs'].includes(file) || file.startsWith('products/photodope/desktop/src/core/')))) || !/\.(ts|mjs)$/.test(file)) throw new Error(`Headless dependency outside permitted core: ${file}`);
     visited.add(file);
     const source = ts.createSourceFile(file,fs.readFileSync(path.join(root,file),'utf8'),ts.ScriptTarget.Latest,true);
     function follow(spec) {
-      if (spec.startsWith('node:') && isBuiltin(spec) && file === 'scripts/headless.mjs' && cli) return;
+      if (spec.startsWith('node:') && isBuiltin(spec) && ['scripts/headless.mjs','scripts/disk-frame-cache.mjs'].includes(file) && cli) return;
       if (spec.startsWith('.')) return visit(rel(path.resolve(root,path.dirname(file),spec)));
       const pkg = packages.get(spec);
       if (!pkg || typeof pkg.manifest.exports?.['.'] !== 'string') throw new Error(`Headless external or non-public dependency: ${file} -> ${spec}`);

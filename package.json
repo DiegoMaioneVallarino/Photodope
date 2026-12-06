@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.29.0",
+  "version": "0.30.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame",
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame && npm run test:frame-cache",
     "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs",
     "schema:generate": "node --experimental-strip-types scripts/generate-contracts.mjs",
     "schema:check": "node --experimental-strip-types scripts/generate-contracts.mjs --check",
@@ -59,12 +59,14 @@
     "demo:gpu-tile": "node --experimental-strip-types scripts/gpu-tile-demo.mjs",
     "probe:gpu-tile": "node --experimental-strip-types scripts/gpu-tile-demo.mjs --native",
     "test:full-frame": "node --experimental-strip-types --test tests/full-frame.test.mjs",
-    "demo:full-frame": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/full-frame-demo.mjs"
+    "demo:full-frame": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/full-frame-demo.mjs",
+    "test:frame-cache": "node --experimental-strip-types --test tests/frame-cache.test.mjs",
+    "demo:frame-cache": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/frame-cache-demo.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.29.0"
+    "@photodope/desktop": "0.30.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

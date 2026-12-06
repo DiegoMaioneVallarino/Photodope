@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', gpuRendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', spatialCache: 'bounded-exact-request-retention', tiledCpuRendering: true, temporalCache: 'exact-sample-retention', temporalInvalidation: 'half-open-range-and-optional-region', scheduler: 'sequential-backend-routing', fullFrameCpuRendering: true, sequenceCpuRendering: 'bounded-sequential', frameCache: 'trusted-adapter-content-addressed', proxyFactors: Object.freeze([1,2,4]), gpuRendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -162,30 +162,67 @@ export class CpuFrameSession {
   invalidateRegion(change:DirtyRegion){return this.#engine.invalidateRegion(change);}
   invalidateTimeRange(change:DirtyTimeRange){return this.#engine.invalidateTimeRange(change);}
   render(text:string,sequenceText:string,options:ScheduleOptions={},data:unknown={}){
-    const p=planGraphFrameEvaluations(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,sequenceText,data),region=p.region,pixels=region.width*region.height;
-    if(!Number.isSafeInteger(pixels)||pixels>CPU_LIMITS.pixels||BigInt(pixels)*16n*BigInt(p.frames.length)>BigInt(FRAME_RENDER_LIMITS.outputBytes))throw new RangeError('sequence output budget exceeded');
-    // Preflight all schedules before any cache mutation. Per-task actual CPU
-    // scratch limits and cache retention may still reject during evaluation.
-    const prepared=p.frames.map(f=>({...f,roots:f.roots.map(r=>{
-      for(const t of r.plan.tasks)if(BigInt(t.plan.memory.outputBytes)>BigInt(CPU_LIMITS.pixels*16))throw new RangeError('task pixel budget exceeded');
-      return {...r,schedule:scheduleEvaluation(r.plan,cpuBackends,options)};
-    })}));
-    let evaluated=0,reused=0,evicted=0;
-    const frames=prepared.map(f=>{
-      const root=new Uint8Array(pixels*16),traces=[];let fe=0,fr=0;
-      for(const r of f.roots){
-        const result=this.#engine.run(r.plan,r.schedule),a=result.produced.region,c=r.crop;
-        if(c.x<a.x||c.y<a.y||c.x+c.width>a.x+a.width||c.y+c.height>a.y+a.height||result.root.byteLength!==a.width*a.height*16)throw new Error('frame crop outside produced artifact');
-        for(let y=c.y;y<c.y+c.height;y++){
-          const from=((y-a.y)*a.width+c.x-a.x)*16,to=((y-region.y)*region.width+c.x-region.x)*16;
-          root.set(result.root.subarray(from,from+c.width*16),to);
-        }
-        fe+=result.statistics.evaluated;fr+=result.statistics.reused;evicted+=result.statistics.evicted??0;
-        traces.push(Object.freeze({requested:r.region,produced:a,crop:c,trace:result.trace,statistics:result.statistics}));
+    const p=prepareFrames(text,sequenceText,options,data);
+    const frames=p.frames.map(f=>this.#evaluateFrame(f,p.region));
+    const evaluated=frames.reduce((n,f)=>n+f.statistics.evaluated,0),reused=frames.reduce((n,f)=>n+f.statistics.reused,0),evicted=frames.reduce((n,f)=>n+f.roots.reduce((m,r)=>m+(r.statistics.evicted??0),0),0);
+    return Object.freeze({document:p.document,mode:p.mode,region:p.region,pixelFormat:PIXEL_FORMAT,temporal:p.temporal,frames:Object.freeze(frames),statistics:Object.freeze({evaluated,reused,evicted,roots:p.statistics.roots,outputBytes:p.region.width*p.region.height*16*frames.length,retainedBytes:this.cache.bytes,entries:this.cache.entries})});
+  }
+  #evaluateFrame(f:PreparedFrame,region:PreparedSequence['region']){
+    const root=new Uint8Array(region.width*region.height*16),traces=[];let fe=0,fr=0;
+    for(const r of f.roots){
+      const result=this.#engine.run(r.plan,r.schedule),a=result.produced.region,c=r.crop;
+      if(c.x<a.x||c.y<a.y||c.x+c.width>a.x+a.width||c.y+c.height>a.y+a.height||result.root.byteLength!==a.width*a.height*16)throw new Error('frame crop outside produced artifact');
+      for(let y=c.y;y<c.y+c.height;y++){
+        const from=((y-a.y)*a.width+c.x-a.x)*16,to=((y-region.y)*region.width+c.x-region.x)*16;
+        root.set(result.root.subarray(from,from+c.width*16),to);
       }
-      evaluated+=fe;reused+=fr;
-      return Object.freeze({index:f.index,seconds:f.seconds,root,roots:Object.freeze(traces),statistics:Object.freeze({evaluated:fe,reused:fr})});
-    });
-    return Object.freeze({document:p.document,mode:p.mode,region,pixelFormat:PIXEL_FORMAT,temporal:p.temporal,frames:Object.freeze(frames),statistics:Object.freeze({evaluated,reused,evicted,roots:p.statistics.roots,outputBytes:pixels*16*frames.length,retainedBytes:this.cache.bytes,entries:this.cache.entries})});
+      fe+=result.statistics.evaluated;fr+=result.statistics.reused;
+      traces.push(Object.freeze({requested:r.region,produced:a,crop:c,trace:result.trace,statistics:result.statistics}));
+    }
+    return Object.freeze({index:f.index,seconds:f.seconds,root,roots:Object.freeze(traces),statistics:Object.freeze({evaluated:fe,reused:fr})});
+  }
+  /** B030: full preflight even on hits. Pure fixed CPU catalog only; hosts must
+   * serialize access to the cache adapter. Proxies are never final artifacts. */
+  async renderCached(text:string,sequenceText:string,cache:FrameCache,factor:ProxyFactor=1,options:ScheduleOptions={},data:unknown={}){
+    proxyFactor(factor);
+    const input=snapshotJson(data),p=prepareFrames(text,sequenceText,options,input),sourceRegion=p.region,region=proxyRegion(sourceRegion,factor);
+    const graphHash=await frameIdentity(decodeDocument(text)),dataHash=await frameIdentity(input);
+    const sourceBytes=sourceRegion.width*sourceRegion.height*16,outputBytes=region.width*region.height*16;
+    let hits=0,misses=0,sourceHits=0,rendered=0,evaluated=0,reused=0,writes=0;
+    const frames=[];
+    const read=async(key:string,length:number)=>{const b=await cache.read(key,length);if(b===null)return null;if(!(b instanceof Uint8Array)||b.byteLength!==length)throw new Error('invalid frame cache adapter response');return new Uint8Array(b);};
+    const write=async(key:string,b:Uint8Array)=>{if(await cache.write(key,new Uint8Array(b)))writes++;};
+    for(const f of p.frames){
+      const sourceKey=await frameIdentity({revision:FRAME_CACHE_REVISION,graphHash,dataHash,pixelFormat:PIXEL_FORMAT,mode:p.mode,sourceRegion,roots:f.roots.map(r=>({request:r.plan.requested,crop:r.crop,node:r.plan.tasks[r.plan.rootTask].node,port:r.plan.tasks[r.plan.rootTask].port,backend:r.schedule.order.map(t=>t.backend)}))});
+      const key=factor===1?sourceKey:await frameIdentity({revision:FRAME_CACHE_REVISION,sourceKey,factor,algorithm:'box-premultiplied-linear-v1'});
+      let root=await read(key,outputBytes),status:'hit'|'source-hit'|'rendered'='hit';
+      if(root!==null)hits++;
+      else{
+        misses++;
+        let source=factor===1?null:await read(sourceKey,sourceBytes);
+        if(source!==null){sourceHits++;status='source-hit';}
+        else{const result=this.#evaluateFrame(f,sourceRegion);source=result.root;rendered++;evaluated+=result.statistics.evaluated;reused+=result.statistics.reused;status='rendered';await write(sourceKey,source);}
+        root=reduceFrame(source,sourceRegion,factor);
+        if(factor!==1)await write(key,root);
+      }
+      frames.push(Object.freeze({index:f.index,seconds:f.seconds,key,sourceKey,root,cacheStatus:status}));
+    }
+    return Object.freeze({document:p.document,mode:p.mode,sourceRegion,region,pixelFormat:PIXEL_FORMAT,proxyFactor:factor,previewOnly:factor!==1,temporal:p.temporal,frames:Object.freeze(frames),statistics:Object.freeze({hits,misses,sourceHits,rendered,evaluated,reused,writes,outputBytes:outputBytes*frames.length})});
   }
 }
+
+import {frameIdentity,proxyFactor,proxyRegion,reduceFrame,FRAME_CACHE_REVISION} from './frame-cache.ts';
+import type {FrameCache,ProxyFactor} from './frame-cache.ts';
+export {frameIdentity,proxyRegion,reduceFrame,FRAME_CACHE_REVISION};
+export type {FrameCache,ProxyFactor};
+function prepareFrames(text:string,sequenceText:string,options:ScheduleOptions,data:unknown){
+  const p=planGraphFrameEvaluations(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,sequenceText,data),region=p.region,pixels=region.width*region.height;
+  if(!Number.isSafeInteger(pixels)||pixels>CPU_LIMITS.pixels||BigInt(pixels)*16n*BigInt(p.frames.length)>BigInt(FRAME_RENDER_LIMITS.outputBytes))throw new RangeError('sequence output budget exceeded');
+  const frames=p.frames.map(f=>({...f,roots:f.roots.map(r=>{
+    for(const t of r.plan.tasks)if(BigInt(t.plan.memory.outputBytes)>BigInt(CPU_LIMITS.pixels*16))throw new RangeError('task pixel budget exceeded');
+    return {...r,schedule:scheduleEvaluation(r.plan,cpuBackends,options)};
+  })}));
+  return {...p,frames};
+}
+type PreparedSequence=ReturnType<typeof prepareFrames>;
+type PreparedFrame=PreparedSequence['frames'][number];

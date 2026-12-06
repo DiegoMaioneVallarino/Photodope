@@ -369,3 +369,13 @@ Status: mixed tile/frame CPU execution delivered; native acceptance open. 29 / 2
 - [ ] GPU full-frame execution, GPU graph chaining, native compilation and hardware acceptance, proxy/disk cache, playback, Vite, browser regression, lockfiles, remote CI and local acceptance pending. UI unchanged except version/build label.
 
 Acceptance: `npm run gate:graph`, `npm run demo:full-frame`, `npm run demo:gpu-tile`; see `ARCHITECTURE_B029.md`. Next B030 — Proxy & Disk Frame Cache.
+
+## v0.30.0 — B030 / 216
+
+Status: persistent CPU frame cache and post-render proxies delivered; native acceptance open. 30 / 216 = 13.89% planned builds delivered; phase 3: 6 / 12 (50%).
+
+- [x] Content-addressed exact sample identity, trusted cache adapter, independent 1/2/4 proxy keys, linear premultiplied box reduction, persistent verified disk records, logical LRU budget and exclusive owner lock, cached PNG sequence CLI.
+- [x] 27 new Node tests, 630 cumulative Node tests, 26 Python cases, strict reference TS, 27-package/45-source boundary scan, 17 neutral/25 CLI closure, recovery, 48-case CPU conformance and B028/B029 demos passed. Reopen four frames with zero evaluated tasks; repair one corrupted record with four evaluated tasks.
+- [ ] Reduced-scale graph evaluation, dependency-minimal disk invalidation, compression, concurrent writer support, GPU graph chaining/full-frame evaluation, native compilation and hardware, full Vite build, browser regression, lockfiles, remote CI and local acceptance pending. UI unchanged except version/build label.
+
+Acceptance: `npm run gate:graph`, `npm run demo:frame-cache`; see `ARCHITECTURE_B030.md`. Next B031 — Shared Operator Packages.

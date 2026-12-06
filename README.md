@@ -1,6 +1,6 @@
-# Photodope v0.29.0 — Full Frame Evaluation
+# Photodope v0.30.0 — Proxy & Disk Frame Cache
 
-B029 / 216 · Shared Graphics Runtime · mixed-mode CPU sequence execution passed; native acceptance pending.
+B030 / 216 · Shared Graphics Runtime · persistent CPU frame cache and post-render proxies passed; native acceptance pending.
 
 ## Update
 
@@ -135,3 +135,13 @@ npm run headless -- render-cpu-sequence fixtures/full-frame-graph-v1.json fixtur
 ```
 
 `cpu.global-mean@1` is the first full-frame CPU operator. `CpuFrameSession` schedules frame, region or tiled sequences using exact rational times, shared compilation and the existing incremental cache. The four-frame fixture matches tiled output byte-for-byte; PNG export writes a new directory and exact-time manifest. 23 new tests, 603 cumulative Node tests, 26 Python cases, strict reference TS, 48-case CPU conformance and B028 ABI-model regression passed. No new native GPU implementation; native and full platform acceptance remain pending. See `docs/ARCHITECTURE_B029.md` for limits and failure semantics.
+
+## Persistent frame cache and proxies (B030)
+
+```cmd
+npm run demo:frame-cache
+npm run headless -- render-cpu-cached-sequence fixtures/full-frame-graph-v1.json fixtures/full-frame-sequence-v1.json .frame-cache 2 preview-output
+npm run headless -- render-cpu-cached-sequence fixtures/full-frame-graph-v1.json fixtures/full-frame-sequence-v1.json .frame-cache 2 preview-output-warm
+```
+
+Use a dedicated disposable cache directory and new output directories. Factor 1 = original, 2 = half dimensions, 4 = quarter dimensions. Proxies are post-render reductions, not lower-resolution graph evaluation. Cache records are keyed by canonical content and exact request, verified on read, bounded by logical disk budget and evicted by LRU. One cooperating owner at a time. A crash may leave a lock; inspect before removing it. See `docs/ARCHITECTURE_B030.md` and `docs/validation/B030-frame-cache-report.json`. No new third-party dependencies or UI changes except the version label. Next B031 — Shared Operator Packages.
