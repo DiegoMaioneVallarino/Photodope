@@ -1,6 +1,6 @@
-# Photodope v0.4.0 — Public API Schema & Type Contracts
+# Photodope v0.5.0 — Semantic Operation Engine
 
-B004 / 216 · Platform Foundation · Review candidate.
+B005 / 216 · Platform Foundation · Review candidate.
 
 ## Update
 
@@ -18,12 +18,11 @@ npm run check:native && cargo test --workspace && cargo run -p graphics-native-p
 
 ## Changes
 
-- Product-neutral API contract package with independent protocol/action version checks and structured errors.
-- Generated action manifest, request/response JSON Schemas and discriminated TypeScript types for all 17 preview actions.
-- Deterministic generation and drift check: `npm run schema:generate`, `npm run schema:check`.
-- Optional Python example (`python -m pip install jsonschema`, then `python examples/api-contracts/validate.py`) checks the same fixture file independently. No Python SDK or remote call.
-- UI preserved; only release label updated. No real rendering, persistent document, shader execution, hardware detection, native transport, server or authentication.
+- Shared product-neutral semantic operation engine; document handlers now produce operations with sequence, action identity/version, payload and immutable before/after snapshots.
+- Undo/redo move operation records and restore document metadata, without rolling back workspace state or allocation counters.
+- Replay helper re-executes complete ordered invocation sequences; no user-facing macro recording or durable journal yet.
+- Existing 17 action contracts and visual shell preserved; only release label updated. No actual painting, native execution, shader execution, hardware detection, server or authentication.
 
 ## Validation
 
-27 Node tests passed, source scan passed (6 packages, 22 files), four generated artifacts verified, 19 Python JSON Schema fixtures passed, targeted strict TypeScript check passed. Full npm install, React 19/Vite build, native compilation, CI, lockfiles and target acceptance remain pending. Tests used local workspace links and available TypeScript 5.8.3; these links are not shipped. See `docs/ARCHITECTURE_B004.md` and `docs/DEVELOPMENT_PROGRESS.md`.
+38 Node tests passed, source scan passed (7 packages, 23 files), four generated artifacts verified, 19 Python JSON Schema fixtures passed, targeted strict TypeScript check passed. Offline React 18.2 Chromium smoke test passed. Full npm install, React 19/Vite build, native compilation, CI, lockfiles and target acceptance remain pending. Tests used local workspace links and available TypeScript; these links are not shipped. See `docs/ARCHITECTURE_B005.md` and `docs/DEVELOPMENT_PROGRESS.md`.

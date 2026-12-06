@@ -71,3 +71,18 @@ Status: candidate delivered, local acceptance deferred. 4 / 216 = 1.85% of plann
 - [ ] Full npm install, React 19/Vite build, Cargo compilation, CI, lockfiles and target acceptance remain deferred. No native transport, server, SDK, authorization, operation persistence or real graphics execution.
 
 Acceptance: run `npm install && npm test && npm run build`; optional `python examples/api-contracts/validate.py` with jsonschema installed. Verify no schema drift and unchanged shell. Next B005 — Semantic Operation Engine.
+
+## v0.5.0 — B005 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred at user's request. 5 / 216 = 2.31% of planned builds delivered, not feature completion.
+
+- [x] Shared semantic operation engine with versioned action records, detached immutable before/after snapshots, bounded history and monotonic session-local operation sequences.
+- [x] All 11 document actions routed through common commit path; workspace actions stay outside history; undo/redo use the same operation records and preserve allocation counters.
+- [x] Deterministic replay helper for complete ordered invocation sequences, including undo/redo; validation rejection returns original state and failing index.
+- [x] Explicit directed dependency policy for the new package; no new third-party runtime dependencies; 17 public action schemas unchanged.
+- [x] 38 Node tests (7 boundaries, 10 actions, 10 contracts, 11 operations), 7-package/23-file source scan, 19 Python JSON Schema fixtures and targeted strict TypeScript check passed.
+- [x] Offline transpilation of 16 modules and Chromium smoke test with React 18.2 passed. Canvas screenshot compared to B003: only footer version area differs. UI markup/styles/assets unchanged from B004.
+- [ ] Full npm installation, React 19/Vite production build, Cargo compilation, CI, lockfiles and target acceptance remain deferred.
+- [ ] Real graphics execution, durable journal, actor/source provenance, multi-action transactions, branch history, macro UI and gesture grouping remain future work. Snapshot storage is limited to preview metadata.
+
+Acceptance: run `npm install && npm test && npm run build`; exercise layer creation, undo/redo, workspace navigation, parameter editing and history. Next B006 — Transactions, Actors & Causality.

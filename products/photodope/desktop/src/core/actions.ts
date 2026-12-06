@@ -1,19 +1,20 @@
 import { ActionRegistry, objectSchema } from '@graphics/action-registry';
 import type { Descriptor, Invocation, Payload, PayloadSchema, Source } from '@graphics/action-registry';
 import type { Workspace, Tool } from './contracts.ts';
-import { patch } from './preview-state.ts';
+import { patch, operationEngine } from './preview-state.ts';
 import type { State } from './preview-state.ts';
 export const workspaces:{id:Workspace;name:string;icon:string}[]=[{id:'canvas',name:'Canvas',icon:'brush'},{id:'dojo',name:'Dojo',icon:'play'},{id:'pen',name:'Pen Lab',icon:'pen'},{id:'brush',name:'Brush Lab',icon:'brush'},{id:'components',name:'Components',icon:'box'},{id:'shader',name:'Shader Lab',icon:'code'}];
 export const tools:{name:Tool;icon:string}[]=[{name:'Brush',icon:'brush'},{name:'Erase',icon:'erase'},{name:'Smudge',icon:'hand'},{name:'Warp',icon:'warp'},{name:'Transform',icon:'transform'},{name:'Paint',icon:'layers'},{name:'Parametric',icon:'nodes'},{name:'Components',icon:'box'}];
 export const registry=new ActionRegistry<State>();
 function register(id:string,label:string,scope:Descriptor['scope'],input:PayloadSchema,run:(s:State,p:Payload)=>State,extra:Pick<Descriptor,'commands'|'shortcut'>={}) {
-  registry.register({id,version:1,label,scope,undoable:scope==='document',input,...extra},run);
+  const descriptor:Descriptor={id,version:1,label,scope,undoable:scope==='document',input,...extra};
+  registry.register(descriptor,(s,p)=>operationEngine.apply(s,descriptor,p,run));
 }
 const empty=objectSchema();
 register('workspace.open','Open workspace','workspace',objectSchema({value:{type:'string',enum:workspaces.map(w=>w.id)}}),(s,p)=>({...s,workspace:p.value as Workspace}),{commands:workspaces.map(w=>({label:`Open ${w.name}`,icon:w.icon,payload:{value:w.id}}))});
 register('tool.select','Select tool','workspace',objectSchema({value:{type:'string',enum:tools.map(t=>t.name)}}),(s,p)=>({...s,tool:p.value as Tool,workspace:p.value==='Components'||p.value==='Parametric'?'components':'canvas'}));
-register('history.undo','Undo preview change','history',empty,s=>s.past.length?{...s,doc:s.past[s.past.length-1],past:s.past.slice(0,-1),future:[s.doc,...s.future]}:s,{shortcut:'Mod+Z',commands:[{label:'Undo preview change',icon:'undo',payload:{}}]});
-register('history.redo','Redo preview change','history',empty,s=>s.future.length?{...s,doc:s.future[0],future:s.future.slice(1),past:[...s.past,s.doc]}:s,{shortcut:'Mod+Shift+Z',commands:[{label:'Redo preview change',icon:'redo',payload:{}}]});
+register('history.undo','Undo preview change','history',empty,s=>operationEngine.undo(s),{shortcut:'Mod+Z',commands:[{label:'Undo preview change',icon:'undo',payload:{}}]});
+register('history.redo','Redo preview change','history',empty,s=>operationEngine.redo(s),{shortcut:'Mod+Shift+Z',commands:[{label:'Redo preview change',icon:'redo',payload:{}}]});
 register('viewport.zoom','Set preview zoom','workspace',objectSchema({value:{type:'number',minimum:25,maximum:200}}),(s,p)=>({...s,zoom:p.value as number}),{commands:[{label:'Reset zoom',icon:'expand',payload:{value:100}}]});
 register('workspace.hints.toggle','Toggle gesture hints','workspace',empty,s=>({...s,hints:!s.hints}),{commands:[{label:'Toggle gesture hints',icon:'hand',payload:{}}]});
 const numeric=['size','flow','pressure','tilt','turbulence','detail'] as const;

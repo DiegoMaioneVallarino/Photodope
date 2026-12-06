@@ -14,5 +14,7 @@ export function layer(path) {
 }
 export function assertEdge(from, to) {
   if (from === to) return;
+  // Explicit directed shared-package edge; do not permit arbitrary peer dependencies.
+  if (from === 'shared/operation-engine' && to === 'shared/action-registry') return;
   if (!allowed[layer(from)].includes(layer(to))) throw new Error(`Forbidden dependency: ${from} -> ${to}`);
 }
