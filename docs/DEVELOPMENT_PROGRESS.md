@@ -225,3 +225,14 @@ Status: cumulative reference candidate delivered; local acceptance deferred. 16 
 - [ ] Incremental execution/invalidation, overlapping-region reuse, actual pixel evaluation, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run build`; see `ARCHITECTURE_B016.md`. Next B017 — Incremental Evaluation Engine.
+
+## v0.17.0 — B017 / 216
+
+Status: cumulative reference candidate delivered; local acceptance deferred. 17 / 216 = 7.87% planned builds delivered, not feature completion. Phase 2: 5 / 12.
+
+- [x] Neutral incremental engine with trusted synchronous artifact evaluator, stable task identity, sampled local semantics, contract/signature comparison, transitive dependency tokens, atomic generation publication, detached byte buffers, bounded retained cache and diagnostic trace.
+- [x] In-process planner provenance and rejection of serialized plans/nonpure operators; headless facade exposes the engine. Synthetic diamond demo proves 4/0, 0/4 and 2/2 evaluated/reused counts; incremental vs cold equivalence tests.
+- [x] 25 new Node tests, 256 cumulative Node tests, 26 Python structural cases, 19-package/36-file boundary scan, 12 neutral/19 CLI import closure, targeted strict TS, schema drift check, disk recovery demo and incremental demo passed. UI unchanged except version labels; no new browser run.
+- [ ] Actual pixel evaluation, resource loading and verification by renderer, multi-generation/region cache, asynchronous scheduler, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; see `ARCHITECTURE_B017.md`. Next B018 — Spatial ROI & Tile Domains.

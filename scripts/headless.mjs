@@ -7,7 +7,7 @@ import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B016)
+const usage = `Graphics Platform headless (B017)
   capabilities
   validate <graph.json>
   compile-ir <graph.json> <signatures.json>

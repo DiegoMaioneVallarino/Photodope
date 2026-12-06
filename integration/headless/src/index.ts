@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', rendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', rendering: false, nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -75,3 +75,5 @@ export function inspectCompatibleGraphIR(text:string,catalogText:string) {
 export const inspectOperatorPlan = planGraphOperator;
 
 export const inspectDependencyPlan = planGraphDependencies;
+
+export {IncrementalEngine} from "@graphics/incremental-engine";

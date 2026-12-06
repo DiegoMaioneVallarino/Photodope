@@ -42,6 +42,7 @@
     "integration/graph-compiler/src",
     "kernel/time/src",
     "kernel/operator-contracts/src",
-    "kernel/dependency-planner/src"
+    "kernel/dependency-planner/src",
+    "kernel/incremental-engine/src"
   ]
 }

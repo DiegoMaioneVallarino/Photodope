@@ -1,7 +1,7 @@
 /** B016: bounded, non-executing expansion of a compatible graph into request tasks.
  * The caller supplies a trusted binding sampler for the compiled document. */
 import type {CompatibleGraphIR,NodeIR,PortAddress} from '@graphics/graph-ir';
-import {normalizeRequest,requiredInputs} from '@graphics/operator-contracts';
+import {normalizeRequest,requiredInputs,rect} from '@graphics/operator-contracts';
 import type {ContractCatalog,Domain,Request} from '@graphics/operator-contracts';
 export const PLAN_VERSION=1;
 export const PLAN_LIMITS=Object.freeze({tasks:4096,dependencies:32768,bindingEntries:262144});
@@ -18,6 +18,14 @@ export type DependencyPlan=Readonly<{
   statistics:Readonly<{tasks:number;dependencies:number;sharedRequests:number;frameTasks:number;nonPureTasks:number;declaredOutputBytes:string;declaredScratchBytes:string;declaredTotalBytes:string}>;
   executable:false;
 }>;
+/** In-process provenance only. A serialized plan is for inspection, not execution. */
+export type PlanContext=Readonly<{domain:Domain;catalog:ContractCatalog}>;
+const contexts=new WeakMap<DependencyPlan,PlanContext>();
+export function planContext(plan:DependencyPlan):PlanContext {
+  const context=contexts.get(plan);
+  if(!context)throw new DependencyError('INVALID_IR','plan must originate from this planner instance');
+  return context;
+}
 type Pending={address:PortAddress;request:Request;plan?:OperatorPlan;dependencies?:TaskDependency[]};
 const key=(address:PortAddress,q:Request)=>JSON.stringify([address.node,address.port,q.region.x,q.region.y,q.region.width,q.region.height,q.time.clock.kind,q.time.clock.id,q.time.seconds.numerator,q.time.seconds.denominator,q.scale.numerator,q.scale.denominator,q.quality,q.workingColor]);
 function nodeAt(ir:CompatibleGraphIR,address:PortAddress):NodeIR {
@@ -71,6 +79,8 @@ export function resolveDependencies(ir:CompatibleGraphIR,catalog:ContractCatalog
     return Object.freeze({id,node:node.id,nodeIndex:node.index,port:node.outputs[t.address.port].id,plan,
       dependencies:Object.freeze(t.dependencies!.map(d=>Object.freeze({...d,sourceTask:ids.get(d.sourceTask)!})))});
   }));
-  return Object.freeze({version:PLAN_VERSION,document:ir.documentId,requested,rootTask:ids.get(root)!,tasks,
+  const result:DependencyPlan=Object.freeze({version:PLAN_VERSION,document:ir.documentId,requested,rootTask:ids.get(root)!,tasks,
     statistics:Object.freeze({tasks:tasks.length,dependencies,sharedRequests,frameTasks,nonPureTasks,declaredOutputBytes:String(output),declaredScratchBytes:String(scratch),declaredTotalBytes:String(output+scratch)}),executable:false});
+  contexts.set(result,Object.freeze({catalog,domain:Object.freeze({bounds:rect(domain.bounds),clock:requested.time.clock,start:Object.freeze({...domain.start}),end:Object.freeze({...domain.end})})}));
+  return result;
 }
