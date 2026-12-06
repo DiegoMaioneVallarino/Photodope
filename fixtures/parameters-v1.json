@@ -1,0 +1,18 @@
+{
+  "clock": {"kind": "document", "id": "brush-study"},
+  "parameters": [
+    {"id":"size","type":{"kind":"number"},"source":{"kind":"keyframes","keys":[
+      {"time":{"numerator":"0","denominator":"1"},"value":10,"interpolation":"linear"},
+      {"time":{"numerator":"2","denominator":"1"},"value":30,"interpolation":"linear"}
+    ]}},
+    {"id":"pressure","type":{"kind":"number"},"source":{"kind":"data","key":"pen.pressure"}},
+    {"id":"effectiveSize","type":{"kind":"number"},"source":{"kind":"expression","expression":{"op":"mul","left":{"op":"ref","id":"size"},"right":{"op":"ref","id":"pressure"}}}},
+    {"id":"linkedSize","type":{"kind":"number"},"source":{"kind":"binding","target":"effectiveSize"}},
+    {"id":"enabled","type":{"kind":"boolean"},"source":{"kind":"constant","value":true}}
+  ],
+  "samples": [
+    {"time":{"numerator":"0","denominator":"1"},"data":{"pen.pressure":0.5},"expected":{"size":10,"pressure":0.5,"effectiveSize":5,"linkedSize":5,"enabled":true}},
+    {"time":{"numerator":"1","denominator":"1"},"data":{"pen.pressure":0.5},"expected":{"size":20,"pressure":0.5,"effectiveSize":10,"linkedSize":10,"enabled":true}},
+    {"time":{"numerator":"2","denominator":"1"},"data":{"pen.pressure":1},"expected":{"size":30,"pressure":1,"effectiveSize":30,"linkedSize":30,"enabled":true}}
+  ]
+}

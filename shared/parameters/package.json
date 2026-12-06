@@ -1,0 +1,8 @@
+{
+  "name": "@graphics/parameters",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "exports": {".": "./src/index.ts"},
+  "dependencies": {"@graphics/temporal": "0.8.0"}
+}

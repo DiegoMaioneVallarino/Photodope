@@ -32,6 +32,7 @@
     "integration/api-contracts/src",
     "schemas/photodope/v1/actions.generated.ts",
     "shared/operation-engine/src",
-    "shared/temporal/src"
+    "shared/temporal/src",
+    "shared/parameters/src"
   ]
 }

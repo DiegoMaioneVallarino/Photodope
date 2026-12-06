@@ -111,3 +111,16 @@ Status: cumulative candidate delivered; local acceptance deferred. 7 / 216 = 3.2
 - [ ] Full npm installation, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance deferred. No timeline, actual playback clock, media decoding, timecode, native transport or rendering.
 
 Acceptance: `npm install && npm test && npm run build`; `npm run check:native && cargo test --workspace` on Rust-enabled host. Next B008 — Animatable Parameter System.
+
+## v0.8.0 — B008 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred. 8 / 216 = 3.70% planned builds delivered, not feature completion. Phase 1: 8 / 12.
+
+- [x] Product-neutral typed parameter definitions, five source kinds, three interpolation modes, exact keyframe ordering and wide time differences.
+- [x] Immutable reference evaluator, validated scalar expression AST, typed bindings, explicit data snapshots, dependency ordering, cycle rejection and bounded complexity.
+- [x] JSON fixture exercising all five source kinds; 17 new parameter tests, 78 cumulative Node tests, 19 Python schema fixtures, 9-package/25-file boundary scan and strict targeted TS check passed.
+- [x] UI markup/styles/assets unchanged except version label; 17 public action contracts unchanged. Offline Chromium smoke test (React 18.2, 16 transpiled UI modules) passed; Canvas screenshot difference confined to footer label.
+- [ ] Native Rust parameter evaluator and TS/native conformance deferred to native graph/operator integration. No keyframe editor, live input adapter, actual brush rendering, persistence or cross-request cache yet.
+- [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
+
+Acceptance: `npm install && npm test && npm run build`; run native checks on Rust-enabled host. See `ARCHITECTURE_B008.md`. Next B009 — Open Graph Document Format.

@@ -1,0 +1,42 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ParameterGraph, ParameterError, PARAMETER_LIMITS} from '../shared/parameters/src/index.ts';
+import {Rational, TimePoint, domain} from '../shared/temporal/src/index.ts';
+const clock=domain('document','study');
+const point=(n,d=1)=>new TimePoint(clock,Rational.of(BigInt(n),BigInt(d)));
+const key=(n,value,interpolation='linear',d=1)=>({time:point(n,d).seconds.toWire(),value,interpolation});
+const num={kind:'number'}, bool={kind:'boolean'}, vec={kind:'vector',size:2}, en={kind:'enum',options:['a','b']};
+const def=(id,source,type=num)=>({id,type,source});
+const constant=(id,value,type=num)=>def(id,{kind:'constant',value},type);
+const curve=(id,keys,type=num)=>def(id,{kind:'keyframes',keys},type);
+const bind=(id,target,type=num)=>def(id,{kind:'binding',target},type);
+const expr=(id,expression)=>def(id,{kind:'expression',expression});
+const ref=id=>({op:'ref',id}), lit=value=>({op:'literal',value});
+const data=(id,k,type=num)=>def(id,{kind:'data',key:k},type);
+const graph=(...defs)=>new ParameterGraph(clock,defs);
+const error=(fn,code)=>assert.throws(fn,e=>e instanceof ParameterError&&e.code===code);
+test('all five sources and JSON round trip through shared fixture',()=>{
+ const f=JSON.parse(readFileSync(new URL('../fixtures/parameters-v1.json',import.meta.url),'utf8'));
+ const g=new ParameterGraph(f.clock,f.parameters),h=new ParameterGraph(f.clock,JSON.parse(JSON.stringify(g.definitions)));
+ for(const s of f.samples){const t=new TimePoint(f.clock,Rational.fromWire(s.time));assert.deepEqual({...g.evaluateAll(t,s.data)},s.expected);assert.deepEqual(h.evaluateAll(t,s.data),g.evaluateAll(t,s.data));}
+});
+test('typed constants, vectors, enums, booleans, immutable detached values',()=>{
+ const v=[1,2], d=constant('v',v,vec),g=graph(d,constant('b',true,bool),constant('e','a',en));v[0]=99;d.source.value=[3,4];
+ assert.deepEqual(g.evaluate('v',point(0)),[1,2]);assert.equal(g.evaluate('b',point(0)),true);assert.equal(g.evaluate('e',point(0)),'a');assert.ok(Object.isFrozen(g.definitions[0].source.value));assert.ok(Object.isFrozen(g.definitions));
+});
+test('linear rational sampling and held endpoints',()=>{const g=graph(curve('x',[key(0,10),key(2,30),key(4,50)]));for(const [n,d,y] of [[-1,1,10],[0,1,10],[1,2,15],[2,1,30],[3,1,40],[9,1,50]])assert.equal(g.evaluate('x',point(n,d)),y);});
+test('step uses left key until exact next key; discrete interpolation',()=>{const g=graph(curve('x',[key(0,false,'step'),key(1,true,'step')],bool),curve('e',[key(0,'a','step'),key(1,'b','step')],en));assert.equal(g.evaluate('x',point(99,100)),false);assert.equal(g.evaluate('x',point(1)),true);assert.equal(g.evaluate('e',point(1)), 'b');});
+test('smoothstep and vector interpolation',()=>{const g=graph(curve('x',[key(0,0,'smoothstep'),key(1,64)]),curve('v',[key(0,[0,4]),key(2,[8,0])],vec));assert.equal(g.evaluate('x',point(1,4)),10);assert.equal(g.evaluate('x',point(3,4)),54);assert.deepEqual(g.evaluate('v',point(1)),[4,2]);});
+test('wide time differences avoid i64 intermediate overflow',()=>{const min=-(1n<<63n),max=(1n<<63n)-1n;const g=graph(curve('x',[key(min,-10),key(max,10)]));assert.equal(g.evaluate('x',point(0)),0);assert.equal(g.evaluate('x',point(max)),10);});
+test('single key holds and fractional keyframe boundaries are exact',()=>{const g=graph(curve('x',[key(1,9,'step',3)]),curve('y',[key(1,2,'step',3),key(2,7,'step',3)]));assert.equal(g.evaluate('x',point(-9)),9);assert.equal(g.evaluate('y',point(2,3)),7);assert.equal(g.evaluate('y',point(1,2)),2);});
+test('expression evaluation uses dependencies, time and allowed arithmetic',()=>{const g=graph(expr('x',{op:'add',left:{op:'mul',left:ref('base'),right:{op:'time'}},right:{op:'neg',arg:lit(1)}}),constant('base',3));assert.equal(g.evaluate('x',point(2)),5);assert.deepEqual(g.dependencies('x'),['base']);assert.ok(Object.isFrozen(g.dependencies('x')));});
+test('binding chain with forward refs and compatible enum subset',()=>{const g=graph(bind('c','b'),bind('b','a'),constant('a',5),bind('e','f',en),constant('f','a',{kind:'enum',options:['a']}));assert.equal(g.evaluate('c',point(0)),5);assert.equal(g.evaluate('e',point(0)),'a');});
+test('data is explicit and only required for evaluated dependencies',()=>{const g=graph(data('v','input',vec),constant('x',3),bind('copy','v',vec));assert.equal(g.evaluate('x',point(0)),3);error(()=>g.evaluateAll(point(0)),'MISSING_DATA');error(()=>g.evaluate('copy',point(0),{input:[1]}),'TYPE_MISMATCH');const input=[1,2];const out=g.evaluate('copy',point(0),{input});input[0]=99;assert.deepEqual(out,[1,2]);assert.deepEqual(g.evaluate('copy',point(0),{input}),[99,2]);});
+test('unknown, duplicate and cyclic dependencies rejected at construction',()=>{error(()=>graph(bind('x','missing')),'UNKNOWN_PARAMETER');error(()=>graph(constant('x',1),constant('x',2)),'INVALID_DEFINITION');error(()=>graph(bind('x','x')),'CYCLE');error(()=>graph(bind('x','y'),expr('y',ref('x'))),'CYCLE');error(()=>graph().evaluate('missing',point(0)),'UNKNOWN_PARAMETER');});
+test('type mismatches and invalid keyframe definitions rejected',()=>{error(()=>graph(bind('x','y'),constant('y',true,bool)),'TYPE_MISMATCH');error(()=>graph(expr('x',ref('y')),constant('y',[1,2],vec)),'TYPE_MISMATCH');error(()=>graph(curve('x',[key(0,true),key(1,false)],bool)),'TYPE_MISMATCH');error(()=>graph(curve('x',[key(1,1),key(0,2)])),'INVALID_DEFINITION');error(()=>graph(curve('x',[key(1,1),key(1,2)])),'INVALID_DEFINITION');error(()=>graph(curve('x',[])),'INVALID_DEFINITION');error(()=>graph(curve('x',[{time:{numerator:'2',denominator:'4'},value:1,interpolation:'step'}])),'INVALID_DEFINITION');});
+test('nonfinite numbers and invalid expression arithmetic rejected',()=>{error(()=>graph(constant('x',Infinity)),'NUMERIC_ERROR');error(()=>graph(constant('v',[1,NaN],vec)),'NUMERIC_ERROR');error(()=>graph(expr('x',{op:'div',left:lit(1),right:lit(0)})).evaluate('x',point(0)),'NUMERIC_ERROR');error(()=>graph(expr('x',{op:'mul',left:lit(Number.MAX_VALUE),right:lit(2)})).evaluate('x',point(0)),'NUMERIC_ERROR');});
+test('unrecognized syntax, fields and invalid values rejected',()=>{error(()=>graph(expr('x',{op:'eval',code:'1+1'})),'INVALID_DEFINITION');error(()=>graph(expr('x',{op:'time',extra:1})),'INVALID_DEFINITION');error(()=>graph(constant('x','1')),'TYPE_MISMATCH');error(()=>graph(constant('x',[1,,],vec)),'TYPE_MISMATCH');error(()=>graph(constant('x','c',en)),'TYPE_MISMATCH');error(()=>graph(constant('x',1,{kind:'enum',options:['a','a']})),'INVALID_DEFINITION');});
+test('domain mismatch requires explicit mapping',()=>{const g=graph(constant('x',1));for(const c of [domain('document','other'),domain('media','study')])error(()=>g.evaluate('x',new TimePoint(c,Rational.of(0n))),'DOMAIN_MISMATCH');});
+test('bounded complexity and no executable expression strings',()=>{let e=lit(1);for(let i=0;i<PARAMETER_LIMITS.expressionDepth;i++)e={op:'neg',arg:e};error(()=>graph(expr('x',e)),'LIMIT');error(()=>graph(...Array.from({length:PARAMETER_LIMITS.parameters+1},(_,i)=>constant('x'+i,i))),'LIMIT');error(()=>graph(curve('x',Array(PARAMETER_LIMITS.keysPerParameter+1).fill(key(0,1)))),'LIMIT');error(()=>graph(expr('x','time * 2')),'INVALID_DEFINITION');});
+test('shared dependency results deterministic and evaluation order independent',()=>{const g=graph(expr('z',{op:'max',left:ref('a'),right:ref('b')}),expr('a',{op:'sub',left:lit(8),right:ref('b')}),data('b','sample'));assert.equal(g.evaluate('z',point(0),{sample:3}),5);assert.equal(g.evaluate('z',point(0),{sample:7}),7);assert.equal(g.evaluate('z',point(0),{sample:3}),5);});

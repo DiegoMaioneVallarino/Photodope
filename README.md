@@ -1,6 +1,6 @@
-# Photodope v0.7.0 — Rational Time & Temporal Domains
+# Photodope v0.8.0 — Animatable Parameter System
 
-B007 / 216 · Platform Foundation · Review candidate.
+B008 / 216 · Platform Foundation · Review candidate.
 
 ## Update
 
@@ -18,8 +18,8 @@ npm run check:native && cargo test --workspace && cargo run -p graphics-native-p
 
 ## Changes
 
-Exact rational time, frame rates, rounding, domain identity, half-open ranges and explicit affine mappings. New `@graphics/temporal` and native `graphics_kernel::time` source. Shared frame fixtures. Existing public action contracts and visual shell preserved; footer version and stale build ID corrected. No actual playback or timeline yet. See `docs/ARCHITECTURE_B007.md`.
+New `@graphics/parameters` TypeScript reference evaluator: constants, keyframes, expressions, bindings, explicit host data. Numeric/vector/discrete types, step/linear/smoothstep, exact rational key ordering, validated dependency DAG, immutable definitions and JSON round trip. See `docs/ARCHITECTURE_B008.md` and `fixtures/parameters-v1.json`. UI and existing action schemas unchanged except build label. No actual animation editor, native parameter evaluator or rendering yet.
 
 ## Validation
 
-61 Node tests passed (11 new temporal tests), 19 Python JSON Schema fixtures, 8-package/24-file source scan, targeted strict TS check and offline Chromium smoke test (React 18.2). Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+78 Node tests (17 new), 19 Python schema fixtures, 9-package/25-file boundary scan, targeted strict TS check and offline Chromium smoke test (React 18.2) passed. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
