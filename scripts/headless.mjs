@@ -1,14 +1,16 @@
-/** Node CLI composition root. No automatic file writes or operator execution. */
-import { open, stat as statPath } from 'node:fs/promises';
+/** Node CLI composition root. Explicit CPU rendering and file output only on request. */
+import { open, stat as statPath, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
-import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource } from '@graphics/headless';
+import { deflateSync } from 'node:zlib';
+import { capabilities, inspectGraph, inspectGraphIR, inspectGraphPorts, inspectCompatibleGraphIR, inspectOperatorPlan, inspectDependencyPlan, inspectTilePlan, inspectFramePlan, sampleParameters, resolveComponent, recoverJournal, verifyGraphResource, CpuReferenceSession, toSrgb8, CPU_OPERATORS } from '@graphics/headless';
 import { LIMITS } from '@graphics/graph-document';
 import { JOURNAL_LIMITS, RESOURCE_LIMITS } from '@graphics/recovery';
 import { Rational } from '@graphics/temporal';
 import { previewJournalAdapter } from '../products/photodope/desktop/src/core/recovery.ts';
 
-const usage = `Graphics Platform headless (B019)
+const usage = `Graphics Platform headless (B020)
   capabilities
+  render-cpu <graph.json> <request.json> <new-output.png> [data.json]
   validate <graph.json>
   compile-ir <graph.json> <signatures.json>
   check-ports <graph.json> <signatures.json>
@@ -22,7 +24,7 @@ const usage = `Graphics Platform headless (B019)
   recover-preview <journal.jsonl>
   verify-resource <graph.json> <sha256:hash> <blob>
 Exit 0: success; 1: invalid input/error; 2: partial recovery, resource mismatch or incompatible ports.
-Read-only. Structural validation and reference evaluation only; no rendering.`;
+Only render-cpu writes a file; existing output files are never overwritten. CPU reference subset only.`;
 
 // Bound reads even if a regular file grows between stat and read.
 async function readBounded(path, max) {
@@ -51,8 +53,21 @@ function timeWire(value) {
   return Rational.of(BigInt(match[1]), BigInt(match[2] ?? '1')).toWire();
 }
 function arity(args, min, max = min) { if (args.length < min || args.length > max) throw new Error('incorrect command arguments; use --help'); }
+// Minimal PNG RGBA8 encoder: filter 0, zlib, sRGB chunk, CRC32 per chunk.
+function png(width,height,rgba){
+  const chunk=(name,data)=>{const type=Buffer.from(name),body=Buffer.concat([type,data]),out=Buffer.alloc(body.length+8);out.writeUInt32BE(data.length);body.copy(out,4);let crc=0xffffffff;for(const b of body){crc^=b;for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}out.writeUInt32BE((crc^0xffffffff)>>>0,out.length-4);return out;};
+  const header=Buffer.alloc(13);header.writeUInt32BE(width);header.writeUInt32BE(height,4);header[8]=8;header[9]=6;
+  const rows=Buffer.alloc((width*4+1)*height);for(let y=0;y<height;y++)rows.set(rgba.subarray(y*width*4,(y+1)*width*4),y*(width*4+1)+1);
+  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('sRGB',Buffer.from([0])),chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]);
+}
 async function run([command, ...args]) {
   switch (command) {
+    case 'render-cpu': {
+      arity(args,3,4); if(!/\.png$/i.test(args[2]))throw new Error('output must be a .png file');
+      const r=new CpuReferenceSession().render(await readText(args[0]),await readText(args[1]),args[3]?JSON.parse(await readText(args[3])):{});
+      const image=png(r.region.width,r.region.height,toSrgb8(r.root,r.region));await writeFile(args[2],image,{flag:'wx'});
+      return {rendering:true,backend:'cpu-reference',operators:CPU_OPERATORS,pixelFormat:r.pixelFormat,region:r.region,output:args[2],pngBytes:image.length,statistics:r.statistics,trace:r.trace};
+    }
     case 'capabilities': arity(args,0); return capabilities;
     case 'compile-ir': arity(args,2); return inspectGraphIR(await readText(args[0]), new TextDecoder('utf-8', {fatal:true}).decode(await readBounded(args[1], 2*1024*1024)));
     case 'check-ports': {

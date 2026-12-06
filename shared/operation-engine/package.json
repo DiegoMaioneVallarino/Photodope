@@ -1,12 +1,12 @@
 {
   "name": "@graphics/operation-engine",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/action-registry": "0.19.0"
+    "@graphics/action-registry": "0.20.0"
   }
 }

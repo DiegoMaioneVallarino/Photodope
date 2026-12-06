@@ -1,6 +1,6 @@
-# Photodope v0.19.0 — Temporal ROI & Frame Requests
+# Photodope v0.20.0 — CPU Reference Evaluator
 
-B019 / 216 · Spatiotemporal Graph · Reference spatiotemporal planning candidate; full platform acceptance pending.
+B020 / 216 · Spatiotemporal Graph · CPU reference rendering candidate; full platform acceptance pending.
 
 ## Update
 
@@ -34,11 +34,11 @@ npm run headless -- recover-preview fixtures/headless-preview.jsonl
 npm run headless -- verify-resource fixtures/graph-document-v1.json sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad fixtures/headless-resource.bin
 ```
 
-Read-only JSON CLI, product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. `check-ports` reports exact type compatibility and required inputs (exit 2 for incompatibility); `compile-compatible` rejects incompatible graphs and emits checked, still non-executable IR. No implicit conversions. `plan-operator` resolves one selected output request into spatial and temporal input requests, sampled parameters and declared memory estimates. It is one-hop planning, not execution. `plan-dependencies` expands the complete reachable request DAG, deduplicates exact requests, promotes frame operators to full bounds, and emits topologically ordered tasks with consumer dependency links. See `docs/ARCHITECTURE_B016.md`. It does not render or cache pixels. Exact time now lives in the kernel with the existing public facade retained. See `docs/ARCHITECTURE_B015.md`. Operator evaluation is pending. No rendering, native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract; see `docs/ARCHITECTURE_B014.md` for compatibility policy and CLI diagnostics.
+JSON CLI (read-only except explicit render-cpu), product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. `check-ports` reports exact type compatibility and required inputs (exit 2 for incompatibility); `compile-compatible` rejects incompatible graphs and emits checked, still non-executable IR. No implicit conversions. `plan-operator` resolves one selected output request into spatial and temporal input requests, sampled parameters and declared memory estimates. It is one-hop planning, not execution. `plan-dependencies` expands the complete reachable request DAG, deduplicates exact requests, promotes frame operators to full bounds, and emits topologically ordered tasks with consumer dependency links. See `docs/ARCHITECTURE_B016.md`. It does not render or cache pixels. Exact time now lives in the kernel with the existing public facade retained. See `docs/ARCHITECTURE_B015.md`. The CPU reference subset is now executable through render-cpu; the planning commands remain non-executable. No native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract; see `docs/ARCHITECTURE_B014.md` for compatibility policy and CLI diagnostics.
 
 ## Incremental evaluation
 
-`npm run demo:incremental` runs a trusted synthetic byte-artifact evaluator over the diamond graph. It demonstrates cold, unchanged and partially invalidated generations. The engine retains only the last successful request DAG, compares local semantics and producer tokens, and rejects nonpure operators and serialized plans. No actual pixel rendering. See `docs/ARCHITECTURE_B017.md` for host obligations and provisional memory limits.
+`npm run demo:incremental` runs a trusted synthetic byte-artifact evaluator over the diamond graph. It demonstrates cold, unchanged and partially invalidated generations. The engine retains only the last successful request DAG, compares local semantics and producer tokens, and rejects nonpure operators and serialized plans. This synthetic demo remains separate from the real CPU rendering path. See `docs/ARCHITECTURE_B017.md` for host obligations and provisional memory limits.
 
 ## Spatial planning
 
@@ -48,6 +48,14 @@ Read-only JSON CLI, product-neutral reference facade, explicit preview journal a
 
 `plan-frames` selects exact rational sample instants in a half-open time window and plans tight regions, full frames or canonical tiles in one shared dependency batch. The fixture yields three frames at 30000/1001 fps, twelve roots and 48 tasks. Provisional limits: 256 frames and 256 combined roots. No playback, decoding, rendering or frame cache. See `docs/ARCHITECTURE_B019.md`.
 
+## CPU reference rendering
+
+```cmd
+npm run headless -- render-cpu fixtures/cpu-graph-v1.json fixtures/cpu-request-v1.json cpu-render.png
+```
+
+The explicit command writes a new PNG (no overwrite). Five host-owned CPU operators: solid, gradient, checker, box blur and source-over. The fixture renders 640×384 pixels using six tasks. Internally packed premultiplied linear-sRGB RGBA Float32 LE; export converts to straight sRGB RGBA8. `CpuReferenceSession` reuses valid results from the last successful generation. Provisional limits: 524,288 pixels per artifact, radius 64, 32 MiB blur scratch, inherited incremental cache limits. No resource decoding, tile-batch execution, native/GPU rendering or UI integration. See `docs/ARCHITECTURE_B020.md`.
+
 ## Validation
 
-301 Node tests (24 new), 26 Python structural cases, 21-package/38-file boundary scan, 14 neutral/21 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+322 Node tests (21 new), 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module import closure, targeted strict TypeScript, PNG verification and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

@@ -11,7 +11,7 @@ export const capabilities = Object.freeze({
   protocol: 1, runtime: 'typescript-reference',
   graphValidation: 'structural', graphIR: 'resolved-structure', portCompatibility: true, compatibleIR: true, parameterEvaluation: true, slotResolution: true,
   journalRecovery: true, resourceVerification: true,
-  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: false, nativeTransport: false, server: false,
+  operatorPlanning: 'one-hop', dependencyPlanning: 'transitive-request-dag', incrementalEvaluation: 'trusted-reference-artifacts', spatialPlanning: 'canonical-tile-request-dag', temporalPlanning: 'rational-frame-request-dag', rendering: true, cpuRendering: 'single-region-reference-subset', nativeTransport: false, server: false,
 } as const);
 
 export function inspectGraph(text: string) {
@@ -81,3 +81,17 @@ export {IncrementalEngine} from "@graphics/incremental-engine";
 export const inspectTilePlan = planGraphTiles;
 
 export const inspectFramePlan = planGraphFrames;
+
+import {IncrementalEngine} from '@graphics/incremental-engine';
+import {CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,CPU_OPERATORS,PIXEL_FORMAT,evaluateCpu,toSrgb8} from '@graphics/cpu-reference';
+export {CPU_OPERATORS,PIXEL_FORMAT,toSrgb8};
+/** Reference host: explicit fixed catalog; no executable code from documents. */
+export class CpuReferenceSession {
+  readonly #engine=new IncrementalEngine(evaluateCpu);
+  render(text:string,requestText:string,data:unknown={}) {
+    const plan=planGraphDependencies(text,CPU_SIGNATURES_JSON,CPU_CONTRACTS_JSON,requestText,data);
+    const result=this.#engine.run(plan);
+    return Object.freeze({...result,pixelFormat:PIXEL_FORMAT,region:result.produced.region});
+  }
+  reset(){this.#engine.reset();}
+}

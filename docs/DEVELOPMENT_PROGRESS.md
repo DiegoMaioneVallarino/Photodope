@@ -258,3 +258,14 @@ Status: cumulative reference candidate delivered; local acceptance deferred. 19 
 - [ ] Actual pixel execution, frame cache, dynamic external streams, media decoding, batch execution, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; see `ARCHITECTURE_B019.md`. Next B020 — CPU Reference Evaluator.
+
+## v0.20.0 — B020 / 216
+
+Status: cumulative CPU reference candidate delivered; local acceptance deferred. 20 / 216 = 9.26% planned builds delivered, not feature completion. Phase 2: 8 / 12 (66.67%).
+
+- [x] Fixed versioned CPU operator catalog and executable solid, gradient, checker, normalized box blur and premultiplied source-over. Packed little-endian RGBA Float32 artifacts, explicit SDR color semantics, bounded scratch and artifact allocation.
+- [x] Product-neutral CpuReferenceSession on existing incremental engine, exact parameter sampling, region evaluation and PNG CLI export. Fixture 640×384, six tasks, 22.5 MiB retained; independent ROI/cold and incremental equivalence tested.
+- [x] 21 new Node tests, 322 cumulative Node tests, 26 Python structural cases, 22-package/39-file boundary scan, 15 neutral/22 CLI module closure, targeted strict TS, schema drift check, recovery/incremental demos and PNG verification passed. UI unchanged except version labels; no new browser run.
+- [ ] Image resource decoding, batch tile/sequence execution, spatial/temporal caches, Rust/GPU parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run demo:incremental && npm run build`; render using `npm run headless -- render-cpu fixtures/cpu-graph-v1.json fixtures/cpu-request-v1.json cpu-render.png` (new output path). See `ARCHITECTURE_B020.md`. Next B021 — Spatial Cache & Dirty Regions.

@@ -45,6 +45,7 @@
     "kernel/dependency-planner/src",
     "kernel/incremental-engine/src",
     "kernel/spatial-domain/src",
-    "kernel/temporal-domain/src"
+    "kernel/temporal-domain/src",
+    "operators/cpu-reference/src"
   ]
 }
