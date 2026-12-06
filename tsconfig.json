@@ -33,6 +33,7 @@
     "schemas/photodope/v1/actions.generated.ts",
     "shared/operation-engine/src",
     "shared/temporal/src",
-    "shared/parameters/src"
+    "shared/parameters/src",
+    "shared/graph-document/src"
   ]
 }

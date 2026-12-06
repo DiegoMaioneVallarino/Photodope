@@ -124,3 +124,16 @@ Status: cumulative candidate delivered; local acceptance deferred. 8 / 216 = 3.7
 - [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
 
 Acceptance: `npm install && npm test && npm run build`; run native checks on Rust-enabled host. See `ARCHITECTURE_B008.md`. Next B009 — Open Graph Document Format.
+
+## v0.9.0 — B009 / 216
+
+Status: cumulative candidate delivered; local acceptance deferred. 9 / 216 = 4.17% planned builds delivered, not feature completion. Phase 1: 9 / 12.
+
+- [x] Product-neutral versioned graph document codec, stable JSON serialization, immutable validated documents, spatial and temporal domains, parameter integration, resource descriptors, named outputs and namespaced extensions.
+- [x] Structural graph validation (unique IDs, existing references, single input edge per destination port, instantaneous cycle rejection), bounded JSON complexity and explicit unsupported-version rejection. Unknown operators/extensions remain inert.
+- [x] Structural JSON Schema and example fixture; 15 new Node tests, 93 cumulative Node tests, 26 Python schema cases (19 API + 7 graph), 10-package/26-file boundary scan and targeted strict TS check passed.
+- [x] No UI design changes; offline Chromium smoke test with React 18.2 (16 UI modules) passed; Canvas diff confined to footer label. Public action schemas unchanged.
+- [ ] Native codec, typed operator/port validation, blob storage/hash verification, archive packaging, migrations, save/open UI, actual rendering and cross-language canonical encoding pending. JSON duplicate member names currently follow JSON.parse last-wins semantics.
+- [ ] Full npm install, React 19/Vite production build, native compilation, CI, lockfiles and target acceptance remain deferred.
+
+Acceptance: `npm install && npm test && npm run build`; optional `python examples/graph-document/validate.py` (jsonschema). Next B010 — Component & Slot Contracts.

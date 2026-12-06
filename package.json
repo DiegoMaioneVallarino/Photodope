@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters",
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document",
     "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs",
     "schema:generate": "node --experimental-strip-types scripts/generate-contracts.mjs",
     "schema:check": "node --experimental-strip-types scripts/generate-contracts.mjs --check",
@@ -19,12 +19,13 @@
     "test:operations": "node --experimental-strip-types --test tests/operations.test.mjs",
     "test:transactions": "node --experimental-strip-types --test tests/transactions.test.mjs",
     "test:temporal": "node --experimental-strip-types --test tests/temporal.test.mjs",
-    "test:parameters": "node --experimental-strip-types --test tests/parameters.test.mjs"
+    "test:parameters": "node --experimental-strip-types --test tests/parameters.test.mjs",
+    "test:graph-document": "node --experimental-strip-types --test tests/graph-document.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.8.0"
+    "@photodope/desktop": "0.9.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
@@ -41,6 +42,7 @@
     "integration/api-contracts",
     "shared/operation-engine",
     "shared/temporal",
-    "shared/parameters"
+    "shared/parameters",
+    "shared/graph-document"
   ]
 }

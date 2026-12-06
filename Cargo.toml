@@ -3,10 +3,10 @@ resolver = "2"
 members = ["kernel/core", "operators/builtin", "integration/native-probe"]
 
 [workspace.package]
-version = "0.8.0"
+version = "0.9.0"
 edition = "2021"
 rust-version = "1.75"
 
 [workspace.dependencies]
-graphics-kernel = { path = "kernel/core", version = "0.8.0" }
-graphics-operators = { path = "operators/builtin", version = "0.8.0" }
+graphics-kernel = { path = "kernel/core", version = "0.9.0" }
+graphics-operators = { path = "operators/builtin", version = "0.9.0" }

@@ -1,6 +1,6 @@
-# Photodope v0.8.0 — Animatable Parameter System
+# Photodope v0.9.0 — Open Graph Document Format
 
-B008 / 216 · Platform Foundation · Review candidate.
+B009 / 216 · Platform Foundation · Review candidate.
 
 ## Update
 
@@ -18,8 +18,8 @@ npm run check:native && cargo test --workspace && cargo run -p graphics-native-p
 
 ## Changes
 
-New `@graphics/parameters` TypeScript reference evaluator: constants, keyframes, expressions, bindings, explicit host data. Numeric/vector/discrete types, step/linear/smoothstep, exact rational key ordering, validated dependency DAG, immutable definitions and JSON round trip. See `docs/ARCHITECTURE_B008.md` and `fixtures/parameters-v1.json`. UI and existing action schemas unchanged except build label. No actual animation editor, native parameter evaluator or rendering yet.
+New `@graphics/graph-document` reference codec: versioned product-neutral JSON, spatial/temporal domains, nodes, edges, animatable parameters, content-addressed resource descriptors, outputs and inert extensions. See `docs/ARCHITECTURE_B009.md`, `schemas/graph/v1/document.schema.json` and `fixtures/graph-document-v1.json`. No actual file loading/saving, blob store, operator execution or native codec yet. UI unchanged except version label.
 
 ## Validation
 
-78 Node tests (17 new), 19 Python schema fixtures, 9-package/25-file boundary scan, targeted strict TS check and offline Chromium smoke test (React 18.2) passed. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+93 Node tests (15 new), 26 Python structural schema cases, 10-package/26-file boundary scan, targeted strict TS check and offline Chromium smoke test (React 18.2) passed. Full npm install, React 19/Vite build, native compilation and conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
