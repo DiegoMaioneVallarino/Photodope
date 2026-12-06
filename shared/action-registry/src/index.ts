@@ -19,7 +19,7 @@ export interface Invocation {id:string; payload:unknown; source:Source}
 export type Result<C> = {ok:true;value:C} | {ok:false;code:'unknown-action'|'invalid-payload'|'unsupported-source'};
 const sources = new Set<Source>(['ui','keyboard','palette','gesture','macro','api']);
 const own = (o:object,k:string)=>Object.hasOwn(o,k);
-function valid(schema:PayloadSchema, value:unknown):value is Payload {
+export function validatePayload(schema:PayloadSchema, value:unknown):value is Payload {
   if (value===null || typeof value!=='object' || Array.isArray(value)) return false;
   const proto=Object.getPrototypeOf(value);
   if(proto!==Object.prototype && proto!==null) return false;
@@ -31,7 +31,7 @@ function valid(schema:PayloadSchema, value:unknown):value is Payload {
     if(!field || !('value' in field)) return false;
     const v=field.value, p=schema.properties[k];
     if(p.type==='boolean') return typeof v==='boolean';
-    if(p.type==='string') return typeof v==='string' && (!p.enum||p.enum.includes(v)) && v.length>=(p.minLength??0) && v.length<=(p.maxLength??Infinity);
+    if(p.type==='string') return typeof v==='string' && (!p.enum||p.enum.includes(v)) && [...v].length>=(p.minLength??0) && [...v].length<=(p.maxLength??Infinity);
     return typeof v==='number' && Number.isFinite(v) && v>=(p.minimum??-Infinity) && v<=(p.maximum??Infinity);
   });
 }
@@ -50,8 +50,8 @@ export class ActionRegistry<C> {
     if(!/^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/.test(descriptor.id)) throw new Error('Invalid action ID');
     if(this.entries.has(descriptor.id)) throw new Error(`Duplicate action: ${descriptor.id}`);
     const copy=freeze(structuredClone(descriptor));
-    if(copy.commands?.some(c=>!valid(copy.input,c.payload))) throw new Error(`Invalid command preset: ${copy.id}`);
-    if(copy.shortcut && !valid(copy.input,{})) throw new Error(`Shortcut requires payload: ${copy.id}`);
+    if(copy.commands?.some(c=>!validatePayload(copy.input,c.payload))) throw new Error(`Invalid command preset: ${copy.id}`);
+    if(copy.shortcut && !validatePayload(copy.input,{})) throw new Error(`Shortcut requires payload: ${copy.id}`);
     if(copy.shortcut && this.list().some(d=>d.shortcut===copy.shortcut)) throw new Error(`Duplicate shortcut: ${copy.shortcut}`);
     this.entries.set(copy.id,{descriptor:copy,run});
   }
@@ -61,7 +61,7 @@ export class ActionRegistry<C> {
     const entry=this.entries.get(invocation.id);
     if(!entry) return {ok:false,code:'unknown-action'};
     if(!sources.has(invocation.source)) return {ok:false,code:'unsupported-source'};
-    if(!valid(entry.descriptor.input,invocation.payload)) return {ok:false,code:'invalid-payload'};
+    if(!validatePayload(entry.descriptor.input,invocation.payload)) return {ok:false,code:'invalid-payload'};
     return {ok:true,value:entry.run(context,invocation.payload)};
   }
 }

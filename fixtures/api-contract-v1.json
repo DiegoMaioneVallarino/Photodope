@@ -1,0 +1,263 @@
+{
+  "requests": [
+    {
+      "name": "flow",
+      "valid": true,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "preview.parameter.flow.set",
+        "actionVersion": 1,
+        "payload": {
+          "value": 45
+        }
+      }
+    },
+    {
+      "name": "undo",
+      "valid": true,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "history.undo",
+        "actionVersion": 1,
+        "payload": {}
+      }
+    },
+    {
+      "name": "workspace",
+      "valid": true,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "workspace.open",
+        "actionVersion": 1,
+        "payload": {
+          "value": "dojo"
+        }
+      }
+    },
+    {
+      "name": "unicode layer id",
+      "valid": true,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "preview.layer.select",
+        "actionVersion": 1,
+        "payload": {
+          "id": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        }
+      }
+    },
+    {
+      "name": "flow out of range",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "preview.parameter.flow.set",
+        "actionVersion": 1,
+        "payload": {
+          "value": 101
+        }
+      },
+      "code": "invalid-payload"
+    },
+    {
+      "name": "unknown action",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "unknown.action",
+        "actionVersion": 1,
+        "payload": {
+          "value": 45
+        }
+      },
+      "code": "unknown-action"
+    },
+    {
+      "name": "unsupported protocol",
+      "valid": false,
+      "value": {
+        "protocolVersion": 2,
+        "requestId": "demo-1",
+        "action": "preview.parameter.flow.set",
+        "actionVersion": 1,
+        "payload": {
+          "value": 45
+        }
+      },
+      "code": "unsupported-protocol"
+    },
+    {
+      "name": "unsupported action version",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "preview.parameter.flow.set",
+        "actionVersion": 2,
+        "payload": {
+          "value": 45
+        }
+      },
+      "code": "unsupported-action-version"
+    },
+    {
+      "name": "source spoof",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "preview.parameter.flow.set",
+        "actionVersion": 1,
+        "payload": {
+          "value": 45
+        },
+        "source": "api"
+      },
+      "code": "invalid-envelope"
+    },
+    {
+      "name": "newline id",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo\n",
+        "action": "preview.parameter.flow.set",
+        "actionVersion": 1,
+        "payload": {
+          "value": 45
+        }
+      },
+      "code": "invalid-envelope"
+    },
+    {
+      "name": "wrong enum",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "workspace.open",
+        "actionVersion": 1,
+        "payload": {
+          "value": "unknown"
+        }
+      },
+      "code": "invalid-payload"
+    },
+    {
+      "name": "extra payload",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "preview.parameter.flow.set",
+        "actionVersion": 1,
+        "payload": {
+          "value": 45,
+          "extra": true
+        }
+      },
+      "code": "invalid-payload"
+    },
+    {
+      "name": "unicode too long",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "action": "preview.layer.select",
+        "actionVersion": 1,
+        "payload": {
+          "id": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        }
+      },
+      "code": "invalid-payload"
+    }
+  ],
+  "responses": [
+    {
+      "name": "success",
+      "valid": true,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "ok": true,
+        "result": {
+          "changed": true
+        }
+      }
+    },
+    {
+      "name": "error",
+      "valid": true,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "ok": false,
+        "error": {
+          "code": "invalid-payload",
+          "message": "Invalid input"
+        }
+      }
+    },
+    {
+      "name": "uncorrelated error",
+      "valid": true,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": null,
+        "ok": false,
+        "error": {
+          "code": "invalid-envelope",
+          "message": "Invalid input"
+        }
+      }
+    },
+    {
+      "name": "both branches",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "ok": true,
+        "result": {
+          "changed": true
+        },
+        "error": {
+          "code": "internal-error",
+          "message": "x"
+        }
+      }
+    },
+    {
+      "name": "unknown error code",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": "demo-1",
+        "ok": false,
+        "error": {
+          "code": "wrong",
+          "message": "x"
+        }
+      }
+    },
+    {
+      "name": "null success ID",
+      "valid": false,
+      "value": {
+        "protocolVersion": 1,
+        "requestId": null,
+        "ok": true,
+        "result": {
+          "changed": true
+        }
+      }
+    }
+  ]
+}

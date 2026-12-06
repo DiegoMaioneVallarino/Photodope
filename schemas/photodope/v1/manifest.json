@@ -1,0 +1,349 @@
+{
+  "protocolVersion": 1,
+  "product": "photodope",
+  "availability": "local-preview",
+  "transport": "none",
+  "actions": [
+    {
+      "id": "history.redo",
+      "version": 1,
+      "label": "Redo preview change",
+      "scope": "history",
+      "undoable": false,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "history.undo",
+      "version": 1,
+      "label": "Undo preview change",
+      "scope": "history",
+      "undoable": false,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.layer.add",
+      "version": 1,
+      "label": "Add preview layer",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.layer.select",
+      "version": 1,
+      "label": "Select layer",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.layer.visibility.toggle",
+      "version": 1,
+      "label": "Toggle layer visibility",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.blend.set",
+      "version": 1,
+      "label": "Set blend",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "Add",
+              "Normal",
+              "Multiply",
+              "Screen"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.detail.set",
+      "version": 1,
+      "label": "Set detail",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.flow.set",
+      "version": 1,
+      "label": "Set flow",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.pressure.set",
+      "version": 1,
+      "label": "Set pressure",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.shader.set",
+      "version": 1,
+      "label": "Set shader enabled",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.size.set",
+      "version": 1,
+      "label": "Set size",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 256
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.tilt.set",
+      "version": 1,
+      "label": "Set tilt",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "preview.parameter.turbulence.set",
+      "version": 1,
+      "label": "Set turbulence",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tool.select",
+      "version": 1,
+      "label": "Select tool",
+      "scope": "workspace",
+      "undoable": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "Brush",
+              "Erase",
+              "Smudge",
+              "Warp",
+              "Transform",
+              "Paint",
+              "Parametric",
+              "Components"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "viewport.zoom",
+      "version": 1,
+      "label": "Set preview zoom",
+      "scope": "workspace",
+      "undoable": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 25,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "workspace.hints.toggle",
+      "version": 1,
+      "label": "Toggle gesture hints",
+      "scope": "workspace",
+      "undoable": false,
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "workspace.open",
+      "version": 1,
+      "label": "Open workspace",
+      "scope": "workspace",
+      "undoable": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "canvas",
+              "dojo",
+              "pen",
+              "brush",
+              "components",
+              "shader"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

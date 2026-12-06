@@ -58,3 +58,16 @@ Status: candidate delivered; user explicitly requested continuing development an
 - [ ] Persistent operations, actor identity, remote API, native execution, real rendering and gesture/macro adapters (later builds).
 
 Acceptance: run `npm install && npm test && npm run build`, then exercise navigation, palette, parameters, layer creation/visibility/selection and undo/redo. Compare visual shell to B002. Keep earlier acceptance checklist and pending native checks. Next B004 — Public API Schema & Type Contracts.
+
+## v0.4.0 — B004 / 216
+
+Status: candidate delivered, local acceptance deferred. 4 / 216 = 1.85% of planned builds delivered, not feature completion.
+
+- [x] Neutral API contracts package and transport-independent v1 envelope, error codes and request validation.
+- [x] Four deterministic generated artifacts for all 17 existing preview actions; schema drift check integrated into test/build scripts.
+- [x] Shared payload validator reused, Unicode code point length aligned with JSON Schema.
+- [x] 27 Node tests (7 boundaries, 10 actions, 10 contracts), 6-package/22-file source scan, 19 independent Python JSON Schema fixture checks, targeted strict TypeScript check.
+- [x] UI markup, styles and artwork unchanged from B003; version label updated.
+- [ ] Full npm install, React 19/Vite build, Cargo compilation, CI, lockfiles and target acceptance remain deferred. No native transport, server, SDK, authorization, operation persistence or real graphics execution.
+
+Acceptance: run `npm install && npm test && npm run build`; optional `python examples/api-contracts/validate.py` with jsonschema installed. Verify no schema drift and unchanged shell. Next B005 — Semantic Operation Engine.

@@ -28,6 +28,8 @@
     "products/photodope/desktop/src",
     "shared/flowfeel/src",
     "integration/engine-bridge/src",
-    "shared/action-registry/src"
+    "shared/action-registry/src",
+    "integration/api-contracts/src",
+    "schemas/photodope/v1/actions.generated.ts"
   ]
 }

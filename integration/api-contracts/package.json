@@ -1,0 +1,8 @@
+{
+  "name": "@graphics/api-contracts",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@graphics/action-registry": "0.4.0" }
+}
