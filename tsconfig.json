@@ -41,6 +41,7 @@
     "kernel/graph-ir/src",
     "integration/graph-compiler/src",
     "kernel/time/src",
-    "kernel/operator-contracts/src"
+    "kernel/operator-contracts/src",
+    "kernel/dependency-planner/src"
   ]
 }

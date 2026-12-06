@@ -1,13 +1,13 @@
 {
   "name": "@graphics/operator-contracts",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/kernel-time": "0.15.0",
-    "@graphics/graph-ir": "0.15.0"
+    "@graphics/kernel-time": "0.16.0",
+    "@graphics/graph-ir": "0.16.0"
   }
 }

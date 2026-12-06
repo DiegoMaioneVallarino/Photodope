@@ -213,3 +213,15 @@ Status: cumulative reference candidate delivered; local acceptance deferred. 15 
 - [ ] Recursive dependency resolution, per-node extents/clocks, arbitrary scales, additional color spaces, native parity, actual CPU/GPU implementations, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
 
 Acceptance: `npm install && npm run gate:foundation && npm run build`; see `ARCHITECTURE_B015.md`. Next B016 — Dependency Resolution.
+
+## v0.16.0 — B016 / 216
+
+Status: cumulative reference candidate delivered; local acceptance deferred. 16 / 216 = 7.41% planned builds delivered, not feature completion. Phase 2: 4 / 12.
+
+- [x] Neutral iterative dependency planner expands all reachable operator requests, samples per-task bindings, deduplicates exact requests and emits immutable topologically ordered task IDs and dependency links.
+- [x] Frame-mode promotion preserves consumer crops; rational times and cumulative halos propagate upstream; explicit task/dependency/binding budgets; exact aggregate declared memory (not peak memory). Nonpure tasks remain non-executable.
+- [x] Shared graph adapter and `plan-dependencies` CLI, diamond fixture with four tasks and one shared source request; B015 one-hop command retained.
+- [x] 23 new Node tests, 231 cumulative Node tests, 26 Python structural cases, 18-package/35-file boundary scan, 11 neutral/18 CLI import closure, targeted strict TS, schema drift check and disk recovery demo passed. UI unchanged except version labels; no new browser run.
+- [ ] Incremental execution/invalidation, overlapping-region reuse, actual pixel evaluation, native parity, full npm install, Vite build, CI, lockfiles and Windows/user acceptance pending.
+
+Acceptance: `npm install && npm run gate:foundation && npm run build`; see `ARCHITECTURE_B016.md`. Next B017 — Incremental Evaluation Engine.

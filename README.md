@@ -1,6 +1,6 @@
-# Photodope v0.15.0 — Spatiotemporal Operator Contract
+# Photodope v0.16.0 — Dependency Resolution
 
-B015 / 216 · Spatiotemporal Graph · Reference operator planning candidate; full platform acceptance pending.
+B016 / 216 · Spatiotemporal Graph · Reference dependency planning candidate; full platform acceptance pending.
 
 ## Update
 
@@ -25,14 +25,15 @@ npm run headless -- compile-ir fixtures/graph-document-v1.json fixtures/graph-si
 npm run headless -- check-ports fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json
 npm run headless -- compile-compatible fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json
 npm run headless -- plan-operator fixtures/graph-document-v1.json fixtures/graph-signatures-v1.json fixtures/operator-contracts-v1.json fixtures/operator-request-v1.json fixtures/headless-data.json
+npm run headless -- plan-dependencies fixtures/dependency-graph-v1.json fixtures/dependency-signatures-v1.json fixtures/dependency-contracts-v1.json fixtures/dependency-request-v1.json fixtures/headless-data.json
 npm run headless -- sample fixtures/graph-document-v1.json 1 effectiveSize fixtures/headless-data.json
 npm run headless -- resolve fixtures/headless-component.json fixtures/headless-instance.json
 npm run headless -- recover-preview fixtures/headless-preview.jsonl
 npm run headless -- verify-resource fixtures/graph-document-v1.json sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad fixtures/headless-resource.bin
 ```
 
-Read-only JSON CLI, product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. `check-ports` reports exact type compatibility and required inputs (exit 2 for incompatibility); `compile-compatible` rejects incompatible graphs and emits checked, still non-executable IR. No implicit conversions. `plan-operator` resolves one selected output request into spatial and temporal input requests, sampled parameters and declared memory estimates. It is not recursive planning or execution. Exact time now lives in the kernel with the existing public facade retained. See `docs/ARCHITECTURE_B015.md`. Operator evaluation is pending. No rendering, native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract; see `docs/ARCHITECTURE_B014.md` for compatibility policy and CLI diagnostics.
+Read-only JSON CLI, product-neutral reference facade, explicit preview journal adapter, bounded file reads and static import-closure gate. No React required to execute these commands. `npm run demo:recovery` remains available. `compile-ir` lowers a validated document using an explicit data-only operator signature catalog. It produces deterministic typed topology, not executable code. `check-ports` reports exact type compatibility and required inputs (exit 2 for incompatibility); `compile-compatible` rejects incompatible graphs and emits checked, still non-executable IR. No implicit conversions. `plan-operator` resolves one selected output request into spatial and temporal input requests, sampled parameters and declared memory estimates. It is one-hop planning, not execution. `plan-dependencies` expands the complete reachable request DAG, deduplicates exact requests, promotes frame operators to full bounds, and emits topologically ordered tasks with consumer dependency links. See `docs/ARCHITECTURE_B016.md`. It does not render or cache pixels. Exact time now lives in the kernel with the existing public facade retained. See `docs/ARCHITECTURE_B015.md`. Operator evaluation is pending. No rendering, native transport, server, production persistence or visual redesign. See `docs/ARCHITECTURE_B012.md` for CLI exit codes and `docs/ARCHITECTURE_B013.md` for the IR contract; see `docs/ARCHITECTURE_B014.md` for compatibility policy and CLI diagnostics.
 
 ## Validation
 
-208 Node tests (22 new), 26 Python structural cases, 17-package/34-file boundary scan, 10 neutral/17 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.
+231 Node tests (23 new), 26 Python structural cases, 18-package/35-file boundary scan, 11 neutral/18 CLI module import closure, targeted strict TypeScript and disk recovery demo passed. UI source comparison passed; no new browser smoke run. Full npm install, React 19/Vite build, native compilation/conformance, CI, lockfiles and target acceptance remain pending. Local workspace links used for tests are not shipped. See `docs/DEVELOPMENT_PROGRESS.md`.

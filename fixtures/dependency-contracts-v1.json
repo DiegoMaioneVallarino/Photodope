@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "operators": [
+    {
+      "id": "example.image",
+      "version": 1,
+      "mode": "tile",
+      "determinism": "pure",
+      "backends": [
+        "cpu",
+        "gpu"
+      ],
+      "parameters": [],
+      "resources": [
+        "image"
+      ],
+      "outputs": [
+        {
+          "port": "image",
+          "inputs": [],
+          "outputBytesPerPixel": 16
+        }
+      ],
+      "fixedScratchBytes": 0,
+      "scratchBytesPerPixel": 0
+    },
+    {
+      "id": "example.blur",
+      "version": 2,
+      "mode": "tile",
+      "determinism": "pure",
+      "backends": [
+        "cpu",
+        "gpu"
+      ],
+      "parameters": [
+        {
+          "id": "radius",
+          "kind": "number",
+          "min": 0,
+          "max": 16384
+        }
+      ],
+      "resources": [],
+      "outputs": [
+        {
+          "port": "image",
+          "inputs": [
+            {
+              "port": "input",
+              "spatial": {
+                "kind": "halo",
+                "radius": {
+                  "kind": "parameter",
+                  "id": "radius"
+                }
+              },
+              "offsets": [
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              ]
+            }
+          ],
+          "outputBytesPerPixel": 16
+        }
+      ],
+      "fixedScratchBytes": 0,
+      "scratchBytesPerPixel": 16
+    },
+    {
+      "id": "example.mix",
+      "version": 1,
+      "mode": "tile",
+      "determinism": "pure",
+      "backends": [
+        "cpu",
+        "gpu"
+      ],
+      "parameters": [],
+      "resources": [],
+      "outputs": [
+        {
+          "port": "image",
+          "inputs": [
+            {
+              "port": "a",
+              "spatial": {
+                "kind": "same"
+              },
+              "offsets": [
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              ]
+            },
+            {
+              "port": "b",
+              "spatial": {
+                "kind": "same"
+              },
+              "offsets": [
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              ]
+            }
+          ],
+          "outputBytesPerPixel": 16
+        }
+      ],
+      "fixedScratchBytes": 0,
+      "scratchBytesPerPixel": 0
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import {decodeDocument,validateDocument,snapshotJson} from '@graphics/graph-document';
 import type {GraphDocument} from '@graphics/graph-document';
 import {lowerGraph,OperatorCatalog,checkGraphPorts,requireCompatibleGraph} from '@graphics/graph-ir';
-import type {GraphIR,CompatibleGraphIR,PortReport} from '@graphics/graph-ir';
+import type {GraphIR,CompatibleGraphIR,PortReport,NodeIR} from '@graphics/graph-ir';
 export type CompiledGraph = Readonly<{document:GraphDocument;ir:GraphIR}>;
 function lower(document:GraphDocument,catalog:OperatorCatalog):CompiledGraph{
   const ir=lowerGraph({id:document.id,nodes:document.nodes,edges:document.edges,outputs:document.outputs},catalog);
@@ -30,12 +30,13 @@ export function compileCompatibleGraphText(text:string,catalog:OperatorCatalog):
   return Object.freeze({document:compiled.document,ir:requireCompatibleGraph(compiled.ir)});
 }
 
-/** B015: document adapter for a single operator request, not recursive planning. */
+/** B015–016: shared document adapter for one-hop and transitive planning. */
 import {ContractCatalog,ContractError,normalizeRequest,requiredInputs} from '@graphics/operator-contracts';
-import type {Domain} from '@graphics/operator-contracts';
+import type {Domain,Request} from '@graphics/operator-contracts';
 import {ParameterGraph} from '@graphics/parameters';
 import {Rational,TimePoint} from '@graphics/temporal';
-export function planGraphOperator(text:string,signatureText:string,contractText:string,requestText:string,data:unknown={}) {
+import {resolveDependencies} from '@graphics/dependency-planner';
+function preparePlan(text:string,signatureText:string,contractText:string,requestText:string,data:unknown) {
   const catalog=decodeCatalog(signatureText),{document,ir}=compileCompatibleGraphText(text,catalog);
   if(contractText.length>2*1024*1024||new TextEncoder().encode(contractText).length>2*1024*1024)throw new RangeError('contract catalog exceeds 2 MiB');
   const contracts=new ContractCatalog(snapshotJson(JSON.parse(contractText)),catalog);
@@ -45,14 +46,30 @@ export function planGraphOperator(text:string,signatureText:string,contractText:
   const node=ir.nodes.find(n=>n.id===e.node);if(!node||typeof e.port!=='string'||!node.outputs.some(p=>p.id===e.port))throw new ContractError('INVALID_REQUEST','unknown node or output port');
   const {x,y,width,height}=document.spatial;
   const domain:Domain={bounds:{x,y,width,height},...document.temporal};
-  const request=normalizeRequest(e.request,domain),c=contracts.get(node.operator.id,node.operator.version);
-  const point=new TimePoint(request.time.clock,Rational.fromWire(request.time.seconds)),graph=new ParameterGraph(document.temporal.clock,document.parameters);
+  const request=normalizeRequest(e.request,domain),graph=new ParameterGraph(document.temporal.clock,document.parameters);
   const input=snapshotJson(data);if(!input||typeof input!=='object'||Array.isArray(input))throw new ContractError('BINDING','data must be an object');
-  // Validate selected node's exact binding slots and declared types before sampling.
-  const params=Object.fromEntries(node.parameters.map(b=>{const p=c.parameters.find(p=>p.id===b.slot),d=document.parameters.find(d=>d.id===b.reference);if(!p||!d||p.kind!==d.type.kind||(p.kind==='vector'&&(d.type.kind!=='vector'||p.size!==d.type.size)))throw new ContractError('BINDING',`${b.slot}: incompatible parameter binding`);return [b.slot,graph.evaluate(b.reference,point,input as Readonly<Record<string,unknown>>)];}));
-  const resources=Object.fromEntries(node.resources.map(b=>[b.slot,b.reference]));
+  const definitions=new Map(document.parameters.map(d=>[d.id,d]));
+  // Sample each reachable node at its own exact time, not the root time.
+  function sample(node:NodeIR,request:Request) {
+    const c=contracts.get(node.operator.id,node.operator.version);
+    const point=new TimePoint(request.time.clock,Rational.fromWire(request.time.seconds));
+    const params=Object.fromEntries(node.parameters.map(b=>{const p=c.parameters.find(p=>p.id===b.slot),d=definitions.get(b.reference);if(!p||!d||p.kind!==d.type.kind||(p.kind==='vector'&&(d.type.kind!=='vector'||p.size!==d.type.size)))throw new ContractError('BINDING',`${b.slot}: incompatible parameter binding`);return [b.slot,graph.evaluate(b.reference,point,input as Readonly<Record<string,unknown>>)];}));
+    const resources=Object.fromEntries(node.resources.map(b=>[b.slot,b.reference]));
+    return {parameters:params,resources};
+  }
+  return {document,ir,contracts,domain,node,port:e.port,request,sample};
+}
+export function planGraphOperator(text:string,signatureText:string,contractText:string,requestText:string,data:unknown={}) {
+  const {document,ir,contracts,domain,node,port,request,sample}=preparePlan(text,signatureText,contractText,requestText,data);
+  const {parameters,resources}=sample(node,request);
   const active=node.inputs.filter((_,i)=>node.incoming[i]!==null).map(p=>p.id);
-  const plan=requiredInputs(contracts,node.operator,e.port,request,domain,params,resources,active);
+  const plan=requiredInputs(contracts,node.operator,port,request,domain,parameters,resources,active);
   const dependencies=plan.inputs.map(i=>{const a=node.incoming[node.inputs.findIndex(p=>p.id===i.port)]!;return Object.freeze({...i,source:Object.freeze({node:ir.nodes[a.node].id,port:ir.nodes[a.node].outputs[a.port].id})});});
   return Object.freeze({...plan,document:document.id,node:node.id,inputs:Object.freeze(dependencies)});
+}
+
+/** B016: complete reachable request DAG, with shared dependencies and topological task order. */
+export function planGraphDependencies(text:string,signatureText:string,contractText:string,requestText:string,data:unknown={}) {
+  const {ir,contracts,domain,node,port,request,sample}=preparePlan(text,signatureText,contractText,requestText,data);
+  return resolveDependencies(ir,contracts,domain,{node:node.index,port:node.outputs.findIndex(p=>p.id===port)},request,sample);
 }

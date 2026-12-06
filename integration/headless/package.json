@@ -1,17 +1,17 @@
 {
   "name": "@graphics/headless",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/graph-document": "0.15.0",
-    "@graphics/parameters": "0.15.0",
-    "@graphics/temporal": "0.15.0",
-    "@graphics/component-contracts": "0.15.0",
-    "@graphics/recovery": "0.15.0",
-    "@graphics/graph-compiler": "0.15.0"
+    "@graphics/graph-document": "0.16.0",
+    "@graphics/parameters": "0.16.0",
+    "@graphics/temporal": "0.16.0",
+    "@graphics/component-contracts": "0.16.0",
+    "@graphics/recovery": "0.16.0",
+    "@graphics/graph-compiler": "0.16.0"
   }
 }

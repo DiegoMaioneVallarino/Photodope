@@ -1,0 +1,208 @@
+{
+  "format": "graphics.graph",
+  "version": 1,
+  "id": "study-01",
+  "spatial": {
+    "x": -32,
+    "y": 0,
+    "width": 1920,
+    "height": 1080,
+    "unit": "pixel"
+  },
+  "temporal": {
+    "clock": {
+      "kind": "document",
+      "id": "study-01"
+    },
+    "start": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "end": {
+      "numerator": "1001",
+      "denominator": "300"
+    }
+  },
+  "parameters": [
+    {
+      "id": "size",
+      "type": {
+        "kind": "number"
+      },
+      "source": {
+        "kind": "keyframes",
+        "keys": [
+          {
+            "time": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "value": 10,
+            "interpolation": "linear"
+          },
+          {
+            "time": {
+              "numerator": "2",
+              "denominator": "1"
+            },
+            "value": 30,
+            "interpolation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pressure",
+      "type": {
+        "kind": "number"
+      },
+      "source": {
+        "kind": "data",
+        "key": "pen.pressure"
+      }
+    },
+    {
+      "id": "effectiveSize",
+      "type": {
+        "kind": "number"
+      },
+      "source": {
+        "kind": "expression",
+        "expression": {
+          "op": "mul",
+          "left": {
+            "op": "ref",
+            "id": "size"
+          },
+          "right": {
+            "op": "ref",
+            "id": "pressure"
+          }
+        }
+      }
+    },
+    {
+      "id": "linkedSize",
+      "type": {
+        "kind": "number"
+      },
+      "source": {
+        "kind": "binding",
+        "target": "effectiveSize"
+      }
+    },
+    {
+      "id": "enabled",
+      "type": {
+        "kind": "boolean"
+      },
+      "source": {
+        "kind": "constant",
+        "value": true
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "operator": "example.image",
+      "version": 1,
+      "parameters": {},
+      "resources": {
+        "image": "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      }
+    },
+    {
+      "id": "left",
+      "operator": "example.blur",
+      "version": 2,
+      "parameters": {
+        "radius": "effectiveSize"
+      },
+      "resources": {}
+    },
+    {
+      "id": "right",
+      "operator": "example.blur",
+      "version": 2,
+      "parameters": {
+        "radius": "effectiveSize"
+      },
+      "resources": {}
+    },
+    {
+      "id": "mix",
+      "operator": "example.mix",
+      "version": 1,
+      "parameters": {},
+      "resources": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "left",
+        "port": "input"
+      }
+    },
+    {
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "right",
+        "port": "input"
+      }
+    },
+    {
+      "from": {
+        "node": "left",
+        "port": "image"
+      },
+      "to": {
+        "node": "mix",
+        "port": "a"
+      }
+    },
+    {
+      "from": {
+        "node": "right",
+        "port": "image"
+      },
+      "to": {
+        "node": "mix",
+        "port": "b"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "hash": "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "mediaType": "application/octet-stream",
+      "bytes": 3
+    }
+  ],
+  "outputs": {
+    "main": {
+      "node": "mix",
+      "port": "image"
+    }
+  },
+  "metadata": {
+    "title": "Study 01"
+  },
+  "extensions": {
+    "example.motion": {
+      "unknownField": [
+        1,
+        true,
+        null
+      ]
+    }
+  }
+}
