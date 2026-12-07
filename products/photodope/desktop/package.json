@@ -1,6 +1,6 @@
 {
   "name": "@photodope/desktop",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -14,16 +14,16 @@
     "./physical-paint": "./src/core/physical-paint.ts"
   },
   "dependencies": {
-    "@graphics/flowfeel": "0.56.0",
-    "@graphics/engine-bridge": "0.56.0",
+    "@graphics/flowfeel": "0.57.0",
+    "@graphics/engine-bridge": "0.57.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@graphics/action-registry": "0.56.0",
-    "@graphics/operation-engine": "0.56.0",
-    "@graphics/recovery": "0.56.0",
-    "@graphics/headless": "0.56.0",
-    "@graphics/graph-document": "0.56.0",
-    "@graphics/pixel-core": "0.56.0",
-    "@graphics/physical-input": "0.56.0"
+    "@graphics/action-registry": "0.57.0",
+    "@graphics/operation-engine": "0.57.0",
+    "@graphics/recovery": "0.57.0",
+    "@graphics/headless": "0.57.0",
+    "@graphics/graph-document": "0.57.0",
+    "@graphics/pixel-core": "0.57.0",
+    "@graphics/physical-input": "0.57.0"
   }
 }

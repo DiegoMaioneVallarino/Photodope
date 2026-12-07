@@ -1,6 +1,6 @@
-# Photodope v0.56.0 — Parametric Stroke Graph
+# Photodope v0.57.0 — Brush Accumulation & Flow
 
-B056 / 216 · Parametric Painting: completed physical gestures lower to editable, deterministic CPU tip graphs; original gesture and brush settings preserved. Existing CPU paint host unchanged; physical Wacom, native and local acceptance pending.
+B057 / 216 · Parametric Painting: isolated stroke accumulation, independent flow and global opacity. B056 sources remain compatible; existing UI unchanged.
 
 ## Update
 

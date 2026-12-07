@@ -1,0 +1,13 @@
+{
+  "build": 57,
+  "targetedTests": {
+    "brushFlow": 10,
+    "parametricStroke": 16,
+    "crossProduct": 22
+  },
+  "failures": 0,
+  "referenceTypeScript": "passed",
+  "boundaries": "passed",
+  "headless": "passed",
+  "fullRegression": "not rerun"
+}

@@ -19,3 +19,6 @@ export const STROKES:OperatorPackage=Object.freeze({id:'graphics.strokes',revisi
 
 import {tip} from './tip.ts';
 export const BRUSH_TIPS:OperatorPackage=Object.freeze({id:'graphics.brush-tips',revision:'1.0.0',operators:Object.freeze([tip])});
+
+import {strokeFinish} from './flow.ts';
+export const BRUSH_FLOW:OperatorPackage=Object.freeze({id:'graphics.brush-flow',revision:'1.0.0',operators:Object.freeze([strokeFinish])});

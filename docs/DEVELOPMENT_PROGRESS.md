@@ -656,3 +656,11 @@ Status: parametric stroke graph reference implementation delivered. 56 / 216 = 2
 - [ ] Provisional 48 deposits / 65536 pixels, CSS-local 1:1 mapping, fixed spacing, no terminal deposit, source-over only. No interactive paint-host integration, adaptive spacing, multi-stroke document, physical pigment model, native GPU, official Vite/React 19 or Wacom acceptance. Existing UI unchanged.
 
 Acceptance: `npm run test:parametric-stroke`, `npm run demo:parametric-stroke`, `npm run gate:brush`; see `ARCHITECTURE_B056.md`. Next proposed B057: stroke accumulation and flow, separating deposit alpha from stroke-wide opacity.
+
+## v0.57.0 — B057 / 216
+
+- Added optional flow and strokeOpacity style fields, isolated transparent accumulation and stroke.finish CPU operator; legacy graph lowering preserved.
+- 11 additional tests (10 operator, 1 compiler integration); targeted suites 48/48, reference TypeScript and architecture checks passed. Full regression not rerun in this build.
+- No UI changes; physical pigment mixing, GPU, Vite and Wacom acceptance pending.
+
+Acceptance: `npm run test:brush-flow`, `npm run test:parametric-stroke`, `npm run test:cross-product`. Next proposed B058: deterministic brush scatter.

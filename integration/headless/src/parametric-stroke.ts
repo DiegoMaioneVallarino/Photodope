@@ -17,7 +17,8 @@ export function compileParametricStroke(raw:unknown){
   if(s.format!==STROKE_SOURCE_KEY||s.version!==1||typeof s.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(s.id))throw new RangeError('Invalid stroke source version or id');
   const r=object(s.region,['x','y','width','height']),region=Object.freeze({x:integer(r.x,-1000000,1000000),y:integer(r.y,-1000000,1000000),width:integer(r.width,1,STROKE_GRAPH_LIMITS.dimension),height:integer(r.height,1,STROKE_GRAPH_LIMITS.dimension)});
   if(region.width*region.height>STROKE_GRAPH_LIMITS.pixels)throw new RangeError('Stroke pixel budget exceeded');
-  const a=object(s.style,['color','background','hardness']),style=Object.freeze({color:rgba(a.color),background:rgba(a.background),hardness:num(a.hardness,0,1)});
+  const hasFlow=!!s.style&&typeof s.style==='object'&&Object.hasOwn(s.style,'flow');
+  const a=object(s.style,hasFlow?['color','background','hardness','flow','strokeOpacity']:['color','background','hardness']),style=Object.freeze({color:rgba(a.color),background:rgba(a.background),hardness:num(a.hardness,0,1),...(hasFlow?{flow:num(a.flow,0,1),strokeOpacity:num(a.strokeOpacity,0,1)}:{})});
   const trace=validateInputTrace(s.trace);
   if(trace.state!=='ended')throw new RangeError('Only completed strokes can be compiled');
   const settings=object(s.settings,['version','pressure','stabilization','spacing']) as unknown as PipelineSettings;
@@ -28,13 +29,15 @@ export function compileParametricStroke(raw:unknown){
   const param=(id:string,value:number|readonly number[])=>{parameters.push({id,type:typeof value==='number'?{kind:'number'}:{kind:'vector',size:value.length},source:{kind:'constant',value}});return id;};
   nodes.push({id:'paper',operator:'cpu.solid',version:1,parameters:{color:param('paper-color',style.background)},resources:{}});
   let last='paper';
+  if(hasFlow){nodes.push({id:'clear',operator:'cpu.solid',version:1,parameters:{color:param('clear-color',[0,0,0,0])},resources:{}});last='clear';}
   for(const d of plan.deposits){
     const id=`tip-${d.index}`;
     // CSS-local units map 1:1 to document pixels, translated by document origin. No clamping or anisotropic scaling.
     if(Math.abs(region.x+d.x)>1e7||Math.abs(region.y+d.y)>1e7)throw new RangeError('Tip position exceeds rasterizer limits');
-    nodes.push({id,operator:'stroke.tip',version:1,parameters:{geometry:param(id+'-geometry',[region.x+d.x,region.y+d.y,d.rx,d.ry]),angle:param(id+'-angle',d.angle),hardness:param(id+'-hardness',style.hardness),color:param(id+'-color',[...style.color.slice(0,3),style.color[3]!*d.opacity])},resources:{}});
+    nodes.push({id,operator:'stroke.tip',version:1,parameters:{geometry:param(id+'-geometry',[region.x+d.x,region.y+d.y,d.rx,d.ry]),angle:param(id+'-angle',d.angle),hardness:param(id+'-hardness',style.hardness),color:param(id+'-color',[...style.color.slice(0,3),style.color[3]!*d.opacity*(style.flow??1)])},resources:{}});
     edges.push({from:{node:last,port:'image'},to:{node:id,port:'background'}});last=id;
   }
+  if(hasFlow){nodes.push({id:'finish',operator:'stroke.finish',version:1,parameters:{opacity:param('stroke-opacity',style.strokeOpacity!)},resources:{}});edges.push({from:{node:'paper',port:'image'},to:{node:'finish',port:'background'}},{from:{node:last,port:'image'},to:{node:'finish',port:'stroke'}});last='finish';}
   const clock={kind:'document',id:s.id},zero={numerator:'0',denominator:'1'},one={numerator:'1',denominator:'1'};
   const graph=encodeDocument({format:'graphics.graph',version:1,id:s.id,spatial:{...region,unit:'pixel'},temporal:{clock,start:zero,end:one},parameters,nodes,edges,resources:[],outputs:{main:{node:last,port:'image'}},metadata:{},extensions:{[STROKE_SOURCE_KEY]:source}});
   const request=JSON.stringify({node:last,port:'image',request:{region,time:{clock,seconds:zero},scale:one,quality:'final',workingColor:'linear-srgb'}});
