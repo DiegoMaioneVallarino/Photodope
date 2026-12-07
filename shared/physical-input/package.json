@@ -1,0 +1,9 @@
+{
+  "name": "@graphics/physical-input",
+  "version": "0.45.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

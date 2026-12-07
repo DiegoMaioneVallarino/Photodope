@@ -530,3 +530,14 @@ Status: Canvas & Workspace reference integration gate passed. 44 / 216 = 20.37% 
 - [ ] Official Vite/React 19, full UI typecheck, Cargo/GPU, physical devices, latency, local acceptance, arbitrary assets and painting into blank layers pending. Reference gate does not imply production readiness.
 
 Acceptance: `npm run gate:workspace`; see `ARCHITECTURE_B044.md` and `validation/B044-workspace-integration-report.json`. Next B045: Physical Input & Pen Lab, normalized input sample contracts.
+
+## v0.45.0 — B045 / 216
+
+Status: normalized physical input contracts delivered. 45 / 216 = 20.83% planned builds delivered; phase 5: 1 / 8 (12.5%).
+
+- [x] Product-neutral physical-input package, immutable v1 sample and bounded single-contact trace, explicit pressure provenance, relative monotonic timestamps, cancellation and out-of-surface coordinates.
+- [x] Existing Pen Lab playground and Response Monitor wired to browser Pointer Events. No artwork, stylesheet, action schema or document changes.
+- [x] 20 new Node tests; 938 cumulative passed, 26 Python schema cases, workspace gate exit 0, strict reference TS, 37-package/73-source boundaries and earlier regressions. Synthetic five-sample fixture replay deterministic. Auxiliary Chromium/React 18.2 verifies mouse capture outside target, emulated pen pressure/tilt, release zero, blur and emulated touch cancellation.
+- [ ] Physical hardware, native enumeration, calibrated pressure, brush response, coalesced events, hover, simultaneous contacts, persistent traces, latency, official Vite/React 19 and full UI typecheck, Cargo/GPU and local acceptance pending.
+
+Acceptance: `npm run test:physical-input`, `npm run demo:physical-input`; see `ARCHITECTURE_B045.md` and validation report. Next B046: Pressure Response & Calibration.

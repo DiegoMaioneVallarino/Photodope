@@ -60,6 +60,7 @@
     "operators/color/src",
     "shared/component-runtime/src",
     "operators/strokes/src",
-    "products/before-effects/motion-host/src"
+    "products/before-effects/motion-host/src",
+    "shared/physical-input/src"
   ]
 }

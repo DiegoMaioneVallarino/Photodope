@@ -1,13 +1,13 @@
 {
   "name": "@graphics/compositing",
-  "version": "0.44.0",
+  "version": "0.45.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/pixel-core": "0.44.0",
-    "@graphics/operator-library": "0.44.0"
+    "@graphics/pixel-core": "0.45.0",
+    "@graphics/operator-library": "0.45.0"
   }
 }

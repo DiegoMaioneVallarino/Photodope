@@ -1,12 +1,12 @@
 {
   "name": "@graphics/component-contracts",
-  "version": "0.44.0",
+  "version": "0.45.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/graph-document": "0.44.0"
+    "@graphics/graph-document": "0.45.0"
   }
 }

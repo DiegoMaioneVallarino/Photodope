@@ -1,0 +1,61 @@
+{
+  "build": "B045",
+  "version": "0.45.0",
+  "scope": "reference browser input, not physical device acceptance",
+  "node": {
+    "tests": 938,
+    "pass": 938,
+    "fail": 0
+  },
+  "newTests": 20,
+  "pythonSchemaCases": 26,
+  "workspaceGateExit": 0,
+  "strictReferenceTypeScript": true,
+  "boundaryPackages": 37,
+  "boundarySourceStyleFiles": 73,
+  "browser": {
+    "auxiliaryChromium": true,
+    "react": "18.2.0",
+    "mouseSamples": 10,
+    "outsideCapture": true,
+    "releaseZero": true,
+    "emulatedPenPressure": 0.73,
+    "emulatedPenTilt": [
+      30,
+      -20
+    ],
+    "blurCancel": true,
+    "emulatedTouchCancel": true,
+    "pageErrors": []
+  },
+  "fixture": {
+    "synthetic": true,
+    "samples": 5,
+    "elapsedMs": 32,
+    "pressure": [
+      0.1,
+      0.6,
+      0.9,
+      0.3,
+      0
+    ],
+    "finalU": 1.0625,
+    "traceSha256": "4a69bdae9edfee37dca8d36e7fb2a66b70cea692b9ad23cbd80e5734696d85bb"
+  },
+  "unchangedStyleArtworkAssets": 5,
+  "previousFilesRetained": 328,
+  "limits": {
+    "singleContact": true,
+    "samples": 4096,
+    "durationMs": 3600000,
+    "coordinates": "starting surface CSS pixels and normalized fractions, not document pixels"
+  },
+  "pending": [
+    "physical tablet and native input drivers",
+    "calibration and brush mapping",
+    "coalesced events, hover and simultaneous contacts",
+    "full UI typecheck and official Vite/React 19 build",
+    "Cargo/GPU and local acceptance",
+    "latency measurement"
+  ]
+}

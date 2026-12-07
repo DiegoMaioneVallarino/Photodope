@@ -1,0 +1,91 @@
+{
+  "description": "Synthetic browser-style pen report, not measured hardware",
+  "surface": {
+    "left": 100,
+    "top": 50,
+    "width": 320,
+    "height": 192
+  },
+  "events": [
+    {
+      "pointerId": 7,
+      "pointerType": "pen",
+      "buttons": 1,
+      "width": 1,
+      "height": 1,
+      "tangentialPressure": 0,
+      "phase": "begin",
+      "timeStamp": 1200,
+      "clientX": 120,
+      "clientY": 100,
+      "pressure": 0.1,
+      "tiltX": 10,
+      "tiltY": -15,
+      "twist": 25
+    },
+    {
+      "pointerId": 7,
+      "pointerType": "pen",
+      "buttons": 1,
+      "width": 1,
+      "height": 1,
+      "tangentialPressure": 0,
+      "phase": "move",
+      "timeStamp": 1208,
+      "clientX": 160,
+      "clientY": 120,
+      "pressure": 0.6,
+      "tiltX": 25,
+      "tiltY": -20,
+      "twist": 30
+    },
+    {
+      "pointerId": 7,
+      "pointerType": "pen",
+      "buttons": 1,
+      "width": 1,
+      "height": 1,
+      "tangentialPressure": 0,
+      "phase": "move",
+      "timeStamp": 1216,
+      "clientX": 220,
+      "clientY": 140,
+      "pressure": 0.9,
+      "tiltX": 35,
+      "tiltY": -25,
+      "twist": 35
+    },
+    {
+      "pointerId": 7,
+      "pointerType": "pen",
+      "buttons": 1,
+      "width": 1,
+      "height": 1,
+      "tangentialPressure": 0,
+      "phase": "move",
+      "timeStamp": 1224,
+      "clientX": 430,
+      "clientY": 150,
+      "pressure": 0.3,
+      "tiltX": 15,
+      "tiltY": -10,
+      "twist": 40
+    },
+    {
+      "pointerId": 7,
+      "pointerType": "pen",
+      "buttons": 0,
+      "width": 1,
+      "height": 1,
+      "tangentialPressure": 0,
+      "phase": "end",
+      "timeStamp": 1232,
+      "clientX": 440,
+      "clientY": 150,
+      "pressure": 0,
+      "tiltX": 15,
+      "tiltY": -10,
+      "twist": 45
+    }
+  ]
+}

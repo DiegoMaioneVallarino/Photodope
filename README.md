@@ -1,6 +1,6 @@
-# Photodope v0.44.0 — Canvas & Workspace Integration Gate
+# Photodope v0.45.0 — Physical Input Sample Contracts
 
-B044 / 216 · Canvas & Workspace reference gate passed; native and local acceptance pending.
+B045 / 216 · Physical Input & Pen Lab begins with normalized browser contact capture; native and local acceptance pending.
 
 ## Update
 
@@ -295,3 +295,14 @@ This runs all cumulative Node tests, the foundation, graph, runtime and workspac
 Open `fixtures/workspace-integration-v1.canvas.json` through the project menu to reproduce the composition saved in the auxiliary Chromium integration run. Its opaque RGBA8 output SHA-256 is recorded in the report. The browser test used an auxiliary React 18.2 mount, not the declared React 19/Vite build. No design, CSS, artwork, API schema or document format changes. The project build label is corrected.
 
 See `docs/ARCHITECTURE_B044.md` and `docs/validation/B044-workspace-integration-report.json`. Phase 4 reference integration is complete; this is not a production or native acceptance gate. Phase 5 begins with normalized physical input samples.
+
+## Physical input sample contracts (B045)
+
+The new dependency-free `@graphics/physical-input` package normalizes mouse, pen and touch reports into immutable v1 samples and bounded single-contact traces. Pen Lab's existing Stroke Playground and Response Monitor now capture browser contact reports; the artwork is still static. Pressure is reported, not calibrated; browser fallback values are not proof of sensor capability.
+
+```cmd
+npm run test:physical-input
+npm run demo:physical-input
+```
+
+See `docs/ARCHITECTURE_B045.md` and `docs/validation/B045-physical-input-report.json`. B046 will introduce pressure response and calibration.
