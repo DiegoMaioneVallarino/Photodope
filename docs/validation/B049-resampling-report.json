@@ -1,0 +1,71 @@
+{
+  "build": "B049",
+  "version": "0.49.0",
+  "nodeTests": {
+    "passed": 1019,
+    "failed": 0,
+    "new": 23
+  },
+  "pythonSchemaCases": 26,
+  "gateWorkspaceExit": 0,
+  "referenceTypecheck": true,
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 79
+  },
+  "graphConformance": {
+    "cases": 48,
+    "maxAbsoluteChannelError": 0
+  },
+  "resampling": {
+    "defaultSpacingCssPx": 8,
+    "spacingRangeCssPx": [
+      0.25,
+      256
+    ],
+    "maxRawSamples": 4096,
+    "maxRegularPoints": 16384,
+    "sparseRawSamples": 3,
+    "denseRawSamples": 7,
+    "pathLength": 48,
+    "regularPoints": 7,
+    "samePositions": true,
+    "streamEqualsReplay": true
+  },
+  "browser": {
+    "browser": "Chromium auxiliary React 18.2",
+    "pen": "CDP emulated",
+    "sparseRawSamples": 4,
+    "denseRawSamples": 8,
+    "regularPoints": 4,
+    "pathLength": 25,
+    "tailDistance": 1,
+    "stationaryReleaseNoDuplicate": true,
+    "newGestureReset": true,
+    "blurCancellation": true,
+    "pageErrors": []
+  },
+  "unchangedStylesAndArtwork": [
+    "products/photodope/desktop/src/assets/aurora.jpg",
+    "products/photodope/desktop/src/styles/workspace.css",
+    "shared/flowfeel/src/base.css",
+    "shared/flowfeel/src/glass.css",
+    "shared/flowfeel/src/tokens.css"
+  ],
+  "notVerified": [
+    "official Vite/React 19 build",
+    "full UI typecheck",
+    "native Cargo/GPU",
+    "physical tablet",
+    "latency",
+    "local acceptance"
+  ],
+  "limitations": [
+    "observed polyline only",
+    "CSS pixels not document or physical units",
+    "fixed diagnostic spacing",
+    "no actual painting or smoothing",
+    "no coalesced events",
+    "terminal stored separately"
+  ]
+}

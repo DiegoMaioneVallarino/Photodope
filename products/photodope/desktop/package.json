@@ -1,6 +1,6 @@
 {
   "name": "@photodope/desktop",
-  "version": "0.48.0",
+  "version": "0.49.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,16 +13,16 @@
     "./spatial-assistance": "./src/core/spatial-assistance.ts"
   },
   "dependencies": {
-    "@graphics/flowfeel": "0.48.0",
-    "@graphics/engine-bridge": "0.48.0",
+    "@graphics/flowfeel": "0.49.0",
+    "@graphics/engine-bridge": "0.49.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@graphics/action-registry": "0.48.0",
-    "@graphics/operation-engine": "0.48.0",
-    "@graphics/recovery": "0.48.0",
-    "@graphics/headless": "0.48.0",
-    "@graphics/graph-document": "0.48.0",
-    "@graphics/pixel-core": "0.48.0",
-    "@graphics/physical-input": "0.48.0"
+    "@graphics/action-registry": "0.49.0",
+    "@graphics/operation-engine": "0.49.0",
+    "@graphics/recovery": "0.49.0",
+    "@graphics/headless": "0.49.0",
+    "@graphics/graph-document": "0.49.0",
+    "@graphics/pixel-core": "0.49.0",
+    "@graphics/physical-input": "0.49.0"
   }
 }

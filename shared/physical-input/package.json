@@ -1,12 +1,13 @@
 {
   "name": "@graphics/physical-input",
-  "version": "0.48.0",
+  "version": "0.49.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
     "./pressure": "./src/pressure.ts",
     "./orientation": "./src/orientation.ts",
-    "./motion": "./src/motion.ts"
+    "./motion": "./src/motion.ts",
+    "./resampling": "./src/resampling.ts"
   }
 }

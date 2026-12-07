@@ -1,6 +1,6 @@
-# Photodope v0.48.0 — Velocity & Acceleration
+# Photodope v0.49.0 — Stroke Sampling & Resampling
 
-B048 / 216 · Physical Input & Pen Lab adds causal gesture dynamics and live diagnostics; native and local acceptance pending.
+B049 / 216 · Physical Input & Pen Lab adds uniform arc-length resampling and live diagnostics; native and local acceptance pending.
 
 ## Update
 
@@ -339,3 +339,15 @@ npm run demo:motion-input --silent
 ```
 
 See `docs/ARCHITECTURE_B048.md` and `docs/validation/B048-motion-input-report.json`. Next B049: Stroke Sampling & Resampling.
+
+
+## Stroke resampling (B049)
+
+`@graphics/physical-input/resampling` separates observed event density from spatial sample spacing. The streaming and replay APIs produce immutable regular points with interpolated raw pressure, time, unit direction and circular twist, plus source sequence brackets. Stationary events do not add regular points; the terminal is separate. Default spacing 8 CSS px, bounded 0.25–256, max 16384 points. Pen Lab displays count and tail distance; no painting or smoothing yet.
+
+```cmd
+npm run test:resampling
+npm run demo:resampling --silent
+```
+
+See `docs/ARCHITECTURE_B049.md` and `docs/validation/B049-resampling-report.json`. Next B050: Stabilization & Smoothing.

@@ -574,3 +574,15 @@ Status: causal gesture dynamics delivered. 48 / 216 = 22.22% planned builds deli
 - [ ] Provisional 1 ms minimum interval; physical calibration, coalesced events, resampling, smoothing, brush mapping, actual hardware, latency, official Vite/React 19 and full UI typecheck, Cargo/GPU and local acceptance pending.
 
 Acceptance: `npm run test:motion-input`, `npm run demo:motion-input`; see `ARCHITECTURE_B048.md` and validation report. Next B049: Stroke Sampling & Resampling.
+
+
+## v0.49.0 — B049 / 216
+
+Status: uniform arc-length resampling delivered. 49 / 216 = 22.69% planned builds delivered; phase 5: 5 / 8 (62.5%).
+
+- [x] Product-neutral streaming/replay resampler, regular spatial lattice with segment carry, raw pressure/time interpolation, normalized direction interpolation, shortest-arc twist, provenance, explicit missing values, separate terminal, cancellation and atomic capacity checks. Original B045 trace unchanged.
+- [x] Pen Lab Response Monitor shows count, spacing, tail and lifecycle; derived capacity error isolated from raw capture. No stylesheet, artwork, action or document format changes.
+- [x] 23 new Node tests; 1019 cumulative passed, 26 Python schema cases, gate:workspace exit 0, strict reference TS, 37-package/79-source boundaries, 48-case graph conformance and previous integration regressions. Synthetic 3 vs 7 raw samples on same 48 CSS px path yield 7 identical positions. Auxiliary Chromium/React 18.2 emulated pen 4 vs 8 raw samples on same 25 CSS px path yields 4 regular points, tail 1 px, reset and cancellation verified.
+- [ ] Provisional 8 CSS px default, spacing range 0.25–256, max 16384 points; no brush deposits, smoothing, coalesced events, document-coordinate mapping, physical hardware, official Vite/React 19 and full UI typecheck, Cargo/GPU, latency or local acceptance.
+
+Acceptance: `npm run test:resampling`, `npm run demo:resampling`; see `ARCHITECTURE_B049.md` and validation report. Next B050: Stabilization & Smoothing.
