@@ -232,10 +232,10 @@ type PreparedFrame=PreparedSequence['frames'][number];
  * per library; no dynamic import, native execution or persistent cache here. */
 import {OperatorLibrary} from '@graphics/operator-library';
 import type {OperatorPackage} from '@graphics/operator-library';
-import {STROKES} from '@graphics/strokes';
+import {STROKES,BRUSH_TIPS} from '@graphics/strokes';
 import {OPACITY,AFFINE} from '@graphics/compositing';
 export {REFERENCE_PACKAGES,EXTENDED_PACKAGES};
-export const SHARED_HOST_PACKAGES=Object.freeze([...REFERENCE_PACKAGES,STROKES,OPACITY,AFFINE]);
+export const SHARED_HOST_PACKAGES=Object.freeze([...REFERENCE_PACKAGES,STROKES,OPACITY,AFFINE,BRUSH_TIPS]);
 export class OperatorPackageSession {
   readonly #library:OperatorLibrary;
   readonly #engine:IncrementalEngine;

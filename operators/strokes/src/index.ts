@@ -16,3 +16,6 @@ const segment=imageOperator('stroke.segment',['background'],[vec('endpoints'),{i
   return bytes;
 });
 export const STROKES:OperatorPackage=Object.freeze({id:'graphics.strokes',revision:'1.0.0',operators:Object.freeze([segment])});
+
+import {tip} from './tip.ts';
+export const BRUSH_TIPS:OperatorPackage=Object.freeze({id:'graphics.brush-tips',revision:'1.0.0',operators:Object.freeze([tip])});

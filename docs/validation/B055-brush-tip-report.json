@@ -1,0 +1,61 @@
+{
+  "build": "B055",
+  "version": "0.55.0",
+  "node": {
+    "passed": 1131,
+    "failedFinal": 0,
+    "focused": 13,
+    "firstRunReported": 770,
+    "firstRunStaleAssertionFailures": 1,
+    "secondRunPassed": 383,
+    "overlapRetested": 22,
+    "execution": "first run timed out after operator-contracts; second run completed remaining files and reran cross-product suite after updating expected studio operator count"
+  },
+  "pythonSchemaCases": 26,
+  "referenceTypeScript": "passed",
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 87
+  },
+  "headlessClosure": "passed",
+  "schemaCheck": "passed",
+  "demos": {
+    "recovery": "passed",
+    "graph-conformance": "passed",
+    "cross-product": "passed",
+    "workspace-integration": "passed",
+    "input-pipeline": "passed",
+    "deposition": "passed",
+    "brush-tip": "passed"
+  },
+  "render": {
+    "build": "B055",
+    "scope": "hand-authored elliptical tip graph, not physical-input lowering",
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 192
+    },
+    "tipCount": 16,
+    "pixelFormat": "rgba32f-le-premultiplied-linear-srgb",
+    "sha256": "2c81a1c4fec00147863b63bec6ae5f0f38a38ad5ef183ff78a7a766b86198fc8",
+    "cold": {
+      "evaluated": 17,
+      "reused": 0,
+      "retainedBytes": 16711680,
+      "estimatedKeyBytes": 61660
+    },
+    "warm": {
+      "evaluated": 0,
+      "reused": 17,
+      "retainedBytes": 16711680,
+      "estimatedKeyBytes": 61660
+    },
+    "byteEqual": true
+  },
+  "native": "not-run",
+  "hardware": "not-run",
+  "officialViteBuild": "not-run",
+  "browser": "not-run"
+}

@@ -635,3 +635,14 @@ Status: recovered B053 and B054, completed reference regression validation. 54 /
 - [ ] No rasterization or new UI, no adaptive spacing, no document-space mapping, no native/GPU, official Vite/React 19, browser or physical Wacom acceptance. Fixed spacing and terminal policy provisional.
 
 Acceptance: `npm run gate:brush`, `npm run demo:deposition`; see `ARCHITECTURE_B054.md` and validation report. Next proposed B055: elliptical brush rasterization and compositing.
+
+
+## v0.55.0 — B055 / 216
+
+Status: reference brush-tip rasterization delivered. 55 / 216 = 25.46%; phase 6: 3 / 12 (25%).
+
+- [x] Reconciled B055 operator implementation with the verified B054 archive, preserving B054 fixes, example and demo. Added pure CPU elliptical tip operator, fixed 4x4 subpixel coverage, hardness ramp, rotation and premultiplied source-over; studio profile now ten operators. Reference and extended profiles unchanged.
+- [x] 13 new tests; 1131 cumulative Node cases passed across split runs after fixing the obsolete nine-operator assertion, 26 Python schema cases, reference TS, boundaries, headless and schema checks, seven gate demos. 16-tip hand-authored 320x192 example, 983040 Float32 bytes, 17 tasks reused on warm render, exact byte equality.
+- [ ] No automatic B054 deposit-to-graph lowering, no adaptive spacing, physical pigment mixing, live brush UI, GPU or native execution. Fixed 4x4 grid can miss subpixel tips. Full Vite/React 19 and physical Wacom acceptance pending.
+
+Acceptance: `npm run test:brush-tip`, `npm run demo:brush-tip`, `npm run gate:brush`; see `ARCHITECTURE_B055.md`. Next proposed B056: parametric stroke graph lowering.

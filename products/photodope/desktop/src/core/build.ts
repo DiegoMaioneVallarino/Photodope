@@ -1,2 +1,2 @@
-export const VERSION = '0.54.0';
-export const BUILD_LABEL = `Photodope v${VERSION} · B054 / 216`;
+export const VERSION = '0.55.0';
+export const BUILD_LABEL = `Photodope v${VERSION} · B055 / 216`;

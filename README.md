@@ -1,6 +1,6 @@
-# Photodope v0.54.0 — Parametric Stroke Sampling
+# Photodope v0.55.0 — Brush Tip Rasterization
 
-B054 / 216 · Parametric Painting: deterministic brush footprint planning from physical input. Existing CPU paint host unchanged; physical Wacom, native and local acceptance pending.
+B055 / 216 · Parametric Painting: deterministic elliptical tip rasterization in the shared CPU graph. Existing CPU paint host unchanged; physical Wacom, native and local acceptance pending.
 
 ## Update
 
@@ -371,3 +371,6 @@ Declarative brush evaluator: `npm run test:brush`. See `docs/ARCHITECTURE_B053.m
 
 ## B054 — Parametric Stroke Sampling
 `npm run test:deposition` and `npm run demo:deposition`: immutable geometric brush deposits from completed physical traces. Example definition: `fixtures/parametric-brush-v1.json`. The `size` channel is an area-equivalent radius in surface-local CSS pixels. The regular spatial lattice does not append a residual terminal deposit; the terminal is retained separately. This is geometry, not rasterized paint. See `docs/ARCHITECTURE_B054.md`.
+
+## B055 — Brush Tip Rasterization
+`npm run test:brush-tip` and `npm run demo:brush-tip` validate elliptical tip coverage, hardness, rotation, premultiplied compositing, region consistency and cache reuse. Render the hand-authored example with `npm run headless -- render-exchange fixtures/brush-tip-exchange-v1.json new-brush-tips.png`. The studio profile has ten operators; reference and extended profiles are unchanged. No automatic physical-deposit lowering or UI changes yet. See `docs/ARCHITECTURE_B055.md`.
