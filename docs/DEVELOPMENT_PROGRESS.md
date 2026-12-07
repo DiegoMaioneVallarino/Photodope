@@ -519,3 +519,14 @@ Status: spatial assistance delivered. 43 / 216 = 19.91% planned builds delivered
 - [ ] Content-bound alignment, other-layer snapping, custom guides, angular snap, persistent preferences, live transformed pixels, touch, official Vite/React 19 and UI typecheck, Cargo/GPU, physical input, performance and local acceptance pending.
 
 Acceptance: `npm run test:spatial-assistance`; see `ARCHITECTURE_B043.md` and validation report.
+
+## v0.44.0 — B044 / 216
+
+Status: Canvas & Workspace reference integration gate passed. 44 / 216 = 20.37% planned builds delivered; phase 4: 8 / 8 (100% reference scope).
+
+- [x] Five cross-subsystem scenarios plus build metadata regression; camera, snap, transforms, stack, history, persistence, local API transaction equivalence and maximum 20-layer restore. Corrected stale B042 project label. No design, stylesheet, artwork or schema changes.
+- [x] 6 new Node integration tests; 918 cumulative Node and 26 Python cases passed. `gate:workspace` exit 0; strict reference TypeScript, 36-package/70-source boundaries, headless closure, generated schema check, recovery, B024/B036 regressions passed.
+- [x] Auxiliary Chromium/React 18.2 workflow: navigation without backing-store writes, grid draft, duplicate, opacity, reorder, visibility, exact undo/redo, download, new transparent document and fresh-page restore. Saved fixture independently matches headless RGBA8 bytes.
+- [ ] Official Vite/React 19, full UI typecheck, Cargo/GPU, physical devices, latency, local acceptance, arbitrary assets and painting into blank layers pending. Reference gate does not imply production readiness.
+
+Acceptance: `npm run gate:workspace`; see `ARCHITECTURE_B044.md` and `validation/B044-workspace-integration-report.json`. Next B045: Physical Input & Pen Lab, normalized input sample contracts.

@@ -1,13 +1,13 @@
-# Photodope v0.43.0 — Canvas Precision & Spatial Assistance
+# Photodope v0.44.0 — Canvas & Workspace Integration Gate
 
-B043 / 216 · Canvas & Workspace · magnetic pivot alignment and contextual guides; native acceptance pending.
+B044 / 216 · Canvas & Workspace reference gate passed; native and local acceptance pending.
 
 ## Update
 
 Back up local work and preserve `.git/`. Copy the entire ZIP into the existing project root, comparing local modifications before replacing files. If upgrading directly from B001, move the old `src/` outside the repository first; canonical UI is in `products/photodope/desktop/src/`. Alternatively extract to a new folder. Node 22.16+ recommended.
 
 ```cmd
-npm install && npm run gate:graph && npm run build && npm run dev
+npm install && npm run gate:workspace && npm run build && npm run dev
 ```
 
 No new third-party runtime dependencies. Rust is optional for web preview. Native checks pending:
@@ -283,3 +283,15 @@ npm run test:spatial-assistance
 ```
 
 See `docs/ARCHITECTURE_B043.md` and `docs/validation/B043-spatial-assistance-report.json`. Pivot-only alignment, not actual content bounds or inter-layer snapping. No new API actions, document schema or renderer changes.
+
+## Canvas & Workspace integration gate (B044)
+
+```cmd
+npm run gate:workspace
+```
+
+This runs all cumulative Node tests, the foundation, graph, runtime and workspace reference checks, strict reference TypeScript, generated schema drift, recovery and cross-product demos. The workspace demo exercises camera coordinates, snapping, affine transforms, layer operations, history, editable snapshots, API transaction equivalence, maximum stack and replacement conflicts. `npm run test:workspace-integration` and `npm run demo:workspace-integration` run the focused checks.
+
+Open `fixtures/workspace-integration-v1.canvas.json` through the project menu to reproduce the composition saved in the auxiliary Chromium integration run. Its opaque RGBA8 output SHA-256 is recorded in the report. The browser test used an auxiliary React 18.2 mount, not the declared React 19/Vite build. No design, CSS, artwork, API schema or document format changes. The project build label is corrected.
+
+See `docs/ARCHITECTURE_B044.md` and `docs/validation/B044-workspace-integration-report.json`. Phase 4 reference integration is complete; this is not a production or native acceptance gate. Phase 5 begins with normalized physical input samples.

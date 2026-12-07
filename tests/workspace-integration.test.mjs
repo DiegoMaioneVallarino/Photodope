@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {creativeCycle,presentationCycle,transactionCycle,maxStackCycle,lifecycleCycle} from '../scripts/workspace-integration-demo.mjs';
+import {BUILD_LABEL,VERSION} from '../products/photodope/desktop/src/core/build.ts';
+import {readFileSync} from 'node:fs';
+test('creative workflow: navigation, grid, transforms, layer stack, undo/redo, save and reopen',creativeCycle);
+test('presentation and camera share document coordinates without pixel resampling',presentationCycle);
+test('validated API transaction equals manual edits and rolls back invalid step',transactionCycle);
+test('maximum transformed layer stack persists and renders byte-exactly',maxStackCycle);
+test('invalid and stale replacements are atomic; new document is transparent',lifecycleCycle);
+test('project version and build label agree with root manifest',()=>{const m=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));assert.equal(VERSION,m.version);assert.equal(BUILD_LABEL,`Photodope v${VERSION} · B${VERSION.split('.')[1].padStart(3,'0')} / 216`);});

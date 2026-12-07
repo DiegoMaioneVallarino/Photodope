@@ -1,6 +1,6 @@
 {
   "name": "@graphics/motion-host",
-  "version": "0.43.0",
+  "version": "0.44.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,11 +8,11 @@
     "./core": "./src/core.ts"
   },
   "dependencies": {
-    "@graphics/headless": "0.43.0",
-    "@graphics/graph-document": "0.43.0",
-    "@graphics/temporal": "0.43.0",
-    "@graphics/pixel-core": "0.43.0",
-    "@graphics/flowfeel": "0.43.0",
+    "@graphics/headless": "0.44.0",
+    "@graphics/graph-document": "0.44.0",
+    "@graphics/temporal": "0.44.0",
+    "@graphics/pixel-core": "0.44.0",
+    "@graphics/flowfeel": "0.44.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }

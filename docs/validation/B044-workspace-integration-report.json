@@ -1,0 +1,99 @@
+{
+  "build": "B044",
+  "status": "reference-pass",
+  "tests": {
+    "node": 918,
+    "new": 6,
+    "python": 26,
+    "strictReferenceTypescript": true,
+    "boundaries": {
+      "packages": 36,
+      "files": 70
+    },
+    "headlessClosure": true,
+    "schemaDrift": true,
+    "conformanceCases": 48,
+    "crossProductRegression": true,
+    "gateWorkspaceExit": 0
+  },
+  "integration": {
+    "build": "B044",
+    "status": "pass",
+    "creative": {
+      "history": 6,
+      "documentBytes": 1408,
+      "layers": 6,
+      "pixels": 61440,
+      "initialSha256": "df213386b720ea94c3d497da97e0ac8f2461bc3a2c7d76538c86df9ff35db946",
+      "editedSha256": "b2d51ba609d0ca386dc6a2071f502a152c6974b70f5822d1ea4580b85beee6ef",
+      "warmReused": 20,
+      "restoredExact": true,
+      "undoRedoExact": true,
+      "viewportAnchorExact": true,
+      "gridSnap": true,
+      "allocatorPreserved": true
+    },
+    "presentation": {
+      "displaySha256": "51ba63de156ed0f27933d2b208939b48d8a2c6b5c3b56d8edd759daf4bf0640f",
+      "backingWrites": 1,
+      "pixels": 61440
+    },
+    "api": {
+      "steps": 4,
+      "manualHistory": 4,
+      "apiHistory": 1,
+      "rollback": true,
+      "renderExact": true
+    },
+    "maxStack": {
+      "layers": 20,
+      "tasks": 62,
+      "documentBytes": 6659,
+      "sha256": "4de7bc3c667a5a2d87c80bd5cb00d88e5363d8a4f7702771c00ca27e3aa1532d",
+      "restoredExact": true
+    },
+    "lifecycle": {
+      "invalidRejected": true,
+      "staleRejected": true,
+      "transparentNew": true,
+      "restoredExact": true
+    }
+  },
+  "browser": {
+    "auxiliaryChromium": true,
+    "react": "18.2.0",
+    "navigationBackingWrites": 0,
+    "gridDraftExact": true,
+    "duplicate": true,
+    "opacity": true,
+    "reorder": true,
+    "visibility": true,
+    "undoRedoExact": true,
+    "download": true,
+    "newTransparent": true,
+    "freshPageRestoreExact": true,
+    "newHistory": true,
+    "restoredDisplaySha256": "78fb0bb62175344e9859ff57aef534805d5bf1e0331b7b2a83f39d66acda4bfa",
+    "pageErrors": []
+  },
+  "browserFixture": {
+    "path": "fixtures/workspace-integration-v1.canvas.json",
+    "bytes": 1264,
+    "headlessDisplaySha256": "78fb0bb62175344e9859ff57aef534805d5bf1e0331b7b2a83f39d66acda4bfa",
+    "headlessMatchesBrowser": true
+  },
+  "unchangedCssAndArtworkFiles": 5,
+  "fixed": [
+    "stale B042 project build label"
+  ],
+  "limitations": [
+    "fixed 320x192 demo source catalog",
+    "20 layer cap",
+    "geometric transform draft",
+    "preview-only brush and shader controls",
+    "no custom painting on blank layers or external assets",
+    "session-only history and viewport",
+    "official Vite/React 19 and full UI typecheck unverified",
+    "Cargo/GPU, physical input, latency and local acceptance unverified"
+  ]
+}
