@@ -586,3 +586,15 @@ Status: uniform arc-length resampling delivered. 49 / 216 = 22.69% planned build
 - [ ] Provisional 8 CSS px default, spacing range 0.25–256, max 16384 points; no brush deposits, smoothing, coalesced events, document-coordinate mapping, physical hardware, official Vite/React 19 and full UI typecheck, Cargo/GPU, latency or local acceptance.
 
 Acceptance: `npm run test:resampling`, `npm run demo:resampling`; see `ARCHITECTURE_B049.md` and validation report. Next B050: Stabilization & Smoothing.
+
+
+## v0.50.0 — B050 / 216
+
+Status: causal adaptive stabilization delivered. 50 / 216 = 23.15% planned builds delivered; phase 5: 6 / 8 (75%).
+
+- [x] Product-neutral adaptive exponential position filter, validated profile, bounded history, causal replay, duplicate timestamp handling, bypass, exact terminal and cancellation. Original raw trace, pressure, orientation, motion and resampling remain unchanged.
+- [x] Pen Lab diagnostic raw/stabilized path overlay and current/peak offset. Existing workspace layout, CSS, artwork, document and action schemas unchanged.
+- [x] 19 new Node tests; 1038 cumulative passed, 26 Python schema cases, gate:workspace exit 0, strict reference TS, 37-package/80-source boundaries, graph conformance and previous integration regressions. Synthetic jitter RMS 2 -> 0.672258 CSS px (66.39% reduction, 20-sample warmup excluded). Auxiliary Chromium/React 18.2 emulated pen verifies 61 active samples, distinct paths, preserved pressure, exact endpoint, reset and blur cancellation.
+- [ ] Default 24/4 ms time constants and 800 CSS px/s speed reference are provisional; no measured latency, physical Wacom acceptance, coalesced events, filter-to-resampler integration, persistent profiles, actual painting, official Vite/React 19 and full UI typecheck, Cargo/GPU or local acceptance. Terminal snap may introduce a jump. See physical acceptance checklist.
+
+Acceptance: `npm run test:stabilization`, `npm run demo:stabilization`; see `ARCHITECTURE_B050.md`, `PHYSICAL_INPUT_ACCEPTANCE.md` and validation report. Next B051: Pen Lab Live Telemetry.

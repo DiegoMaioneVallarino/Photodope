@@ -1,0 +1,72 @@
+{
+  "build": "B050",
+  "version": "0.50.0",
+  "nodeTests": {
+    "passed": 1038,
+    "failed": 0,
+    "new": 19
+  },
+  "pythonSchemaCases": 26,
+  "gateWorkspaceExit": 0,
+  "referenceTypecheck": true,
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 80
+  },
+  "graphConformance": {
+    "cases": 48,
+    "maxAbsoluteChannelError": 0
+  },
+  "stabilization": {
+    "profile": {
+      "version": 1,
+      "enabled": true,
+      "slowMs": 24,
+      "fastMs": 4,
+      "speedReference": 800
+    },
+    "syntheticSamples": 200,
+    "rawRms": 2,
+    "filteredRms": 0.6722579964424303,
+    "reductionPercent": 66.38710017787848,
+    "warmupExcluded": 20,
+    "streamEqualsReplay": true
+  },
+  "browser": {
+    "browser": "Chromium auxiliary React 18.2",
+    "pen": "CDP emulated",
+    "activeSamples": 61,
+    "peakOffsetCssPx": 2.2750679465132215,
+    "distinctPaths": true,
+    "terminalExact": true,
+    "newGestureReset": true,
+    "blurCancellation": true,
+    "pressurePreserved": true,
+    "pageErrors": []
+  },
+  "unchangedStylesAndArtwork": [
+    "products/photodope/desktop/src/assets/aurora.jpg",
+    "products/photodope/desktop/src/styles/workspace.css",
+    "shared/flowfeel/src/base.css",
+    "shared/flowfeel/src/glass.css",
+    "shared/flowfeel/src/tokens.css"
+  ],
+  "notVerified": [
+    "official Vite/React 19 build",
+    "full UI typecheck",
+    "native Cargo/GPU",
+    "physical Wacom Cintiq 13",
+    "latency",
+    "local acceptance"
+  ],
+  "limitations": [
+    "position only",
+    "CSS pixels",
+    "fixed diagnostic profile in UI",
+    "terminal snap can cause final jump",
+    "raw resampling remains independent",
+    "no actual painting",
+    "no coalesced events",
+    "diagnostic overlay can be subtle over artwork"
+  ]
+}

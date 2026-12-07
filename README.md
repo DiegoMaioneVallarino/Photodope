@@ -1,6 +1,6 @@
-# Photodope v0.49.0 — Stroke Sampling & Resampling
+# Photodope v0.50.0 — Stabilization & Smoothing
 
-B049 / 216 · Physical Input & Pen Lab adds uniform arc-length resampling and live diagnostics; native and local acceptance pending.
+B050 / 216 · Physical Input & Pen Lab adds causal adaptive position stabilization and comparative trace diagnostics; native and local acceptance pending.
 
 ## Update
 
@@ -351,3 +351,7 @@ npm run demo:resampling --silent
 ```
 
 See `docs/ARCHITECTURE_B049.md` and `docs/validation/B049-resampling-report.json`. Next B050: Stabilization & Smoothing.
+
+## B050 — Stabilization
+
+`npm run test:stabilization` and `npm run demo:stabilization` exercise the causal filter. Pen Lab overlays raw and stabilized paths on the existing playground; neither changes the canvas document. See `docs/ARCHITECTURE_B050.md`.
