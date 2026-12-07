@@ -1,6 +1,6 @@
-# Photodope v0.41.0 — Layer Transform & Spatial Manipulation
+# Photodope v0.42.0 — Canvas Document Lifecycle & Persistence
 
-B041 / 216 · Canvas & Workspace · non-destructive layer translation, rotation and uniform scale; native acceptance pending.
+B042 / 216 · Canvas & Workspace · editable local document snapshots and staged replacement; native acceptance pending.
 
 ## Update
 
@@ -262,3 +262,14 @@ npm run headless -- render-exchange fixtures/canvas-transform-v1.json transforme
 ```
 
 See `docs/ARCHITECTURE_B041.md` and `docs/validation/B041-layer-transform-report.json`. The new studio-only affine operator uses premultiplied bilinear sampling and a conservative full-input dependency. Existing reference/extended profiles and identity render keys remain unchanged. No arbitrary pivot, nonuniform scale, GPU execution, touch transform, live pixel preview while dragging or persistent layer documents yet.
+
+## Canvas document lifecycle (B042)
+
+Open the existing project menu (Aurora Flow). Save document requests a local `.canvas.json` download. Open document validates a file and stages it; hold the replacement button for 650 ms to apply, or cancel. New transparent canvas follows the same confirmation. The saved recipe references the versioned built-in source catalog and retains all current layer properties and preview parameters. Reopening resets session history and view; no autosave or arbitrary asset embedding. The initial workspace remains unchanged until a document is opened or created.
+
+```cmd
+npm run test:canvas-document
+npm run demo:canvas-document
+```
+
+Try `fixtures/canvas-document-v1.json`. See `docs/ARCHITECTURE_B042.md` and `docs/validation/B042-canvas-document-report.json`.

@@ -499,3 +499,13 @@ Status: layer transforms delivered. 41 / 216 = 18.98% planned builds delivered; 
 - [ ] Full live pixel preview, arbitrary pivot, content bounds, touch, persistent layer documents, official Vite/React 19 and UI typecheck, Cargo/GPU, physical input, latency and local acceptance pending.
 
 Acceptance: `npm run test:layer-transform`, `npm run demo:layer-transform`; see `ARCHITECTURE_B041.md`.
+
+## v0.42.0 — B042 / 216
+
+Status: editable snapshot lifecycle delivered. 42 / 216 = 19.44% planned builds delivered; phase 4: 6 / 8 (75%).
+
+- [x] Bounded versioned product JSON snapshot, strict validation, preserved allocator, staged open/new with hold confirmation, download, transparent new canvas and fresh history baseline. Existing branding and artwork retained.
+- [x] 21 new tests, 896 cumulative Node tests, 26 Python schema cases, strict reference TS, 36-package/69-source boundaries, headless closure, schema drift, B024/B036/B041 regression demos. Six-layer round trip byte exact. Auxiliary Chromium download, new, invalid file rejection, reopen and undo smoke passed.
+- [ ] Arbitrary editable source assets, paint into blank layers, autosave, dirty tracking, persistent undo/journal, camera, native file APIs, migration, official Vite/React 19, full UI typecheck, Cargo/GPU, physical input and local acceptance pending.
+
+Acceptance: `npm run test:canvas-document`, `npm run demo:canvas-document`; see `ARCHITECTURE_B042.md`.

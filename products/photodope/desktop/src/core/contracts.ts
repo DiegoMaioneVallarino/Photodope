@@ -6,3 +6,5 @@ export interface Layer { id: string; name: string; kind: string; visible: boolea
 export interface PreviewDocument { layers: Layer[]; selected: string; size: number; flow: number; blend: string; shader: boolean; pressure: number; tilt: number; turbulence: number; detail: number }
 
 export const MAX_LAYERS=20;
+
+export const LAYER_ALLOCATOR_LIMIT=1_000_000_000_000_000;

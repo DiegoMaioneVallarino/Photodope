@@ -1,0 +1,48 @@
+{
+  "build": "B042",
+  "status": "pass",
+  "snapshotBytes": 1411,
+  "layers": 6,
+  "pixels": 61440,
+  "rgba32fBytes": 983040,
+  "sha256": "2edf6e3c5723c3b9076f2f985b2e0b687287fbf16d0e04d0128381416a72d619",
+  "restoredByteExact": true,
+  "canonicalRoundTrip": true,
+  "transparentNew": true,
+  "restoredHistory": 0,
+  "nextLayer": 3,
+  "tests": {
+    "node": 896,
+    "new": 21,
+    "python": 26,
+    "strictReferenceTypescript": true,
+    "boundaries": {
+      "packages": 36,
+      "files": 69
+    },
+    "headlessClosure": true,
+    "schemaDrift": true,
+    "conformanceCases": 48,
+    "conformanceMaxError": 0,
+    "crossProductRegression": true,
+    "layerTransformRegression": true
+  },
+  "browser": {
+    "auxiliaryChromium": true,
+    "react": "18.2.0",
+    "download": true,
+    "shortPressSafe": true,
+    "cancelSafe": true,
+    "newTransparent": true,
+    "invalidRejected": true,
+    "reopenPixelExact": true,
+    "newHistory": true,
+    "pageErrors": []
+  },
+  "limitations": [
+    "built-in source catalog only",
+    "no autosave or saved undo history",
+    "no arbitrary assets",
+    "official Vite/React 19 and native GPU/Cargo unverified"
+  ]
+}

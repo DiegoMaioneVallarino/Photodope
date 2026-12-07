@@ -1,7 +1,7 @@
 {
   "name": "graphics-platform",
   "private": true,
-  "version": "0.41.0",
+  "version": "0.42.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "test:boundaries": "node --test tests/boundaries.test.mjs",
     "check:native": "node scripts/check-native.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame && npm run test:frame-cache && npm run test:operator-library && npm run test:component-runtime && npm run test:component-instances && npm run test:paint-host && npm run test:motion-host && npm run test:cross-product && npm run test:canvas-surface && npm run test:viewport && npm run test:layers && npm run test:layer-stack && npm run test:layer-transform",
+    "test": "npm run test:boundaries && npm run test:actions && npm run check:boundaries && npm run test:contracts && npm run schema:check && npm run test:operations && npm run test:transactions && npm run test:temporal && npm run test:parameters && npm run test:graph-document && npm run test:components && npm run test:recovery && npm run test:headless && npm run check:headless && npm run test:graph-ir && npm run test:ports && npm run test:operators && npm run test:dependencies && npm run test:incremental && npm run test:spatial && npm run test:frame-domain && npm run test:cpu && npm run test:spatial-cache && npm run test:temporal-cache && npm run test:scheduler && npm run test:conformance && npm run test:gpu-device && npm run test:gpu-surface && npm run test:gpu-resources && npm run test:gpu-tile && npm run test:full-frame && npm run test:frame-cache && npm run test:operator-library && npm run test:component-runtime && npm run test:component-instances && npm run test:paint-host && npm run test:motion-host && npm run test:cross-product && npm run test:canvas-surface && npm run test:viewport && npm run test:layers && npm run test:layer-stack && npm run test:layer-transform && npm run test:canvas-document",
     "test:actions": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/actions.test.mjs",
     "schema:generate": "node --experimental-strip-types scripts/generate-contracts.mjs",
     "schema:check": "node --experimental-strip-types scripts/generate-contracts.mjs --check",
@@ -83,13 +83,15 @@
     "test:layer-stack": "node --experimental-strip-types --test tests/layer-stack.test.mjs",
     "demo:layer-stack": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/layer-stack-demo.mjs",
     "test:layer-transform": "node --experimental-strip-types --test tests/layer-transform.test.mjs",
-    "demo:layer-transform": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/layer-transform-demo.mjs"
+    "demo:layer-transform": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/layer-transform-demo.mjs",
+    "test:canvas-document": "node --experimental-strip-types --test tests/canvas-document.test.mjs",
+    "demo:canvas-document": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/canvas-document-demo.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@photodope/desktop": "0.41.0",
-    "@graphics/motion-host": "0.41.0"
+    "@photodope/desktop": "0.42.0",
+    "@graphics/motion-host": "0.42.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

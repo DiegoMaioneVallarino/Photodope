@@ -1,7 +1,7 @@
 import { ActionRegistry, objectSchema } from '@graphics/action-registry';
 import type { Descriptor, Invocation, Payload, PayloadSchema, Source } from '@graphics/action-registry';
 import type { Workspace, Tool, Layer } from './contracts.ts';
-import {MAX_LAYERS} from './contracts.ts';
+import {MAX_LAYERS,LAYER_ALLOCATOR_LIMIT} from './contracts.ts';
 import { patch, operationEngine } from './preview-state.ts';
 import type { State } from './preview-state.ts';
 import {validateTransform,IDENTITY_TRANSFORM} from './layer-transform.ts';
@@ -26,7 +26,7 @@ for(const key of numeric) register(`preview.parameter.${key}.set`,`Set ${key}`,'
 register('preview.parameter.blend.set','Set blend','document',objectSchema({value:{type:'string',enum:['Add','Normal','Multiply','Screen']}}),(s,p)=>patch(s,{blend:p.value as string}));
 register('preview.parameter.shader.set','Set shader enabled','document',objectSchema({value:{type:'boolean'}}),(s,p)=>patch(s,{shader:p.value as boolean}));
 const layerInput=objectSchema({id:{type:'string',minLength:1,maxLength:128}});
-register('preview.layer.add','Add preview layer','document',empty,s=>{if(s.doc.layers.length>=MAX_LAYERS)return s;const id=`layer-${s.nextLayer}`;return {...patch(s,{layers:[{id,name:'New Layer',kind:'UI preview',visible:true,hue:0},...s.doc.layers],selected:id}),nextLayer:s.nextLayer+1};});
+register('preview.layer.add','Add preview layer','document',empty,s=>{if(s.doc.layers.length>=MAX_LAYERS||s.nextLayer>=LAYER_ALLOCATOR_LIMIT)return s;const id=`layer-${s.nextLayer}`;return {...patch(s,{layers:[{id,name:'New Layer',kind:'UI preview',visible:true,hue:0},...s.doc.layers],selected:id}),nextLayer:s.nextLayer+1};});
 register('preview.layer.visibility.toggle','Toggle layer visibility','document',layerInput,(s,p)=>s.doc.layers.some(l=>l.id===p.id)?patch(s,{layers:s.doc.layers.map(l=>l.id===p.id?{...l,visible:!l.visible}:l)}):s);
 register('preview.layer.select','Select layer','document',layerInput,(s,p)=>s.doc.layers.some(l=>l.id===p.id)?patch(s,{selected:p.id as string}):s);
 // All mutations use the same reversible semantic action registry, including API callers.
@@ -37,7 +37,7 @@ register('preview.layer.move','Move layer','document',objectSchema({id:{type:'st
 });
 register('preview.layer.duplicate','Duplicate layer','document',layerInput,(s,p)=>{
   const index=s.doc.layers.findIndex(l=>l.id===p.id),original=s.doc.layers[index];
-  if(!original||original.id==='base'||s.doc.layers.length>=MAX_LAYERS)return s;
+  if(!original||original.id==='base'||s.doc.layers.length>=MAX_LAYERS||s.nextLayer>=LAYER_ALLOCATOR_LIMIT)return s;
   const id=`layer-${s.nextLayer}`,source=original.source??(['ribbon','swirl','strokes'].includes(original.id)?original.id as Layer['source']:undefined);
   const copy:Layer={...original,id,name:original.name.slice(0,72)+' Copy',...(source?{source}:{})};
   const layers=[...s.doc.layers];layers.splice(index,0,copy);return {...patch(s,{layers,selected:id}),nextLayer:s.nextLayer+1};
