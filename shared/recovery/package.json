@@ -1,12 +1,12 @@
 {
   "name": "@graphics/recovery",
-  "version": "0.55.0",
+  "version": "0.56.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/graph-document": "0.55.0"
+    "@graphics/graph-document": "0.56.0"
   }
 }

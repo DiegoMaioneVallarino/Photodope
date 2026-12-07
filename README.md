@@ -1,6 +1,6 @@
-# Photodope v0.55.0 — Brush Tip Rasterization
+# Photodope v0.56.0 — Parametric Stroke Graph
 
-B055 / 216 · Parametric Painting: deterministic elliptical tip rasterization in the shared CPU graph. Existing CPU paint host unchanged; physical Wacom, native and local acceptance pending.
+B056 / 216 · Parametric Painting: completed physical gestures lower to editable, deterministic CPU tip graphs; original gesture and brush settings preserved. Existing CPU paint host unchanged; physical Wacom, native and local acceptance pending.
 
 ## Update
 
@@ -374,3 +374,7 @@ Declarative brush evaluator: `npm run test:brush`. See `docs/ARCHITECTURE_B053.m
 
 ## B055 — Brush Tip Rasterization
 `npm run test:brush-tip` and `npm run demo:brush-tip` validate elliptical tip coverage, hardness, rotation, premultiplied compositing, region consistency and cache reuse. Render the hand-authored example with `npm run headless -- render-exchange fixtures/brush-tip-exchange-v1.json new-brush-tips.png`. The studio profile has ten operators; reference and extended profiles are unchanged. No automatic physical-deposit lowering or UI changes yet. See `docs/ARCHITECTURE_B055.md`.
+
+## B056 — Parametric stroke graph
+
+`npm run test:parametric-stroke` and `npm run demo:parametric-stroke` exercise source-preserving lowering and rebrushing. Render `fixtures/parametric-stroke-original-v1.json` or `fixtures/parametric-stroke-edited-v1.json` with `npm run headless -- render-exchange <exchange.json> <new-output.png>`. See `docs/ARCHITECTURE_B056.md` for limits and scope.

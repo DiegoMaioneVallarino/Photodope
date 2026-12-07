@@ -344,3 +344,5 @@ export class SharedRenderSession extends OperatorPackageSession {
     return Object.freeze({response,pixels:result.root,rgba:toSrgb8(result.root,result.region)});
   }
 }
+
+export {compileParametricStroke,STROKE_GRAPH_LIMITS,STROKE_SOURCE_KEY} from "./parametric-stroke.ts";

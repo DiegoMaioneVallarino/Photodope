@@ -1,0 +1,55 @@
+{
+  "build": "B056",
+  "synthetic": true,
+  "rawSamples": 5,
+  "deposits": 41,
+  "nodes": 42,
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 192
+  },
+  "bytes": 983040,
+  "originalHash": "626b03fed2904af8a915ba32ce92f0ec92fcfc5b625856d3527a26aa9333e9ec",
+  "editedHash": "42c4016c22440ba7b4305a09739b88bd7b0459ab99950e4d8e05a83032d85a45",
+  "exactSourceReplay": true,
+  "rawGesturePreserved": true,
+  "cold": {
+    "evaluated": 42,
+    "reused": 0,
+    "retainedBytes": 41287680,
+    "estimatedKeyBytes": 162378
+  },
+  "warm": {
+    "evaluated": 0,
+    "reused": 42,
+    "retainedBytes": 41287680,
+    "estimatedKeyBytes": 162378
+  },
+  "edited": {
+    "evaluated": 41,
+    "reused": 1,
+    "retainedBytes": 41287680,
+    "estimatedKeyBytes": 161250
+  },
+  "nodeTests": 1146,
+  "newTests": 15,
+  "failed": 0,
+  "pythonSchemaCases": 26,
+  "referenceTypecheck": true,
+  "boundaries": true,
+  "headlessClosure": true,
+  "schemaCheck": true,
+  "integrationDemos": [
+    "demo:recovery OK",
+    "conformance:graph OK",
+    "demo:cross-product OK",
+    "demo:workspace-integration OK",
+    "demo:input-pipeline OK",
+    "demo:deposition OK",
+    "demo:brush-tip OK",
+    "demo:parametric-stroke OK"
+  ],
+  "nativeGpuViteHardware": "pending"
+}

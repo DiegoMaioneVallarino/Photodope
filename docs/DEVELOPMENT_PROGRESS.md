@@ -646,3 +646,13 @@ Status: reference brush-tip rasterization delivered. 55 / 216 = 25.46%; phase 6:
 - [ ] No automatic B054 deposit-to-graph lowering, no adaptive spacing, physical pigment mixing, live brush UI, GPU or native execution. Fixed 4x4 grid can miss subpixel tips. Full Vite/React 19 and physical Wacom acceptance pending.
 
 Acceptance: `npm run test:brush-tip`, `npm run demo:brush-tip`, `npm run gate:brush`; see `ARCHITECTURE_B055.md`. Next proposed B056: parametric stroke graph lowering.
+
+## v0.56.0 — B056 / 216
+
+Status: parametric stroke graph reference implementation delivered. 56 / 216 = 25.93%; phase 6: 4 / 12 (33.33%).
+
+- [x] Completed physical trace + brush + pipeline settings + style lower to a canonical graph with one CPU elliptical tip per regular deposit; source preserved in namespaced extension, exact recompile, editable mappings, stable node IDs, transparent/opaque background and document clipping.
+- [x] 15 new tests; 1146 cumulative Node cases passed, 26 Python schema cases, strict reference TS, 37-package/88-source boundary and headless/schema checks. Synthetic 5 raw samples -> 41 deposits -> 42 nodes, 983040 bytes, warm reuse 42/42, edited render differs while raw gesture is identical. Regional crop and source reconstruction exact.
+- [ ] Provisional 48 deposits / 65536 pixels, CSS-local 1:1 mapping, fixed spacing, no terminal deposit, source-over only. No interactive paint-host integration, adaptive spacing, multi-stroke document, physical pigment model, native GPU, official Vite/React 19 or Wacom acceptance. Existing UI unchanged.
+
+Acceptance: `npm run test:parametric-stroke`, `npm run demo:parametric-stroke`, `npm run gate:brush`; see `ARCHITECTURE_B056.md`. Next proposed B057: stroke accumulation and flow, separating deposit alpha from stroke-wide opacity.

@@ -1,12 +1,12 @@
 {
   "name": "@graphics/temporal",
-  "version": "0.55.0",
+  "version": "0.56.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/kernel-time": "0.55.0"
+    "@graphics/kernel-time": "0.56.0"
   }
 }

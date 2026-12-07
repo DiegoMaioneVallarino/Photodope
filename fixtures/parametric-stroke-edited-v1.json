@@ -1,0 +1,3328 @@
+{
+  "version": 1,
+  "id": "stroke-edited",
+  "method": "render",
+  "params": {
+    "graph": {
+      "edges": [
+        {
+          "from": {
+            "node": "paper",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-0",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-0",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-1",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-1",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-2",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-2",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-3",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-3",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-4",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-4",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-5",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-5",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-6",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-6",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-7",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-7",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-8",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-8",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-9",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-9",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-10",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-10",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-11",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-11",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-12",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-12",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-13",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-13",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-14",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-14",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-15",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-15",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-16",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-16",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-17",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-17",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-18",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-18",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-19",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-19",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-20",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-20",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-21",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-21",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-22",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-22",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-23",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-23",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-24",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-24",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-25",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-25",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-26",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-26",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-27",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-27",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-28",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-28",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-29",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-29",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-30",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-30",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-31",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-31",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-32",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-32",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-33",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-33",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-34",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-34",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-35",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-35",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-36",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-36",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-37",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-37",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-38",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-38",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-39",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "tip-39",
+            "port": "image"
+          },
+          "to": {
+            "node": "tip-40",
+            "port": "background"
+          }
+        }
+      ],
+      "extensions": {
+        "graphics.parametric-stroke": {
+          "brush": {
+            "angle": -35,
+            "aspect": 3,
+            "opacity": {
+              "fallback": 0.7,
+              "gamma": 1,
+              "input": [
+                0,
+                10000
+              ],
+              "output": [
+                0.9,
+                0.25
+              ],
+              "signal": "speed"
+            },
+            "size": {
+              "fallback": 6,
+              "gamma": 0.6,
+              "input": [
+                0,
+                1
+              ],
+              "output": [
+                3,
+                32
+              ],
+              "signal": "pressure"
+            },
+            "version": 1
+          },
+          "format": "graphics.parametric-stroke",
+          "id": "parametric-stroke-demo",
+          "region": {
+            "height": 192,
+            "width": 320,
+            "x": 0,
+            "y": 0
+          },
+          "settings": {
+            "pressure": {
+              "gamma": 1.5,
+              "high": 0.9,
+              "low": 0.1,
+              "version": 1
+            },
+            "spacing": 8,
+            "stabilization": {
+              "enabled": true,
+              "fastMs": 4,
+              "slowMs": 24,
+              "speedReference": 800,
+              "version": 1
+            },
+            "version": 1
+          },
+          "style": {
+            "background": [
+              0.025,
+              0.032,
+              0.05,
+              1
+            ],
+            "color": [
+              0.12,
+              0.45,
+              0.95,
+              0.9
+            ],
+            "hardness": 0.65
+          },
+          "trace": {
+            "reason": null,
+            "samples": [
+              {
+                "buttons": 1,
+                "device": "pen",
+                "elapsedMs": 0,
+                "height": 1,
+                "phase": "begin",
+                "pointerId": 7,
+                "pressure": 0.1,
+                "pressureSource": "browser-reported",
+                "sequence": 0,
+                "tangentialPressure": 0,
+                "tiltX": 10,
+                "tiltY": -15,
+                "twist": 25,
+                "u": 0.0625,
+                "v": 0.2604166666666667,
+                "version": 1,
+                "width": 1,
+                "x": 20,
+                "y": 50
+              },
+              {
+                "buttons": 1,
+                "device": "pen",
+                "elapsedMs": 8,
+                "height": 1,
+                "phase": "move",
+                "pointerId": 7,
+                "pressure": 0.6,
+                "pressureSource": "browser-reported",
+                "sequence": 1,
+                "tangentialPressure": 0,
+                "tiltX": 25,
+                "tiltY": -20,
+                "twist": 30,
+                "u": 0.1875,
+                "v": 0.3645833333333333,
+                "version": 1,
+                "width": 1,
+                "x": 60,
+                "y": 70
+              },
+              {
+                "buttons": 1,
+                "device": "pen",
+                "elapsedMs": 16,
+                "height": 1,
+                "phase": "move",
+                "pointerId": 7,
+                "pressure": 0.9,
+                "pressureSource": "browser-reported",
+                "sequence": 2,
+                "tangentialPressure": 0,
+                "tiltX": 35,
+                "tiltY": -25,
+                "twist": 35,
+                "u": 0.375,
+                "v": 0.46875,
+                "version": 1,
+                "width": 1,
+                "x": 120,
+                "y": 90
+              },
+              {
+                "buttons": 1,
+                "device": "pen",
+                "elapsedMs": 24,
+                "height": 1,
+                "phase": "move",
+                "pointerId": 7,
+                "pressure": 0.3,
+                "pressureSource": "browser-reported",
+                "sequence": 3,
+                "tangentialPressure": 0,
+                "tiltX": 15,
+                "tiltY": -10,
+                "twist": 40,
+                "u": 1.03125,
+                "v": 0.5208333333333334,
+                "version": 1,
+                "width": 1,
+                "x": 330,
+                "y": 100
+              },
+              {
+                "buttons": 0,
+                "device": "pen",
+                "elapsedMs": 32,
+                "height": 1,
+                "phase": "end",
+                "pointerId": 7,
+                "pressure": 0,
+                "pressureSource": "browser-reported",
+                "sequence": 4,
+                "tangentialPressure": 0,
+                "tiltX": 15,
+                "tiltY": -10,
+                "twist": 45,
+                "u": 1.0625,
+                "v": 0.5208333333333334,
+                "version": 1,
+                "width": 1,
+                "x": 340,
+                "y": 100
+              }
+            ],
+            "state": "ended",
+            "surface": {
+              "height": 192,
+              "left": 100,
+              "top": 50,
+              "width": 320
+            },
+            "version": 1
+          },
+          "version": 1
+        }
+      },
+      "format": "graphics.graph",
+      "id": "parametric-stroke-demo",
+      "metadata": {},
+      "nodes": [
+        {
+          "id": "paper",
+          "operator": "cpu.solid",
+          "parameters": {
+            "color": "paper-color"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-0",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-0-angle",
+            "color": "tip-0-color",
+            "geometry": "tip-0-geometry",
+            "hardness": "tip-0-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-1",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-1-angle",
+            "color": "tip-1-color",
+            "geometry": "tip-1-geometry",
+            "hardness": "tip-1-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-2",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-2-angle",
+            "color": "tip-2-color",
+            "geometry": "tip-2-geometry",
+            "hardness": "tip-2-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-3",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-3-angle",
+            "color": "tip-3-color",
+            "geometry": "tip-3-geometry",
+            "hardness": "tip-3-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-4",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-4-angle",
+            "color": "tip-4-color",
+            "geometry": "tip-4-geometry",
+            "hardness": "tip-4-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-5",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-5-angle",
+            "color": "tip-5-color",
+            "geometry": "tip-5-geometry",
+            "hardness": "tip-5-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-6",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-6-angle",
+            "color": "tip-6-color",
+            "geometry": "tip-6-geometry",
+            "hardness": "tip-6-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-7",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-7-angle",
+            "color": "tip-7-color",
+            "geometry": "tip-7-geometry",
+            "hardness": "tip-7-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-8",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-8-angle",
+            "color": "tip-8-color",
+            "geometry": "tip-8-geometry",
+            "hardness": "tip-8-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-9",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-9-angle",
+            "color": "tip-9-color",
+            "geometry": "tip-9-geometry",
+            "hardness": "tip-9-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-10",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-10-angle",
+            "color": "tip-10-color",
+            "geometry": "tip-10-geometry",
+            "hardness": "tip-10-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-11",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-11-angle",
+            "color": "tip-11-color",
+            "geometry": "tip-11-geometry",
+            "hardness": "tip-11-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-12",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-12-angle",
+            "color": "tip-12-color",
+            "geometry": "tip-12-geometry",
+            "hardness": "tip-12-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-13",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-13-angle",
+            "color": "tip-13-color",
+            "geometry": "tip-13-geometry",
+            "hardness": "tip-13-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-14",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-14-angle",
+            "color": "tip-14-color",
+            "geometry": "tip-14-geometry",
+            "hardness": "tip-14-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-15",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-15-angle",
+            "color": "tip-15-color",
+            "geometry": "tip-15-geometry",
+            "hardness": "tip-15-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-16",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-16-angle",
+            "color": "tip-16-color",
+            "geometry": "tip-16-geometry",
+            "hardness": "tip-16-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-17",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-17-angle",
+            "color": "tip-17-color",
+            "geometry": "tip-17-geometry",
+            "hardness": "tip-17-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-18",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-18-angle",
+            "color": "tip-18-color",
+            "geometry": "tip-18-geometry",
+            "hardness": "tip-18-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-19",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-19-angle",
+            "color": "tip-19-color",
+            "geometry": "tip-19-geometry",
+            "hardness": "tip-19-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-20",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-20-angle",
+            "color": "tip-20-color",
+            "geometry": "tip-20-geometry",
+            "hardness": "tip-20-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-21",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-21-angle",
+            "color": "tip-21-color",
+            "geometry": "tip-21-geometry",
+            "hardness": "tip-21-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-22",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-22-angle",
+            "color": "tip-22-color",
+            "geometry": "tip-22-geometry",
+            "hardness": "tip-22-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-23",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-23-angle",
+            "color": "tip-23-color",
+            "geometry": "tip-23-geometry",
+            "hardness": "tip-23-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-24",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-24-angle",
+            "color": "tip-24-color",
+            "geometry": "tip-24-geometry",
+            "hardness": "tip-24-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-25",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-25-angle",
+            "color": "tip-25-color",
+            "geometry": "tip-25-geometry",
+            "hardness": "tip-25-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-26",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-26-angle",
+            "color": "tip-26-color",
+            "geometry": "tip-26-geometry",
+            "hardness": "tip-26-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-27",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-27-angle",
+            "color": "tip-27-color",
+            "geometry": "tip-27-geometry",
+            "hardness": "tip-27-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-28",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-28-angle",
+            "color": "tip-28-color",
+            "geometry": "tip-28-geometry",
+            "hardness": "tip-28-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-29",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-29-angle",
+            "color": "tip-29-color",
+            "geometry": "tip-29-geometry",
+            "hardness": "tip-29-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-30",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-30-angle",
+            "color": "tip-30-color",
+            "geometry": "tip-30-geometry",
+            "hardness": "tip-30-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-31",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-31-angle",
+            "color": "tip-31-color",
+            "geometry": "tip-31-geometry",
+            "hardness": "tip-31-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-32",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-32-angle",
+            "color": "tip-32-color",
+            "geometry": "tip-32-geometry",
+            "hardness": "tip-32-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-33",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-33-angle",
+            "color": "tip-33-color",
+            "geometry": "tip-33-geometry",
+            "hardness": "tip-33-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-34",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-34-angle",
+            "color": "tip-34-color",
+            "geometry": "tip-34-geometry",
+            "hardness": "tip-34-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-35",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-35-angle",
+            "color": "tip-35-color",
+            "geometry": "tip-35-geometry",
+            "hardness": "tip-35-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-36",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-36-angle",
+            "color": "tip-36-color",
+            "geometry": "tip-36-geometry",
+            "hardness": "tip-36-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-37",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-37-angle",
+            "color": "tip-37-color",
+            "geometry": "tip-37-geometry",
+            "hardness": "tip-37-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-38",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-38-angle",
+            "color": "tip-38-color",
+            "geometry": "tip-38-geometry",
+            "hardness": "tip-38-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-39",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-39-angle",
+            "color": "tip-39-color",
+            "geometry": "tip-39-geometry",
+            "hardness": "tip-39-hardness"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "tip-40",
+          "operator": "stroke.tip",
+          "parameters": {
+            "angle": "tip-40-angle",
+            "color": "tip-40-color",
+            "geometry": "tip-40-geometry",
+            "hardness": "tip-40-hardness"
+          },
+          "resources": {},
+          "version": 1
+        }
+      ],
+      "outputs": {
+        "main": {
+          "node": "tip-40",
+          "port": "image"
+        }
+      },
+      "parameters": [
+        {
+          "id": "paper-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.025,
+              0.032,
+              0.05,
+              1
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-0-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              20,
+              50,
+              5.196152422706632,
+              1.7320508075688774
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-0-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-0-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-0-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.63
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-1-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              27.155417527999326,
+              53.57770876399967,
+              13.165177018135847,
+              4.388392339378616
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-1-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-1-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-1-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.48297505829065573
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-2-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              34.31083505599865,
+              57.155417527999326,
+              20.066878138514067,
+              6.6889593795046896
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-2-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-2-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-2-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.48297505829065573
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-3-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              41.466252583997985,
+              60.73312629199899,
+              26.615897431568374,
+              8.871965810522793
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-3-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-3-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-3-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.48297505829065573
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-4-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              48.621670111997304,
+              64.31083505599865,
+              32.945907824592915,
+              10.981969274864307
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-4-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-4-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-4-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.48297505829065573
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-5-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              55.84400404355245,
+              67.72977609326077,
+              38.495048059874804,
+              12.831682686624935
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-5-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-5-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-5-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-6-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              63.40161831358732,
+              70.35322164165038,
+              40.85697127216045,
+              13.618990424053486
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-6-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-6-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-6-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-7-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              70.9592325836222,
+              72.97666719003999,
+              43.20162493801952,
+              14.400541646006507
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-7-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-7-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-7-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-8-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              78.51684685365707,
+              75.6001127384296,
+              45.53030433102045,
+              15.176768110340152
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-8-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-8-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-8-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-9-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              86.07446112369195,
+              78.22355828681921,
+              47.844130983644995,
+              15.948043661215001
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-9-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-9-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-9-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-10-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              93.63207539372681,
+              80.84700383520882,
+              50.14408504244856,
+              16.714695014149523
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-10-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-10-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-10-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-11-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              101.18968966376168,
+              83.47044938359844,
+              52.43103010194893,
+              17.477010033982978
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-11-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-11-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-11-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-12-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              108.74730393379656,
+              86.09389493198805,
+              54.7057325763167,
+              18.23524419210557
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-12-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-12-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-12-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.34751689220037446
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-13-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              116.59710801898373,
+              87.2525246426007,
+              54.4481190326808,
+              18.1493730108936
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-13-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-13-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-13-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-14-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              124.58287334859,
+              87.72954885630342,
+              53.01184305946677,
+              17.670614353155592
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-14-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-14-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-14-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-15-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              132.56863867819624,
+              88.20657307000613,
+              51.57075656787312,
+              17.19025218929104
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-15-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-15-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-15-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-16-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              140.5544040078025,
+              88.68359728370885,
+              50.12467615080126,
+              16.70822538360042
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-16-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-16-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-16-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-17-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              148.54016933740877,
+              89.16062149741155,
+              48.67340456945525,
+              16.22446818981842
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-17-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-17-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-17-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-18-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              156.525934667015,
+              89.63764571111427,
+              47.21672915578639,
+              15.738909718595465
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-18-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-18-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-18-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-19-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              164.51169999662127,
+              90.114669924817,
+              45.754419961394724,
+              15.251473320464909
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-19-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-19-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-19-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-20-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              172.49746532622754,
+              90.5916941385197,
+              44.2862276008054,
+              14.762075866935133
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-20-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-20-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-20-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-21-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              180.48323065583378,
+              91.06871835222242,
+              42.811880723700334,
+              14.270626907900112
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-21-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-21-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-21-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-22-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              188.46899598544002,
+              91.54574256592512,
+              41.331083033197814,
+              13.777027677732606
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-22-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-22-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-22-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-23-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              196.4547613150463,
+              92.02276677962784,
+              39.843509744092586,
+              13.28116991469753
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-23-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-23-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-23-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-24-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              204.44052664465255,
+              92.49979099333055,
+              38.34880334387928,
+              12.782934447959763
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-24-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-24-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-24-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-25-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              212.4262919742588,
+              92.97681520703327,
+              36.84656847714967,
+              12.282189492383225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-25-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-25-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-25-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-26-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              220.41205730386505,
+              93.45383942073599,
+              35.33636571577498,
+              11.778788571924995
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-26-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-26-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-26-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-27-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              228.39782263347132,
+              93.9308636344387,
+              33.81770389590336,
+              11.272567965301121
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-27-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-27-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-27-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-28-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              236.38358796307756,
+              94.40788784814141,
+              32.290030587025306,
+              10.763343529008438
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-28-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-28-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-28-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-29-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              244.36935329268383,
+              94.88491206184412,
+              30.752720090542887,
+              10.25090669684763
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-29-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-29-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-29-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-30-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              252.3551186222901,
+              95.36193627554684,
+              29.205058116911385,
+              9.735019372303796
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-30-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-30-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-30-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-31-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              260.34088395189633,
+              95.83896048924956,
+              27.64622191415883,
+              9.21540730471961
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-31-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-31-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-31-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-32-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              268.32664928150257,
+              96.31598470295226,
+              26.075254035340468,
+              8.69175134511349
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-32-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-32-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-32-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-33-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              276.31241461110886,
+              96.79300891665498,
+              24.49102699442905,
+              8.163675664809684
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-33-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-33-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-33-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-34-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              284.2981799407151,
+              97.27003313035769,
+              22.892194503764248,
+              7.6307315012547505
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-34-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-34-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-34-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-35-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              292.2839452703214,
+              97.74705734406041,
+              21.277122298094415,
+              7.092374099364806
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-35-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-35-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-35-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-36-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              300.26971059992763,
+              98.22408155776313,
+              19.643786682375325,
+              6.547928894125109
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-36-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-36-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-36-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.225
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-37-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              308.2616577766791,
+              98.58266293983829,
+              15.682212486303213,
+              5.227404162101071
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-37-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-37-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-37-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.736875
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-38-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              316.25369272079945,
+              98.93956271843119,
+              11.50631213218915,
+              3.8354373773963837
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-38-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-38-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-38-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.736875
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-39-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              324.24572766491974,
+              99.29646249702411,
+              6.954377050841173,
+              2.3181256836137245
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-39-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-39-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-39-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.736875
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-40-geometry",
+          "source": {
+            "kind": "constant",
+            "value": [
+              332.2377626090401,
+              99.65336227561701,
+              5.196152422706632,
+              1.7320508075688774
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "tip-40-angle",
+          "source": {
+            "kind": "constant",
+            "value": -35
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-40-hardness",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "id": "tip-40-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.12,
+              0.45,
+              0.95,
+              0.736875
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        }
+      ],
+      "resources": [],
+      "spatial": {
+        "height": 192,
+        "unit": "pixel",
+        "width": 320,
+        "x": 0,
+        "y": 0
+      },
+      "temporal": {
+        "clock": {
+          "id": "parametric-stroke-demo",
+          "kind": "document"
+        },
+        "end": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "start": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "version": 1
+    },
+    "request": {
+      "node": "tip-40",
+      "port": "image",
+      "request": {
+        "region": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 192
+        },
+        "time": {
+          "clock": {
+            "kind": "document",
+            "id": "parametric-stroke-demo"
+          },
+          "seconds": {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        },
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "quality": "final",
+        "workingColor": "linear-srgb"
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@ const read = file => JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const manifest = read('package.json');
 const packages = new Map(manifest.workspaces.map(dir => [read(`${dir}/package.json`).name,{dir,manifest:read(`${dir}/package.json`)}]));
 const rel = p => path.relative(root,p).split(path.sep).join('/');
-const shared = /^shared\/(action-registry|operation-engine|temporal|parameters|graph-document|component-contracts|component-runtime|recovery)\/src\//;
+const shared = /^shared\/(action-registry|operation-engine|temporal|parameters|graph-document|component-contracts|component-runtime|recovery|physical-input)\/src\//;
 function closure(entry, cli) {
   const visited = new Set();
   function visit(file) {
@@ -20,9 +20,11 @@ function closure(entry, cli) {
     function follow(spec) {
       if (spec.startsWith('node:') && isBuiltin(spec) && ['scripts/headless.mjs','scripts/disk-frame-cache.mjs'].includes(file) && cli) return;
       if (spec.startsWith('.')) return visit(rel(path.resolve(root,path.dirname(file),spec)));
-      const pkg = packages.get(spec);
-      if (!pkg || typeof pkg.manifest.exports?.['.'] !== 'string') throw new Error(`Headless external or non-public dependency: ${file} -> ${spec}`);
-      visit(rel(path.resolve(root,pkg.dir,pkg.manifest.exports['.'])));
+      const name=spec.startsWith('@')?spec.split('/').slice(0,2).join('/'):spec.split('/')[0];
+      const key=spec===name?'.':'.'+spec.slice(name.length);
+      const pkg = packages.get(name);
+      if (!pkg || typeof pkg.manifest.exports?.[key] !== 'string') throw new Error(`Headless external or non-public dependency: ${file} -> ${spec}`);
+      visit(rel(path.resolve(root,pkg.dir,pkg.manifest.exports[key])));
     }
     const literal = n => n && (ts.isStringLiteral(n)||ts.isNoSubstitutionTemplateLiteral(n));
     function walk(n) {
