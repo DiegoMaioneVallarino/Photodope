@@ -664,3 +664,13 @@ Acceptance: `npm run test:parametric-stroke`, `npm run demo:parametric-stroke`, 
 - No UI changes; physical pigment mixing, GPU, Vite and Wacom acceptance pending.
 
 Acceptance: `npm run test:brush-flow`, `npm run test:parametric-stroke`, `npm run test:cross-product`. Next proposed B058: deterministic brush scatter.
+
+## v0.58.0 — B058 / 216
+
+Status: deterministic brush scatter reference implementation delivered. 58 / 216 = 26.85%; phase 6: 6 / 12 (50%).
+
+- [x] Optional strict versioned scatter profile; stateless uint32 seed/index/channel mixer, disk displacement, independent size/angle/opacity variation, bounded radius and preserved aspect, unchanged gesture lineage and terminal. Source-preserving lowering through existing tip and flow operators; legacy source compatibility.
+- [x] Full `npm run gate:brush` exit 0: 1182 Node tests (25 new), 26 Python schema cases, reference TypeScript, boundaries/headless/schema checks and nine integration demos. B056 original and edited CPU pixel hashes match historical reports. Synthetic 5 samples -> 41 deposits -> 44 nodes; exact source replay, 44/44 warm reuse, distinct pixel hashes for different seeds. All previous files retained, existing UI assets unchanged.
+- [ ] Fixed one-deposit-per-point lattice and 48-deposit/65536-pixel reference limits. Seed explicit; spacing edits may reassign indexed draws. Opacity variation attenuates only. Cross-runtime bitwise equivalence, interactive brush UI, physical pigment model, native GPU, Vite/React 19 and Wacom acceptance pending.
+
+Acceptance: `npm run test:scatter`, `npm run demo:scatter`, `npm run gate:brush`; see `ARCHITECTURE_B058.md`. Next proposed B059: textured brush tips and procedural masks.

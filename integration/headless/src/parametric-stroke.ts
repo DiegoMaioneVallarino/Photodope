@@ -13,7 +13,9 @@ function num(v:unknown,lo:number,hi:number):number{if(typeof v!=='number'||!Numb
 function integer(v:unknown,lo:number,hi:number):number{const n=num(v,lo,hi);if(!Number.isSafeInteger(n))throw new RangeError('Expected integer');return n;}
 function rgba(v:unknown){if(!Array.isArray(v)||v.length!==4)throw new RangeError('Expected RGBA');return Object.freeze(v.map(n=>num(n,0,1)));}
 export function compileParametricStroke(raw:unknown){
-  const s=object(snapshotJson(raw),['format','version','id','trace','brush','settings','style','region']);
+  const snapshot=snapshotJson(raw);
+  const hasScatter=!!snapshot&&typeof snapshot==='object'&&Object.hasOwn(snapshot,'scatter');
+  const s=object(snapshot,['format','version','id','trace','brush','settings','style','region',...(hasScatter?['scatter']:[])]);
   if(s.format!==STROKE_SOURCE_KEY||s.version!==1||typeof s.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(s.id))throw new RangeError('Invalid stroke source version or id');
   const r=object(s.region,['x','y','width','height']),region=Object.freeze({x:integer(r.x,-1000000,1000000),y:integer(r.y,-1000000,1000000),width:integer(r.width,1,STROKE_GRAPH_LIMITS.dimension),height:integer(r.height,1,STROKE_GRAPH_LIMITS.dimension)});
   if(region.width*region.height>STROKE_GRAPH_LIMITS.pixels)throw new RangeError('Stroke pixel budget exceeded');
@@ -22,9 +24,9 @@ export function compileParametricStroke(raw:unknown){
   const trace=validateInputTrace(s.trace);
   if(trace.state!=='ended')throw new RangeError('Only completed strokes can be compiled');
   const settings=object(s.settings,['version','pressure','stabilization','spacing']) as unknown as PipelineSettings;
-  const plan=planDeposits(trace,s.brush,settings);
+  const plan=planDeposits(trace,s.brush,settings,hasScatter?s.scatter:undefined);
   if(!plan.deposits.length||plan.deposits.length>STROKE_GRAPH_LIMITS.deposits)throw new RangeError('Stroke deposit budget exceeded');
-  const source=Object.freeze({format:STROKE_SOURCE_KEY,version:1 as const,id:s.id,trace,brush:plan.brush,settings:plan.settings,style,region});
+  const source=Object.freeze({format:STROKE_SOURCE_KEY,version:1 as const,id:s.id,trace,brush:plan.brush,settings:plan.settings,style,region,...(plan.scatter?{scatter:plan.scatter}:{})});
   const parameters:unknown[]=[],nodes:unknown[]=[],edges:unknown[]=[];
   const param=(id:string,value:number|readonly number[])=>{parameters.push({id,type:typeof value==='number'?{kind:'number'}:{kind:'vector',size:value.length},source:{kind:'constant',value}});return id;};
   nodes.push({id:'paper',operator:'cpu.solid',version:1,parameters:{color:param('paper-color',style.background)},resources:{}});

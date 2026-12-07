@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "seed": 728391,
+  "offset": 22,
+  "sizeJitter": 0.7,
+  "angleJitter": 100,
+  "opacityJitter": 0.55
+}

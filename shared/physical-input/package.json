@@ -1,6 +1,6 @@
 {
   "name": "@graphics/physical-input",
-  "version": "0.57.0",
+  "version": "0.58.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -13,6 +13,7 @@
     "./telemetry": "./src/telemetry.ts",
     "./pipeline": "./src/pipeline.ts",
     "./brush": "./src/brush.ts",
-    "./deposition": "./src/deposition.ts"
+    "./deposition": "./src/deposition.ts",
+    "./scatter": "./src/scatter.ts"
   }
 }

@@ -1,6 +1,6 @@
-# Photodope v0.57.0 — Brush Accumulation & Flow
+# Photodope v0.58.0 — Deterministic Brush Scatter
 
-B057 / 216 · Parametric Painting: isolated stroke accumulation, independent flow and global opacity. B056 sources remain compatible; existing UI unchanged.
+B058 / 216 · Parametric Painting: seeded, independent spatial, size, angle and opacity modulation of brush deposits. B056/B057 sources remain compatible; existing UI unchanged.
 
 ## Update
 
@@ -378,3 +378,7 @@ Declarative brush evaluator: `npm run test:brush`. See `docs/ARCHITECTURE_B053.m
 ## B056 — Parametric stroke graph
 
 `npm run test:parametric-stroke` and `npm run demo:parametric-stroke` exercise source-preserving lowering and rebrushing. Render `fixtures/parametric-stroke-original-v1.json` or `fixtures/parametric-stroke-edited-v1.json` with `npm run headless -- render-exchange <exchange.json> <new-output.png>`. See `docs/ARCHITECTURE_B056.md` for limits and scope.
+
+## Deterministic brush scatter (B058)
+
+Optional versioned `scatter` profile on the parametric stroke source. `npm run test:scatter` and `npm run demo:scatter` validate deterministic geometry and CPU rendering. `npm run demo:scatter -- scatter-example` exports three render exchange JSON files. See `fixtures/brush-scatter-v1.json` and `docs/ARCHITECTURE_B058.md`. No new dependencies or UI controls.

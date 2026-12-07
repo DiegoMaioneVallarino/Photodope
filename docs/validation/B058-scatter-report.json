@@ -1,0 +1,62 @@
+{
+  "build": "B058",
+  "synthetic": true,
+  "profile": {
+    "version": 1,
+    "seed": 728391,
+    "offset": 22,
+    "sizeJitter": 0.7,
+    "angleJitter": 100,
+    "opacityJitter": 0.55
+  },
+  "samples": 5,
+  "deposits": 41,
+  "nodes": 44,
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 192
+  },
+  "bytes": 983040,
+  "plainHash": "3b34cc6ccbb2a0e11e75b15e0f29d012242b0fa4ec92cedf9cbd7117d276376d",
+  "scatterHash": "1a65a077e88ddc73982a1fbefc18998199fe8697622330881db7b1fb5498b8ff",
+  "otherSeedHash": "617e41bf3653df78b4e6d1490bc1d9b69be56a17973caa6179279bad439fa710",
+  "warm": {
+    "evaluated": 0,
+    "reused": 44,
+    "retainedBytes": 43253760,
+    "estimatedKeyBytes": 167198
+  },
+  "exactSourceReplay": true,
+  "exactWarmPixels": true,
+  "nodeTests": 1182,
+  "newTests": 25,
+  "failed": 0,
+  "pythonSchemaCases": 26,
+  "gateBrushExit": 0,
+  "referenceTypecheck": true,
+  "boundaries": true,
+  "headlessClosure": true,
+  "schemaCheck": true,
+  "legacyB056OriginalAndEditedHashesMatch": true,
+  "integrationDemos": [
+    "demo:recovery",
+    "conformance:graph",
+    "demo:cross-product",
+    "demo:workspace-integration",
+    "demo:input-pipeline",
+    "demo:deposition",
+    "demo:brush-tip",
+    "demo:parametric-stroke",
+    "demo:scatter"
+  ],
+  "nativeGpuViteHardware": "pending",
+  "priorFilesRetained": 407,
+  "unchangedVisualAssets": 5,
+  "pngSha256": {
+    "plain": "9b6cb41d62e21565a3439fc07a3c580f50c49482e7abe486f0cbd0d7f24a3aa6",
+    "scatter": "48c3c5c3bdcc3653b13ddb24489503f4432bd243849f68138b4be8b069c69fac",
+    "other-seed": "8897ded3b61ac0ad8223e3f55c9375e458e7687b12c20bf4db443c4725445949"
+  }
+}

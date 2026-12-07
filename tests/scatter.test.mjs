@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {InputCapture} from '@graphics/physical-input';
+import {DEFAULT_PIPELINE_SETTINGS as defaults} from '@graphics/physical-input/pipeline';
+import {planDeposits} from '@graphics/physical-input/deposition';
+import {validateScatter,scatterSample} from '@graphics/physical-input/scatter';
+import {compileParametricStroke,SharedRenderSession,STROKE_SOURCE_KEY} from '@graphics/headless';
+const read=name=>JSON.parse(readFileSync(new URL('../fixtures/'+name,import.meta.url),'utf8'));
+const profile=read('brush-scatter-v1.json'),zero={version:1,seed:0,offset:0,sizeJitter:0,angleJitter:0,opacityJitter:0};
+function source(phase='end'){
+ const f=read('physical-input-pen-v1.json'),c=new InputCapture(f.events[0],f.surface);
+ for(const e of f.events.slice(1,-1))c.append(e,e.phase);
+ if(phase!=='active')c.append(f.events.at(-1),phase);
+ return {format:STROKE_SOURCE_KEY,version:1,id:'scatter-test',trace:c.snapshot(),brush:read('parametric-brush-v1.json'),settings:{...defaults,spacing:8},style:{color:[.12,.45,.95,.9],background:[0,0,0,0],hardness:.65,flow:.6,strokeOpacity:.8},region:{x:0,y:0,width:320,height:192}};
+}
+const render=(c,s=new SharedRenderSession())=>s.render(c.graph,c.request);
+test('profile immutable and detached',()=>{const raw={...profile},p=validateScatter(raw);raw.seed=0;assert.equal(p.seed,profile.seed);assert.ok(Object.isFrozen(p));});
+for(const [key,value] of [['seed',-1],['seed',2**32],['seed',1.1],['seed','1'],['offset',257],['sizeJitter',1.1],['angleJitter',181],['opacityJitter',NaN],['version',2]])test(`reject ${key}=${value}`,()=>assert.throws(()=>validateScatter({...profile,[key]:value})));
+test('strict profile fields',()=>{assert.throws(()=>validateScatter({...profile,extra:0}));const {seed,...rest}=profile;assert.throws(()=>validateScatter(rest));assert.throws(()=>validateScatter(null));});
+test('reject invalid indices',()=>{for(const i of [-1,1.5,2**32,NaN])assert.throws(()=>scatterSample(profile,i));});
+test('random access independent of sampling order',()=>{const a=Array.from({length:100},(_,i)=>scatterSample(profile,i));for(let i=99;i>=0;i--)assert.deepEqual(scatterSample(profile,i),a[i]);assert.notDeepEqual(a[0],a[1]);assert.notDeepEqual(a[0],scatterSample({...profile,seed:profile.seed+1},0));});
+test('bounded disk, radius multiplier, angle and opacity',()=>{for(let i=0;i<4096;i++){const s=scatterSample(profile,i);assert.ok(Math.hypot(s.dx,s.dy)<=profile.offset+1e-12);assert.ok(s.sizeScale>=1-profile.sizeJitter&&s.sizeScale<=1+profile.sizeJitter);assert.ok(Math.abs(s.angleOffset)<=profile.angleJitter);assert.ok(s.opacityScale>=1-profile.opacityJitter&&s.opacityScale<=1);}});
+test('channel edits do not reshuffle other channels',()=>{for(let i=0;i<40;i++){const a=scatterSample(profile,i),b=scatterSample({...profile,offset:0},i);assert.equal(a.sizeScale,b.sizeScale);assert.equal(a.angleOffset,b.angleOffset);assert.equal(a.opacityScale,b.opacityScale);assert.equal(b.dx,0);assert.equal(b.dy,0);}});
+test('zero scatter preserves deposits and rendered pixels',()=>{const raw=source(),a=compileParametricStroke(raw),b=compileParametricStroke({...raw,scatter:zero});assert.deepEqual(a.plan.deposits,b.plan.deposits);assert.deepEqual(render(a).root,render(b).root);});
+test('lineage, spacing, terminal and gesture preserved',()=>{const raw=source(),a=planDeposits(raw.trace,raw.brush,raw.settings),b=planDeposits(raw.trace,raw.brush,raw.settings,profile);assert.equal(a.deposits.length,b.deposits.length);assert.deepEqual(a.terminal,b.terminal);assert.equal(a.tailDistance,b.tailDistance);for(let i=0;i<a.deposits.length;i++){const x=a.deposits[i],y=b.deposits[i];for(const k of ['index','distance','elapsedMs','signals','fromSequence','toSequence','fraction'])assert.deepEqual(x[k],y[k]);assert.ok(Math.hypot(x.x-y.x,x.y-y.y)<=profile.offset+1e-12);assert.ok(Math.abs(x.rx/x.ry-y.rx/y.ry)<1e-12);assert.ok(y.opacity<=x.opacity);assert.ok(Object.isFrozen(y));}});
+test('extreme brush sizes remain rasterizer compatible',()=>{for(const size of [.1,256]){const raw=source();raw.brush={version:1,size,aspect:8,opacity:1,angle:360};const a=compileParametricStroke({...raw,scatter:{...profile,sizeJitter:1,angleJitter:180}});for(const d of a.plan.deposits){assert.ok(d.rx<=725&&d.ry>=.03);assert.ok(Math.abs(d.angle)<=360);}render(a);}});
+test('source round trip and warm cache exact',()=>{const a=compileParametricStroke({...source(),scatter:profile}),b=compileParametricStroke(JSON.parse(a.graph).extensions[STROKE_SOURCE_KEY]);assert.equal(a.graph,b.graph);assert.equal(a.request,b.request);assert.deepEqual(a.plan,b.plan);const s=new SharedRenderSession(),r=render(a,s),q=render(b,s);assert.deepEqual(r.root,q.root);assert.equal(q.statistics.evaluated,0);});
+test('new seed changes pixels but not gesture or topology',()=>{const a=compileParametricStroke({...source(),scatter:profile}),b=compileParametricStroke({...a.source,scatter:{...profile,seed:profile.seed+1}});assert.deepEqual(a.source.trace,b.source.trace);assert.deepEqual(JSON.parse(a.graph).edges,JSON.parse(b.graph).edges);assert.notDeepEqual(render(a).root,render(b).root);});
+test('global opacity edit reuses scattered tips',()=>{const a=compileParametricStroke({...source(),scatter:profile}),b=compileParametricStroke({...a.source,style:{...a.source.style,strokeOpacity:.3}}),s=new SharedRenderSession();render(a,s);assert.equal(render(b,s).statistics.evaluated,1);});
+test('scattered regional rendering matches full crop',()=>{const a=compileParametricStroke({...source(),scatter:profile}),s=new SharedRenderSession(),r=render(a,s),q=JSON.parse(a.request);q.request.region={x:10,y:35,width:40,height:40};const b=s.render(a.graph,JSON.stringify(q));for(let y=0;y<40;y++)assert.deepEqual(b.root.subarray(y*640,(y+1)*640),r.root.subarray(((y+35)*320+10)*16,((y+35)*320+50)*16));});
+test('cancelled and active traces never deposit',()=>{for(const phase of ['cancel','active']){const a=source(phase);assert.equal(planDeposits(a.trace,a.brush,a.settings,profile).deposits.length,0);assert.throws(()=>compileParametricStroke({...a,scatter:profile}),/completed/);}});
+test('invalid scatter source rejected even on otherwise valid trace',()=>{assert.throws(()=>compileParametricStroke({...source(),scatter:null}));assert.throws(()=>compileParametricStroke({...source(),scatter:{...profile,seed:2**32}}));});
+test('v1 golden sample fixes channel ordering and integer mixing',()=>{const s=scatterSample(profile,0);assert.equal(s.sizeScale,1.6978044693823904);assert.equal(s.angleOffset,65.04600099287927);assert.equal(s.opacityScale,.5102835779543966);assert.ok(Math.abs(s.dx-(-2.35265677901557))<1e-12);assert.ok(Math.abs(s.dy-(-19.83818901673328))<1e-12);});

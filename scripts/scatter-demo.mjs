@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {InputCapture} from '@graphics/physical-input';
+import {DEFAULT_PIPELINE_SETTINGS as defaults} from '@graphics/physical-input/pipeline';
+import {compileParametricStroke,SharedRenderSession,STROKE_SOURCE_KEY} from '@graphics/headless';
+const read=name=>JSON.parse(readFileSync(new URL('../fixtures/'+name,import.meta.url),'utf8'));
+const f=read('physical-input-pen-v1.json'),scatter=read('brush-scatter-v1.json');
+const c=new InputCapture(f.events[0],f.surface);for(const e of f.events.slice(1))c.append(e,e.phase);
+const raw={format:STROKE_SOURCE_KEY,version:1,id:'scatter-demo',trace:c.snapshot(),brush:{version:1,size:{signal:'pressure',input:[0,1],output:[2,11],gamma:1,fallback:5},opacity:.9,aspect:2,angle:25},settings:{...defaults,spacing:8},style:{color:[.16,.55,.95,1],background:[.025,.032,.05,1],hardness:.85,flow:.85,strokeOpacity:1},region:{x:0,y:0,width:320,height:192}};
+const a=compileParametricStroke(raw),b=compileParametricStroke({...raw,scatter}),d=compileParametricStroke({...raw,scatter:{...scatter,seed:scatter.seed+1}});
+const s=new SharedRenderSession(),plain=s.render(a.graph,a.request),scattered=s.render(b.graph,b.request),warm=s.render(b.graph,b.request),other=s.render(d.graph,d.request);
+assert.deepEqual(scattered.root,warm.root);assert.equal(warm.statistics.evaluated,0);assert.notDeepEqual(plain.root,scattered.root);assert.notDeepEqual(scattered.root,other.root);assert.equal(compileParametricStroke(JSON.parse(b.graph).extensions[STROKE_SOURCE_KEY]).graph,b.graph);
+if(process.argv[2])for(const [name,v] of [['plain',a],['scatter',b],['other-seed',d]])writeFileSync(`${process.argv[2]}-${name}.json`,JSON.stringify({version:1,id:name,method:'render',params:{graph:JSON.parse(v.graph),request:JSON.parse(v.request)}},null,2),{flag:'wx'});
+const hash=r=>createHash('sha256').update(r.root).digest('hex');
+console.log(JSON.stringify({build:'B058',synthetic:true,profile:scatter,samples:b.source.trace.samples.length,deposits:b.plan.deposits.length,nodes:JSON.parse(b.graph).nodes.length,region:scattered.region,bytes:scattered.root.byteLength,plainHash:hash(plain),scatterHash:hash(scattered),otherSeedHash:hash(other),warm:warm.statistics,exactSourceReplay:true,exactWarmPixels:true},null,2));
