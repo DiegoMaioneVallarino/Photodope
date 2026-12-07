@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {InputCapture,normalizeSample} from '@graphics/physical-input';
+import {DEFAULT_PRESSURE_PROFILE,pressureProfile,pressureAt,respondPressure,respondTrace,observedPressureRange,gammaFromControl} from '@graphics/physical-input/pressure';
+const profile=(low=0,high=1,gamma=1)=>pressureProfile({version:1,low,high,gamma});
+const rect={left:0,top:0,width:320,height:192};
+const raw=(pressure,over={})=>({pointerId:1,pointerType:'pen',timeStamp:100,clientX:10,clientY:20,buttons:1,pressure,...over});
+const sample=(p,over={})=>normalizeSample(raw(p,over),'begin',rect,100,0);
+function trace(values,device='pen',state='ended'){
+ const c=new InputCapture(raw(values[0],{pointerType:device}),rect);
+ for(const [i,v] of values.slice(1).entries())c.append(raw(v,{pointerType:device,timeStamp:101+i}),'move');
+ if(state==='ended')c.append(raw(0,{pointerType:device,timeStamp:100+values.length,buttons:0}),'end');
+ if(state==='cancelled')c.abort('blur');return c.snapshot();
+}
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-12,`${a} != ${b}`);
+test('identity default across 1001 pressures',()=>{for(let i=0;i<=1000;i++)assert.deepEqual(pressureAt(i/1000,DEFAULT_PRESSURE_PROFILE),{normalized:i/1000,response:i/1000});});
+test('soft and firm gamma exact midpoint',()=>{near(pressureAt(.5,profile(0,1,.5)).response,Math.sqrt(.5));near(pressureAt(.5,profile(0,1,2.5)).response,.5**2.5);});
+test('calibration clamps outside observed interval',()=>{const p=profile(.2,.8,1);assert.equal(pressureAt(.1,p).response,0);assert.equal(pressureAt(.9,p).response,1);near(pressureAt(.5,p).response,.5);});
+test('gamma follows normalization',()=>near(pressureAt(.5,profile(.2,.8,2)).response,.25));
+test('monotonic bounded curve for 75 profiles',()=>{for(const low of [0,.1,.2,.3,.4])for(const high of [.6,.8,1])for(const gamma of [.5,.75,1,1.75,2.5]){const p=profile(low,high,gamma);let last=0;for(let i=0;i<=1000;i++){const r=pressureAt(i/1000,p).response;assert.ok(r>=last&&r<=1);last=r;}assert.equal(last,1);}});
+test('invalid profiles rejected',()=>{for(const patch of [{version:2},{low:-1},{high:2},{low:NaN},{high:Infinity},{gamma:0},{gamma:3},{gamma:NaN},{low:.8,high:.2},{low:.5,high:.54},{low:.5,high:.5}])assert.throws(()=>pressureProfile({...DEFAULT_PRESSURE_PROFILE,...patch}));});
+test('minimum range boundary accepted',()=>assert.equal(profile(.3,.35).high,.35));
+test('profile detached and frozen',()=>{const raw={...DEFAULT_PRESSURE_PROFILE},p=pressureProfile(raw);raw.gamma=2;assert.equal(p.gamma,1);assert.throws(()=>p.gamma=2);});
+test('control endpoints and neutral midpoint',()=>{assert.deepEqual([gammaFromControl(0),gammaFromControl(50),gammaFromControl(100)],[.5,1,2.5]);for(const v of [-1,101,NaN])assert.throws(()=>gammaFromControl(v));});
+test('pen response retains provenance and raw sample',()=>{const s=sample(.5),r=respondPressure(s,profile(.2,.8,2));assert.equal(r.raw,.5);near(r.normalized,.5);near(r.response,.25);assert.equal(r.mode,'calibrated-pen');assert.equal(r.source,'browser-reported');assert.equal(s.pressure,.5);assert.ok(Object.isFrozen(r));});
+test('mouse convention passes through unchanged',()=>assert.deepEqual(respondPressure(sample(.5,{pointerType:'mouse'}),profile(.2,.8,2)),{raw:.5,normalized:.5,response:.5,mode:'pass-through',source:'mouse-convention'}));
+test('touch browser report passes through unchanged',()=>assert.equal(respondPressure(sample(.6,{pointerType:'touch'}),profile(.2,.8,2)).response,.6));
+test('unknown is not zero',()=>assert.deepEqual(respondPressure(sample(undefined)),{raw:null,normalized:null,response:null,mode:'unavailable',source:'unavailable'}));
+test('zero stays zero including release',()=>assert.equal(respondTrace(trace([.2,.6,.8]),profile(.2,.8,.5)).at(-1).response,0));
+test('inconsistent provenance rejected',()=>{assert.throws(()=>respondPressure({...sample(.5),pressureSource:'mouse-convention'}));assert.throws(()=>respondPressure({...sample(null),pressureSource:'browser-reported'}));assert.throws(()=>respondPressure({...sample(.5),pressure:NaN}));});
+test('observed range excludes terminal zero and is immutable',()=>{const r=observedPressureRange(trace([.1,.6,.9,.3]));assert.deepEqual(r,{low:.1,high:.9,samples:4});assert.ok(Object.isFrozen(r));});
+test('zero active pressure and missing reports distinguished',()=>assert.deepEqual(observedPressureRange(trace([0,null,.5,.8])),{low:0,high:.8,samples:3}));
+test('incomplete, cancelled, mouse and touch sweeps cannot calibrate',()=>{for(const t of [trace([.1,.5,.9],'pen','active'),trace([.1,.5,.9],'pen','cancelled'),trace([.1,.5,.9],'mouse'),trace([.1,.5,.9],'touch')])assert.equal(observedPressureRange(t),null);});
+test('constant, narrow and too short sweeps rejected',()=>{for(const v of [[.5,.5,.5],[.5,.51,.52],[.1,.9],[null,.1,.9]])assert.equal(observedPressureRange(trace(v)),null);});
+test('trace response deterministic and does not mutate source',()=>{const t=trace([.1,.6,.9,.3]),before=JSON.stringify(t),p=profile(.1,.9,2);const a=respondTrace(t,p);assert.deepEqual(a,respondTrace(t,p));assert.equal(JSON.stringify(t),before);assert.ok(Object.isFrozen(a));assert.deepEqual(a.map(r=>r.raw),[.1,.6,.9,.3,0]);});
+test('B045 fixture replay under three curves',()=>{const f=JSON.parse(readFileSync(new URL('../fixtures/physical-input-pen-v1.json',import.meta.url),'utf8'));const [first,...rest]=f.events,c=new InputCapture(first,f.surface);for(const e of rest)c.append(e,e.phase);const t=c.snapshot(),r=observedPressureRange(t);assert.deepEqual(r,{low:.1,high:.9,samples:4});for(const g of [.5,1,2.5]){const a=respondTrace(t,profile(r.low,r.high,g));near(a[1].response,.625**g);assert.equal(a[2].response,1);assert.equal(a[4].response,0);}});

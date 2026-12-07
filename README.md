@@ -1,6 +1,6 @@
-# Photodope v0.45.0 — Physical Input Sample Contracts
+# Photodope v0.46.0 — Pressure Response & Calibration
 
-B045 / 216 · Physical Input & Pen Lab begins with normalized browser contact capture; native and local acceptance pending.
+B046 / 216 · Physical Input & Pen Lab adds calibrated pressure response; native and local acceptance pending.
 
 ## Update
 
@@ -306,3 +306,14 @@ npm run demo:physical-input
 ```
 
 See `docs/ARCHITECTURE_B045.md` and `docs/validation/B045-physical-input-report.json`. B046 will introduce pressure response and calibration.
+
+## Pressure response and calibration (B046)
+
+Open Pen Lab, draw a light-to-firm pen sweep in Stroke Playground, release, then choose **Use sweep** if a valid range was observed. The Pressure response slider maps 0/50/100 to gamma 0.5/1/2.5; Reset restores identity. Raw pressure, normalized pressure and response are shown separately. Mouse/touch pass through. Calibration is local to Pen Lab; it is not saved to the canvas document and does not yet drive painting.
+
+```cmd
+npm run test:pressure
+npm run demo:pressure
+```
+
+See `docs/ARCHITECTURE_B046.md` and `docs/validation/B046-pressure-response-report.json`. Next B047: Tilt, Azimuth & Orientation.

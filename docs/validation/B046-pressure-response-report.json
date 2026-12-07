@@ -1,0 +1,55 @@
+{
+  "build": "B046",
+  "version": "0.46.0",
+  "nodeTests": {
+    "passed": 959,
+    "failed": 0,
+    "new": 21
+  },
+  "pythonSchemaCases": 26,
+  "gateWorkspaceExit": 0,
+  "referenceTypecheck": true,
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 75
+  },
+  "graphConformance": {
+    "cases": 48,
+    "maxAbsoluteChannelError": 0
+  },
+  "syntheticDemo": {
+    "range": {
+      "low": 0.1,
+      "high": 0.9,
+      "samples": 4
+    },
+    "rawUnchanged": true,
+    "gammaProfiles": [
+      0.5,
+      1,
+      2.5
+    ]
+  },
+  "browser": {
+    "browser": "Chromium auxiliary React 18.2",
+    "pen": "CDP emulated",
+    "sweep": [
+      0.1,
+      0.9
+    ],
+    "gamma": 2.5,
+    "raw": 0.6,
+    "normalized": 0.625,
+    "response": 0.3088161777508183,
+    "releaseZero": true,
+    "mousePassThrough": true,
+    "reset": true,
+    "pageErrors": []
+  },
+  "officialViteBuild": false,
+  "fullUITypecheck": false,
+  "nativeGpuValidated": false,
+  "physicalHardwareValidated": false,
+  "localAcceptance": false,
+  "stylesheetAndArtworkUnchanged": true
+}

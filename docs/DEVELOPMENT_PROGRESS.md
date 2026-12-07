@@ -541,3 +541,14 @@ Status: normalized physical input contracts delivered. 45 / 216 = 20.83% planned
 - [ ] Physical hardware, native enumeration, calibrated pressure, brush response, coalesced events, hover, simultaneous contacts, persistent traces, latency, official Vite/React 19 and full UI typecheck, Cargo/GPU and local acceptance pending.
 
 Acceptance: `npm run test:physical-input`, `npm run demo:physical-input`; see `ARCHITECTURE_B045.md` and validation report. Next B046: Pressure Response & Calibration.
+
+## v0.46.0 — B046 / 216
+
+Status: calibrated pressure response delivered. 46 / 216 = 21.30% planned builds delivered; phase 5: 2 / 8 (25%).
+
+- [x] Product-neutral immutable pressure profiles, bounded observed pen sweep, normalized and gamma-shaped response, null/zero and provenance preservation, mouse/touch pass-through. B045 raw contracts unchanged.
+- [x] Existing Pen Lab Pressure Curve now evaluates actual response, displays live marker, local response slider, explicit Use sweep and Reset. Response Monitor displays all three pressure signals. No stylesheet or artwork changes.
+- [x] 21 new Node tests; 959 cumulative passed, 26 Python schema cases, gate:workspace exit 0, strict reference TS, 37-package/75-source boundaries, 48-case graph conformance and previous cross-product/workspace regressions. Auxiliary Chromium/React 18.2 smoke verifies emulated pen sweep, gamma 2.5, raw 0.6 -> normalized 0.625 -> response 0.308816, release zero, mouse pass-through and reset.
+- [ ] Persistent device profiles, native drivers, physical calibration, robust multi-sweep estimation, painting integration, official Vite/React 19 and full UI typecheck, Cargo/GPU, latency and local acceptance pending. The local diagnostic response control replaces the former Pen Lab document pressure preview slider; document schema and API remain unchanged.
+
+Acceptance: `npm run test:pressure`, `npm run demo:pressure`; see `ARCHITECTURE_B046.md` and validation report. Next B047: Tilt, Azimuth & Orientation.
