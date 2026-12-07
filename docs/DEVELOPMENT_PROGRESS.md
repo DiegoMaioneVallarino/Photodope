@@ -674,3 +674,13 @@ Status: deterministic brush scatter reference implementation delivered. 58 / 216
 - [ ] Fixed one-deposit-per-point lattice and 48-deposit/65536-pixel reference limits. Seed explicit; spacing edits may reassign indexed draws. Opacity variation attenuates only. Cross-runtime bitwise equivalence, interactive brush UI, physical pigment model, native GPU, Vite/React 19 and Wacom acceptance pending.
 
 Acceptance: `npm run test:scatter`, `npm run demo:scatter`, `npm run gate:brush`; see `ARCHITECTURE_B058.md`. Next proposed B059: textured brush tips and procedural masks.
+
+## v0.59.0 — B059 / 216
+
+Status: procedural textured-tip reference implementation delivered. 59 / 216 = 27.31%; phase 6: 7 / 12 (58.33%).
+
+- [x] Strict versioned tip-local texture profile, four deterministic mask families, seeded integer cell hash, normalized inverse-rotated coordinates, coverage attenuation before 4x4 subpixel averaging. Separate `stroke.textured-tip@1` operator in the studio profile, optional source field, exact reconstruction, scatter and flow compatibility. Legacy graph and pixels unchanged when absent; zero intensity byte-identical.
+- [x] Full `npm run gate:brush` exit 0: 1208 Node tests (26 new), 26 Python schema cases, strict reference TypeScript, 37-package/91-source boundary and headless/schema checks, ten integration demos. B056 and B058 historical pixel hashes match. Five synthetic-input CPU renders, each 41 deposits / 44 nodes, exact source replay and warm 44/44 reuse. All 413 prior files retained; all five visual assets unchanged.
+- [ ] Fixed tip-local pattern repeats per deposit, high frequencies may alias; no external image masks, canvas grain, physical materials, GPU, live parametric painting, Vite/React 19 or Wacom acceptance. Existing UI unchanged except build label.
+
+Acceptance: `npm run test:textured-tip`, `npm run demo:textured-tip`, `npm run gate:brush`; see `ARCHITECTURE_B059.md`. Next proposed B060: adaptive brush spacing and deposition density.

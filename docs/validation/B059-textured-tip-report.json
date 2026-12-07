@@ -1,0 +1,102 @@
+{
+  "build": "B059",
+  "synthetic": true,
+  "samples": 5,
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 192
+  },
+  "exactSourceReplay": true,
+  "exactWarmPixels": true,
+  "results": {
+    "plain": {
+      "hash": "eb93f25f69aacc16f33fd1db2c2817fd5a39325d5bb1fdc2be12447c49c849c7",
+      "nodes": 44,
+      "deposits": 41,
+      "warm": {
+        "evaluated": 0,
+        "reused": 44,
+        "retainedBytes": 43253760,
+        "estimatedKeyBytes": 164702
+      }
+    },
+    "grain": {
+      "hash": "6ca99d0b2d9823e9d1bcb082edb2c8e002ef9fe6ac490e80e969c12cf83bfaeb",
+      "nodes": 44,
+      "deposits": 41,
+      "warm": {
+        "evaluated": 0,
+        "reused": 44,
+        "retainedBytes": 43253760,
+        "estimatedKeyBytes": 172492
+      }
+    },
+    "chalk": {
+      "hash": "7b76c9ed36eaf1d9da10f918687842df0cec65f86b3584ff387c725c2c918079",
+      "nodes": 44,
+      "deposits": 41,
+      "warm": {
+        "evaluated": 0,
+        "reused": 44,
+        "retainedBytes": 43253760,
+        "estimatedKeyBytes": 172492
+      }
+    },
+    "pores": {
+      "hash": "4d01f7d47bf22d773654a3b7bf2e7f28f2059077d36263a6307f49d3e3c37c03",
+      "nodes": 44,
+      "deposits": 41,
+      "warm": {
+        "evaluated": 0,
+        "reused": 44,
+        "retainedBytes": 43253760,
+        "estimatedKeyBytes": 172410
+      }
+    },
+    "bristles": {
+      "hash": "37fdd982347225d5fd26ef1cc44a6c24011357ba05065efee6319d026474474b",
+      "nodes": 44,
+      "deposits": 41,
+      "warm": {
+        "evaluated": 0,
+        "reused": 44,
+        "retainedBytes": 43253760,
+        "estimatedKeyBytes": 172492
+      }
+    }
+  },
+  "nodeTests": 1208,
+  "newTests": 26,
+  "failed": 0,
+  "pythonSchemaCases": 26,
+  "gateBrushExit": 0,
+  "referenceTypecheck": true,
+  "boundaries": true,
+  "headlessClosure": true,
+  "schemaCheck": true,
+  "legacyB056AndB058HashesMatch": true,
+  "integrationDemos": [
+    "demo:recovery",
+    "conformance:graph",
+    "demo:cross-product",
+    "demo:workspace-integration",
+    "demo:input-pipeline",
+    "demo:deposition",
+    "demo:brush-tip",
+    "demo:parametric-stroke",
+    "demo:scatter",
+    "demo:textured-tip"
+  ],
+  "nativeGpuViteHardware": "pending",
+  "priorFilesRetained": 413,
+  "unchangedVisualAssets": 5,
+  "pngSha256": {
+    "plain": "86bd949523007857640bd4de089c25350a1f6f34906f20fb226f572acd97839d",
+    "grain": "7406a65a7c09beb572ddc092e4ee8d6e67c779083ecf10c6f674144f826839ed",
+    "chalk": "e2fe6d57e4930004ea052c5c9f7d36389c0fe8b4d70ae6aab72acbe216d46542",
+    "pores": "2eb07d07280ab6b06f48913d5be2ea8e3f249aa3a7828bdd8f88ff77b11e1da6",
+    "bristles": "7cecd01c68b1a8229d2a15d8f74fa077e5a570b59ed6a09bff347c533e046351"
+  }
+}

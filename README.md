@@ -1,6 +1,6 @@
-# Photodope v0.58.0 — Deterministic Brush Scatter
+# Photodope v0.59.0 — Textured Brush Tips & Procedural Masks
 
-B058 / 216 · Parametric Painting: seeded, independent spatial, size, angle and opacity modulation of brush deposits. B056/B057 sources remain compatible; existing UI unchanged.
+B059 / 216 · Parametric Painting: deterministic tip-local procedural coverage masks, preserving scatter, flow and source replay. Legacy sources remain compatible; existing UI unchanged.
 
 ## Update
 
@@ -382,3 +382,7 @@ Declarative brush evaluator: `npm run test:brush`. See `docs/ARCHITECTURE_B053.m
 ## Deterministic brush scatter (B058)
 
 Optional versioned `scatter` profile on the parametric stroke source. `npm run test:scatter` and `npm run demo:scatter` validate deterministic geometry and CPU rendering. `npm run demo:scatter -- scatter-example` exports three render exchange JSON files. See `fixtures/brush-scatter-v1.json` and `docs/ARCHITECTURE_B058.md`. No new dependencies or UI controls.
+
+## Procedural brush masks (B059)
+
+Optional versioned `texture` on a parametric stroke source selects `stroke.textured-tip@1` in the fixed studio CPU profile. Four mask families, bounded frequency, attenuation and explicit uint32 seed. `npm run test:textured-tip`, `npm run demo:textured-tip -- new-prefix`, and `npm run gate:brush`. See `fixtures/brush-texture-v1.json` and `docs/ARCHITECTURE_B059.md`. No new dependencies or UI changes.

@@ -17,8 +17,12 @@ const segment=imageOperator('stroke.segment',['background'],[vec('endpoints'),{i
 });
 export const STROKES:OperatorPackage=Object.freeze({id:'graphics.strokes',revision:'1.0.0',operators:Object.freeze([segment])});
 
-import {tip} from './tip.ts';
+import {tip,texturedTip} from './tip.ts';
 export const BRUSH_TIPS:OperatorPackage=Object.freeze({id:'graphics.brush-tips',revision:'1.0.0',operators:Object.freeze([tip])});
 
 import {strokeFinish} from './flow.ts';
 export const BRUSH_FLOW:OperatorPackage=Object.freeze({id:'graphics.brush-flow',revision:'1.0.0',operators:Object.freeze([strokeFinish])});
+
+export const TEXTURED_TIPS:OperatorPackage=Object.freeze({id:'graphics.textured-tips',revision:'1.0.0',operators:Object.freeze([texturedTip])});
+export {validateTipTexture,createTipMask,TEXTURE_KINDS} from './texture.ts';
+export type {TipTexture,TextureKind} from './texture.ts';
