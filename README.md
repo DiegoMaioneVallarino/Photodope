@@ -1,13 +1,13 @@
-# Photodope v0.51.0 — Pen Lab Live Telemetry
+# Photodope v0.52.0 — Physical Input Integration Gate
 
-B051 / 216 · Physical Input & Pen Lab adds synchronized live telemetry, bounded local JSON export/import and deterministic sample inspection; native and local acceptance pending.
+B052 / 216 · Physical Input & Pen Lab implementation gate: deterministic integrated input pipeline and actual CPU paint-host commits. Physical Wacom, native and local acceptance pending.
 
 ## Update
 
 Back up local work and preserve `.git/`. Copy the entire ZIP into the existing project root, comparing local modifications before replacing files. If upgrading directly from B001, move the old `src/` outside the repository first; canonical UI is in `products/photodope/desktop/src/`. Alternatively extract to a new folder. Node 22.16+ recommended.
 
 ```cmd
-npm install && npm run gate:workspace && npm run build && npm run dev
+npm install && npm run gate:physical-input && npm run build && npm run dev
 ```
 
 No new third-party runtime dependencies. Rust is optional for web preview. Native checks pending:
@@ -361,3 +361,7 @@ See `docs/ARCHITECTURE_B049.md` and `docs/validation/B049-resampling-report.json
 Draw a gesture, release, inspect samples in Response Monitor, then use Export trace. Open trace replays a local JSON record without changing the live document. `npm run test:telemetry` and `npm run demo:telemetry` exercise the neutral API. See `docs/ARCHITECTURE_B051.md` and `docs/PHYSICAL_INPUT_ACCEPTANCE.md`.
 
 Inspect a saved record without UI: `npm run inspect:telemetry -- fixtures/telemetry-record-v1.json`.
+
+## B052 integrated physical input
+
+Run `npm run gate:physical-input` or `npm run demo:input-pipeline`. Open the opt-in `?paint-host=1` route to test default-profile physical gestures on the CPU paint host. Pen Lab still exports diagnostic JSON separately. See `docs/ARCHITECTURE_B052.md` and `docs/PHYSICAL_INPUT_ACCEPTANCE.md`.

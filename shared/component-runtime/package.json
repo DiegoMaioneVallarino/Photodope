@@ -1,14 +1,14 @@
 {
   "name": "@graphics/component-runtime",
-  "version": "0.51.0",
+  "version": "0.52.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/component-contracts": "0.51.0",
-    "@graphics/graph-document": "0.51.0",
-    "@graphics/graph-ir": "0.51.0"
+    "@graphics/component-contracts": "0.52.0",
+    "@graphics/graph-document": "0.52.0",
+    "@graphics/graph-ir": "0.52.0"
   }
 }

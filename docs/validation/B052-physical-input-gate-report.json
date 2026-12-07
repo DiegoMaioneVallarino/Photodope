@@ -1,0 +1,67 @@
+{
+  "build": "B052",
+  "version": "0.52.0",
+  "node": {
+    "passed": 1086,
+    "failed": 0,
+    "newPassed": 21
+  },
+  "pythonSchemaCases": 26,
+  "physicalInputGateExit": 0,
+  "referenceTypecheck": "passed",
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 84
+  },
+  "browser": {
+    "browser": "Chromium auxiliary React 18.2",
+    "pen": "CDP emulated",
+    "status": "22 raw \u2192 29 regular \u00b7 29 evaluated \u00b7 1 reused \u00b7 1 strokes \u00b7 29/48 segments",
+    "undoRedoExact": true,
+    "blurRollbackExact": true,
+    "budgetRollbackExact": true,
+    "pageErrors": []
+  },
+  "demo": {
+    "synthetic": true,
+    "rawSamples": 5,
+    "regularPoints": 21,
+    "paintPoints": 22,
+    "segments": 21,
+    "pathLength": 327.76997342502415,
+    "rawPathLength": 328.2048731696498,
+    "tailDistance": 7.769973425024148,
+    "rgbaBytes": 245760,
+    "rgbaSha256": "acf5b000ca3b42285e15c322308a1c9eb1f48f8fa08efdd9c6869ceda2f1512d",
+    "undoRedoExact": true,
+    "telemetryReplayExact": true,
+    "settings": {
+      "version": 1,
+      "pressure": {
+        "version": 1,
+        "low": 0.1,
+        "high": 0.9,
+        "gamma": 1.5
+      },
+      "stabilization": {
+        "version": 1,
+        "enabled": true,
+        "slowMs": 24,
+        "fastMs": 4,
+        "speedReference": 800
+      },
+      "spacing": 16
+    }
+  },
+  "preservedAssetAndCssFiles": 5,
+  "pending": [
+    "physical Wacom acceptance",
+    "official Vite/React 19 build and full UI typecheck",
+    "Cargo/GPU",
+    "latency and performance",
+    "live processed preview",
+    "shared Pen Lab calibration",
+    "orientation and motion brush mapping",
+    "paint document trace persistence"
+  ]
+}

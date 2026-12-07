@@ -16,7 +16,8 @@
     "products/photodope/desktop/src/core/canvas-layers.ts",
     "products/photodope/desktop/src/core/canvas-document.ts",
     "products/photodope/desktop/src/core/spatial-assistance.ts",
-    "products/photodope/desktop/src/core/browser-input.ts"
+    "products/photodope/desktop/src/core/browser-input.ts",
+    "products/photodope/desktop/src/core/physical-paint.ts"
   ],
   "exclude": [
     "shared/flowfeel",

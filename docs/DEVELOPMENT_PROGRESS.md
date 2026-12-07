@@ -610,3 +610,14 @@ Status: portable physical-input telemetry and deterministic sample inspection de
 - [ ] Replay is sample-index, not timed playback; analysis settings reflect export-time selection, not historical profile changes. Full replay per live update is bounded O(n), no measured latency, native Wacom validation, official Vite/React 19 and full UI typecheck, Cargo/GPU, actual painting or integrated pipeline yet.
 
 Acceptance: `npm run test:telemetry`, `npm run demo:telemetry`, `npm run inspect:telemetry -- fixtures/telemetry-record-v1.json`; see `ARCHITECTURE_B051.md`, `PHYSICAL_INPUT_ACCEPTANCE.md` and validation report. Next B052: Physical Input Integration Gate.
+
+## v0.52.0 — B052 / 216
+
+Status: integrated physical-input implementation delivered. 52 / 216 = 24.07%; phase 5: 8 / 8 (100% implementation, hardware acceptance pending).
+
+- [x] Product-neutral bounded batch pipeline: validated raw telemetry, causal stabilization before spatial resampling, nonlinear calibration after interpolation, orientation and source-indexed motion, separate terminal, deterministic replay. Original traces immutable; cancelled/active traces diagnostic only.
+- [x] Experimental CPU paint host consumes processed points on release, maps CSS to document, explicit fallback pressure and segment-budget preflight. Atomic document publication, exact undo/redo and rollback on cancellation/failure. Existing approved workspace, Pen Lab, CSS, artwork, action/document formats unchanged.
+- [x] 21 new Node tests; 1086 cumulative passed, 26 Python schema cases, 37-package/84-source boundaries, strict reference TS, gate:physical-input exit 0. Synthetic 5 samples -> 21 regular points + terminal -> 21 paint segments; 245760 RGBA bytes, exact telemetry replay and undo/redo. Auxiliary Chromium/React 18.2 emulated pen 22 raw -> 29 regular points -> 29 segments, exact undo/redo, blur and capacity rollback, no page errors.
+- [ ] Physical Wacom acceptance, latency, official Vite/React 19/full UI typecheck, Cargo/GPU and local acceptance pending. Preview raw, commit processed, default profile independent of Pen Lab, 48 total segments, orientation/motion not yet brush parameters, CSS-space spacing, no trace persistence in paint document. No claim of production brush readiness.
+
+Acceptance: `npm run gate:physical-input`, `npm run demo:input-pipeline`; see `ARCHITECTURE_B052.md` and `PHYSICAL_INPUT_ACCEPTANCE.md`. Next B053: Parametric Painting phase begins.
