@@ -509,3 +509,13 @@ Status: editable snapshot lifecycle delivered. 42 / 216 = 19.44% planned builds 
 - [ ] Arbitrary editable source assets, paint into blank layers, autosave, dirty tracking, persistent undo/journal, camera, native file APIs, migration, official Vite/React 19, full UI typecheck, Cargo/GPU, physical input and local acceptance pending.
 
 Acceptance: `npm run test:canvas-document`, `npm run demo:canvas-document`; see `ARCHITECTURE_B042.md`.
+
+## v0.43.0 — B043 / 216
+
+Status: spatial assistance delivered. 43 / 216 = 19.91% planned builds delivered; phase 4: 7 / 8 (87.5%).
+
+- [x] Pure magnetic pivot alignment, independent axes, center/edge/grid targets, CSS-pixel hysteresis, Shift bypass, S/G toggles and contextual SVG guides. Existing semantic transform commit and document format unchanged.
+- [x] 16 new Node tests, 912 cumulative passed, 26 Python cases, strict reference TS, 36-package/70-source boundaries, headless closure, schema drift, B024/B036 regressions; auxiliary Chromium/React 18.2 pointer smoke verifies lock entry/release, grid, toggles, bypass, cancellation, no-motion click and exact draft/undo pixels. Existing CSS and artwork unchanged.
+- [ ] Content-bound alignment, other-layer snapping, custom guides, angular snap, persistent preferences, live transformed pixels, touch, official Vite/React 19 and UI typecheck, Cargo/GPU, physical input, performance and local acceptance pending.
+
+Acceptance: `npm run test:spatial-assistance`; see `ARCHITECTURE_B043.md` and validation report.

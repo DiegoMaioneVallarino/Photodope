@@ -1,0 +1,57 @@
+{
+  "build": "B043",
+  "status": "pass",
+  "snap": {
+    "entryCssPixels": 6,
+    "releaseCssPixels": 10,
+    "gridDocumentPixels": 16,
+    "targets": [
+      "center",
+      "edge",
+      "grid"
+    ],
+    "defaultEnabled": true,
+    "defaultGrid": false,
+    "pivotOnly": true
+  },
+  "tests": {
+    "node": 912,
+    "new": 16,
+    "python": 26,
+    "strictReferenceTypescript": true,
+    "boundaries": {
+      "packages": 36,
+      "files": 70
+    },
+    "headlessClosure": true,
+    "schemaDrift": true,
+    "conformanceCases": 48,
+    "conformanceMaxError": 0,
+    "crossProductRegression": true,
+    "gateRuntimeExit": 0
+  },
+  "browser": {
+    "auxiliaryChromium": true,
+    "react": "18.2.0",
+    "centerLock": true,
+    "hysteresis": true,
+    "gridLock": true,
+    "snapToggle": true,
+    "shiftBypass": true,
+    "draftPixelExact": true,
+    "undoPixelExact": true,
+    "escapeCancels": true,
+    "clickNoOp": true,
+    "pageErrors": []
+  },
+  "unchangedCssAndArtworkFiles": 5,
+  "limitations": [
+    "fixed document size and pivot",
+    "no content bounds or inter-layer snapping",
+    "no custom guides or angular snapping",
+    "local overlay preferences only",
+    "geometric draft, no live transformed pixels",
+    "official Vite/React 19 and full UI typecheck unverified",
+    "Cargo/GPU, physical input and local acceptance unverified"
+  ]
+}

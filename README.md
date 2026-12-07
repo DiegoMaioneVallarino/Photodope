@@ -1,6 +1,6 @@
-# Photodope v0.42.0 — Canvas Document Lifecycle & Persistence
+# Photodope v0.43.0 — Canvas Precision & Spatial Assistance
 
-B042 / 216 · Canvas & Workspace · editable local document snapshots and staged replacement; native acceptance pending.
+B043 / 216 · Canvas & Workspace · magnetic pivot alignment and contextual guides; native acceptance pending.
 
 ## Update
 
@@ -273,3 +273,13 @@ npm run demo:canvas-document
 ```
 
 Try `fixtures/canvas-document-v1.json`. See `docs/ARCHITECTURE_B042.md` and `docs/validation/B042-canvas-document-report.json`.
+
+## Spatial assistance (B043)
+
+In Live Graph, select a visible stroke layer and Transform. Drag the central handle near document center, edges or grid intersections. Blue guides show the locked axes. Snap is enabled by default; focus any transform handle and press S to toggle it, G to show/hide the optional 16-document-pixel grid. Hold Shift during translation to bypass snap. Escape cancels. Entry/release thresholds are 6/10 CSS pixels at any zoom. Keyboard arrows remain unsnapped. Only the geometric draft changes during the drag; releasing commits the existing transform action. Preferences are local to the mounted overlay.
+
+```cmd
+npm run test:spatial-assistance
+```
+
+See `docs/ARCHITECTURE_B043.md` and `docs/validation/B043-spatial-assistance-report.json`. Pivot-only alignment, not actual content bounds or inter-layer snapping. No new API actions, document schema or renderer changes.
