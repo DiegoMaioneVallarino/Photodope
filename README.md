@@ -1,6 +1,6 @@
-# Photodope v0.50.0 — Stabilization & Smoothing
+# Photodope v0.51.0 — Pen Lab Live Telemetry
 
-B050 / 216 · Physical Input & Pen Lab adds causal adaptive position stabilization and comparative trace diagnostics; native and local acceptance pending.
+B051 / 216 · Physical Input & Pen Lab adds synchronized live telemetry, bounded local JSON export/import and deterministic sample inspection; native and local acceptance pending.
 
 ## Update
 
@@ -355,3 +355,9 @@ See `docs/ARCHITECTURE_B049.md` and `docs/validation/B049-resampling-report.json
 ## B050 — Stabilization
 
 `npm run test:stabilization` and `npm run demo:stabilization` exercise the causal filter. Pen Lab overlays raw and stabilized paths on the existing playground; neither changes the canvas document. See `docs/ARCHITECTURE_B050.md`.
+
+## Pen Lab telemetry (B051)
+
+Draw a gesture, release, inspect samples in Response Monitor, then use Export trace. Open trace replays a local JSON record without changing the live document. `npm run test:telemetry` and `npm run demo:telemetry` exercise the neutral API. See `docs/ARCHITECTURE_B051.md` and `docs/PHYSICAL_INPUT_ACCEPTANCE.md`.
+
+Inspect a saved record without UI: `npm run inspect:telemetry -- fixtures/telemetry-record-v1.json`.

@@ -1,6 +1,6 @@
 {
   "name": "@graphics/physical-input",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,6 +9,7 @@
     "./orientation": "./src/orientation.ts",
     "./motion": "./src/motion.ts",
     "./resampling": "./src/resampling.ts",
-    "./stabilization": "./src/stabilization.ts"
+    "./stabilization": "./src/stabilization.ts",
+    "./telemetry": "./src/telemetry.ts"
   }
 }

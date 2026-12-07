@@ -1,0 +1,44 @@
+{
+  "build": "B051",
+  "version": "0.51.0",
+  "node": {
+    "passed": 1065,
+    "failed": 0,
+    "newPassed": 27
+  },
+  "pythonSchemaCases": 26,
+  "workspaceGateExit": 0,
+  "referenceTypecheck": "passed",
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 82
+  },
+  "browser": {
+    "browser": "Chromium auxiliary React 18.2",
+    "pen": "CDP emulated",
+    "samples": 32,
+    "liveCount": 31,
+    "exportDisabledActive": true,
+    "download": true,
+    "import": true,
+    "scrub": true,
+    "invalidImportPreserved": true,
+    "liveReturn": true,
+    "pageErrors": []
+  },
+  "cli": {
+    "replayedRows": 32,
+    "terminal": "end",
+    "peakOffsetCssPx": 3.542317964697016
+  },
+  "preservedAssetAndCssFiles": 5,
+  "pending": [
+    "physical Wacom acceptance",
+    "official Vite/React 19 build",
+    "full UI typecheck",
+    "Cargo/GPU",
+    "latency and performance",
+    "physical pipeline integration B052",
+    "actual brush painting"
+  ]
+}

@@ -1,6 +1,6 @@
 # Physical input acceptance — Wacom Cintiq 13 (planned)
 
-Hardware acceptance has not been executed. The exact Cintiq model, driver, Windows version and browser should be recorded by the tester; no assumed tilt or pressure capability. The current browser host is diagnostic only. B051 is intended to make traces exportable for later analysis.
+Hardware acceptance has not been executed. The exact Cintiq model, driver, Windows version and browser should be recorded by the tester; no assumed tilt or pressure capability. The current browser host is diagnostic only. B051 supports local trace export and isolated replay.
 
 1. Start the app with `npm install` (if needed), then `npm run dev`. Open Pen Lab and Stroke Playground. Confirm the device is reported as `pen`, not `mouse`, during contact.
 2. Draw three light-to-firm sweeps, releasing after each. Record observed range, raw/normalized/response values and whether `Use sweep` becomes available. Apply a deliberate sweep and compare gamma settings; release pressure zero must remain distinguishable from missing data.
@@ -9,4 +9,6 @@ Hardware acceptance has not been executed. The exact Cintiq model, driver, Windo
 5. Leave the surface during a contact, release, then start a new gesture. Verify capture, reset, and no unexpected carryover. Switch focus during a contact to verify cancellation. Compare mouse fallback separately.
 6. If pressure is missing or fixed, record the driver/Windows Ink setting and browser before changing anything; compare after one setting change at a time. Do not infer physical pressure support from browser fallback values.
 
-Acceptance evidence: exact hardware/driver/browser, test conditions, screenshots, and (when B051 is implemented) raw trace JSON. No physical acceptance claim until these tests are run. GPU and actual brush feel require later gates.
+Acceptance evidence: exact hardware/driver/browser, test conditions, screenshots, and raw trace JSON. No physical acceptance claim until these tests are run. GPU and actual brush feel require later gates.
+
+7. After each contact, use **Export trace** in Response Monitor. Rename the downloaded JSON to identify the test condition (e.g. `slow-diagonal-01.json`). Use **Open trace** to verify replay, then scrub individual samples. Include at least one cancelled gesture. Export includes relative timestamps, surface geometry, reported signals and current analysis settings, not hardware identity or document pixels. Share only the files you intend to analyze.

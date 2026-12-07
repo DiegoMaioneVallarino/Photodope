@@ -598,3 +598,15 @@ Status: causal adaptive stabilization delivered. 50 / 216 = 23.15% planned build
 - [ ] Default 24/4 ms time constants and 800 CSS px/s speed reference are provisional; no measured latency, physical Wacom acceptance, coalesced events, filter-to-resampler integration, persistent profiles, actual painting, official Vite/React 19 and full UI typecheck, Cargo/GPU or local acceptance. Terminal snap may introduce a jump. See physical acceptance checklist.
 
 Acceptance: `npm run test:stabilization`, `npm run demo:stabilization`; see `ARCHITECTURE_B050.md`, `PHYSICAL_INPUT_ACCEPTANCE.md` and validation report. Next B051: Pen Lab Live Telemetry.
+
+
+## v0.51.0 — B051 / 216
+
+Status: portable physical-input telemetry and deterministic sample inspection delivered. 51 / 216 = 23.61% planned builds delivered; phase 5: 7 / 8 (87.5%).
+
+- [x] Strict bounded versioned trace validation, immutable raw samples and analysis profiles, local JSON export/import, deterministic pressure/orientation/motion/stabilization replay; closed cancelled prefixes preserved.
+- [x] Response Monitor synchronized time plots, sample-index scrub, isolated imported records, local export/open. Existing CSS, artwork, action and document formats unchanged.
+- [x] 27 new Node tests; 1065 cumulative passed, 26 Python schema cases, gate:workspace exit 0, strict reference TS, 37-package/82-source boundaries, graph conformance and previous integration regressions. Auxiliary Chromium/React 18.2 emulated pen captures 32 samples, export/import, scrub, malformed import preservation, live return, no page errors. CLI replay matches 32 samples.
+- [ ] Replay is sample-index, not timed playback; analysis settings reflect export-time selection, not historical profile changes. Full replay per live update is bounded O(n), no measured latency, native Wacom validation, official Vite/React 19 and full UI typecheck, Cargo/GPU, actual painting or integrated pipeline yet.
+
+Acceptance: `npm run test:telemetry`, `npm run demo:telemetry`, `npm run inspect:telemetry -- fixtures/telemetry-record-v1.json`; see `ARCHITECTURE_B051.md`, `PHYSICAL_INPUT_ACCEPTANCE.md` and validation report. Next B052: Physical Input Integration Gate.
