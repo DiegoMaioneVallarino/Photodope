@@ -1,10 +1,11 @@
 {
   "name": "@graphics/physical-input",
-  "version": "0.46.0",
+  "version": "0.47.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./pressure": "./src/pressure.ts"
+    "./pressure": "./src/pressure.ts",
+    "./orientation": "./src/orientation.ts"
   }
 }

@@ -1,0 +1,55 @@
+{
+  "build": "B047",
+  "version": "0.47.0",
+  "nodeTests": {
+    "passed": 978,
+    "failed": 0,
+    "new": 19
+  },
+  "pythonSchemaCases": 26,
+  "gateWorkspaceExit": 0,
+  "referenceTypecheck": true,
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 77
+  },
+  "graphConformance": {
+    "cases": 48,
+    "maxAbsoluteChannelError": 0
+  },
+  "orientation": {
+    "slopePairs": 32041,
+    "inverseProjectionToleranceDegrees": 1e-10,
+    "rawUnchanged": true,
+    "footprintAspectRange": [
+      1,
+      3
+    ]
+  },
+  "browser": {
+    "browser": "Chromium auxiliary React 18.2",
+    "pen": "CDP emulated",
+    "verticalUndefinedAzimuth": true,
+    "diagonalInclination": 54.735610317245346,
+    "azimuths": [
+      45,
+      315
+    ],
+    "twist": [
+      30,
+      120
+    ],
+    "aspect": 1.8452994616207483,
+    "ambiguousHorizontal": true,
+    "releaseZero": true,
+    "mouseUnavailable": true,
+    "previewSeparate": true,
+    "pageErrors": []
+  },
+  "officialViteBuild": false,
+  "fullUITypecheck": false,
+  "nativeGpuValidated": false,
+  "physicalHardwareValidated": false,
+  "localAcceptance": false,
+  "stylesheetAndArtworkUnchanged": true
+}

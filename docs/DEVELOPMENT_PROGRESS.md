@@ -552,3 +552,14 @@ Status: calibrated pressure response delivered. 46 / 216 = 21.30% planned builds
 - [ ] Persistent device profiles, native drivers, physical calibration, robust multi-sweep estimation, painting integration, official Vite/React 19 and full UI typecheck, Cargo/GPU, latency and local acceptance pending. The local diagnostic response control replaces the former Pen Lab document pressure preview slider; document schema and API remain unchanged.
 
 Acceptance: `npm run test:pressure`, `npm run demo:pressure`; see `ARCHITECTURE_B046.md` and validation report. Next B047: Tilt, Azimuth & Orientation.
+
+## v0.47.0 — B047 / 216
+
+Status: derived pen orientation delivered. 47 / 216 = 21.76% planned builds delivered; phase 5: 3 / 8 (37.5%).
+
+- [x] Product-neutral tilt projection, unit direction, inclination, altitude, azimuth, independent twist, explicit missing and ambiguous horizontal cases, constant-area diagnostic footprint. Raw input and pressure response unchanged.
+- [x] Existing Tilt Response panel wired to reported pen orientation, with top/side views and clearly distinguished synthetic tilt preview. No stylesheet, artwork, document format or action schema changes.
+- [x] 19 new Node tests, 978 cumulative passed, 26 Python schema cases, workspace gate exit 0, strict reference TS, 37-package/77-source boundaries, graph conformance and previous integration regressions. 32,041 slope pairs validated against inverse projection. Auxiliary Chromium/React 18.2 emulated pen verifies vertical, diagonal, independent twist, double saturation, mouse unavailable, release zero and separate synthetic preview.
+- [ ] Native and physical hardware validation, device capability discovery, angle calibration, actual brush footprint, hover, velocity, official Vite/React 19 and full UI typecheck, Cargo/GPU, latency and local acceptance pending.
+
+Acceptance: `npm run test:orientation`, `npm run demo:orientation`; see `ARCHITECTURE_B047.md` and validation report. Next B048: Velocity & Acceleration.

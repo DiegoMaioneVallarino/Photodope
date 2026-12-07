@@ -1,12 +1,12 @@
 {
   "name": "@graphics/temporal-domain",
-  "version": "0.46.0",
+  "version": "0.47.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/kernel-time": "0.46.0"
+    "@graphics/kernel-time": "0.47.0"
   }
 }

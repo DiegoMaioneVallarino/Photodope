@@ -1,12 +1,12 @@
 {
   "name": "@graphics/gpu-resources",
-  "version": "0.46.0",
+  "version": "0.47.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/gpu-device": "0.46.0"
+    "@graphics/gpu-device": "0.47.0"
   }
 }

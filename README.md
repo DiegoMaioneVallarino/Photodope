@@ -1,6 +1,6 @@
-# Photodope v0.46.0 — Pressure Response & Calibration
+# Photodope v0.47.0 — Tilt, Azimuth & Orientation
 
-B046 / 216 · Physical Input & Pen Lab adds calibrated pressure response; native and local acceptance pending.
+B047 / 216 · Physical Input & Pen Lab adds derived pen orientation and diagnostic footprint; native and local acceptance pending.
 
 ## Update
 
@@ -317,3 +317,14 @@ npm run demo:pressure
 ```
 
 See `docs/ARCHITECTURE_B046.md` and `docs/validation/B046-pressure-response-report.json`. Next B047: Tilt, Azimuth & Orientation.
+
+## Pen orientation (B047)
+
+Draw in Pen Lab Stroke Playground with a pen-capable browser. Tilt Response shows the reported orientation in top and side views, inclination from vertical, altitude from the surface, clockwise azimuth from +X, independent twist, and an illustrative constant-area ellipse. The existing Tilt preview slider still controls the document preview parameter; its dashed line is explicitly synthetic. No physical capability is inferred from browser defaults.
+
+```cmd
+npm run test:orientation
+npm run demo:orientation
+```
+
+See `docs/ARCHITECTURE_B047.md` and `docs/validation/B047-orientation-report.json`. Next B048: Velocity & Acceleration.
