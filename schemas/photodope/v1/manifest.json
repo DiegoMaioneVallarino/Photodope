@@ -161,6 +161,51 @@
       }
     },
     {
+      "id": "preview.layer.transform.set",
+      "version": 1,
+      "label": "Set layer transform",
+      "scope": "document",
+      "undoable": true,
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "x": {
+            "type": "number",
+            "minimum": -640,
+            "maximum": 640
+          },
+          "y": {
+            "type": "number",
+            "minimum": -640,
+            "maximum": 640
+          },
+          "rotation": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 25,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "id",
+          "x",
+          "y",
+          "rotation",
+          "scale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "preview.layer.visibility.toggle",
       "version": 1,
       "label": "Toggle layer visibility",

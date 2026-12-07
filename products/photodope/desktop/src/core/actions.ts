@@ -4,6 +4,8 @@ import type { Workspace, Tool, Layer } from './contracts.ts';
 import {MAX_LAYERS} from './contracts.ts';
 import { patch, operationEngine } from './preview-state.ts';
 import type { State } from './preview-state.ts';
+import {validateTransform,IDENTITY_TRANSFORM} from './layer-transform.ts';
+import type {LayerTransform} from './layer-transform.ts';
 export const workspaces:{id:Workspace;name:string;icon:string}[]=[{id:'canvas',name:'Canvas',icon:'brush'},{id:'dojo',name:'Dojo',icon:'play'},{id:'pen',name:'Pen Lab',icon:'pen'},{id:'brush',name:'Brush Lab',icon:'brush'},{id:'components',name:'Components',icon:'box'},{id:'shader',name:'Shader Lab',icon:'code'}];
 export const tools:{name:Tool;icon:string}[]=[{name:'Brush',icon:'brush'},{name:'Erase',icon:'erase'},{name:'Smudge',icon:'hand'},{name:'Warp',icon:'warp'},{name:'Transform',icon:'transform'},{name:'Paint',icon:'layers'},{name:'Parametric',icon:'nodes'},{name:'Components',icon:'box'}];
 export const registry=new ActionRegistry<State>();
@@ -49,6 +51,12 @@ register('preview.layer.opacity.set','Set layer opacity','document',objectSchema
   if(!l||!Number.isInteger(value)||(l.opacity??100)===value)return s;
   return patch(s,{layers:s.doc.layers.map(l=>l.id===p.id?{...l,opacity:value}:l)});
 });
+register('preview.layer.transform.set','Set layer transform','document',objectSchema({id:{type:'string',minLength:1,maxLength:128},x:{type:'number',minimum:-640,maximum:640},y:{type:'number',minimum:-640,maximum:640},rotation:{type:'number',minimum:-180,maximum:180},scale:{type:'number',minimum:25,maximum:200}}),(s,p)=>{
+ const l=s.doc.layers.find(l=>l.id===p.id);if(!l||l.id==='base')return s;
+ let t:LayerTransform;try{t=validateTransform({x:p.x,y:p.y,rotation:p.rotation,scale:p.scale});}catch{return s;}
+ const old=l.transform??IDENTITY_TRANSFORM;if(old.x===t.x&&old.y===t.y&&old.rotation===t.rotation&&old.scale===t.scale)return s;
+ return patch(s,{layers:s.doc.layers.map(l=>l.id===p.id?{...l,transform:t}:l)});
+});
 registry.seal();
 export function invoke(id:string,payload:Payload={},source:Source='ui'):Invocation {return {id,payload,source};}
 export const action={
@@ -66,6 +74,7 @@ export const action={
   moveLayer:(id:string,index:number)=>invoke('preview.layer.move',{id,index}),
   duplicateLayer:(id:string)=>invoke('preview.layer.duplicate',{id}),
   deleteLayer:(id:string)=>invoke('preview.layer.delete',{id}),
+  layerTransform:(id:string,t:LayerTransform)=>invoke('preview.layer.transform.set',{id,...t}),
   layerOpacity:(id:string,value:number)=>invoke('preview.layer.opacity.set',{id,value}),
 };
 export function commands(query:string) {return registry.list().flatMap(d=>(d.commands??[]).map(c=>({...c,id:d.id}))).filter(c=>c.label.toLowerCase().includes(query.toLowerCase()));}

@@ -1,14 +1,14 @@
 {
   "name": "@graphics/pixel-core",
-  "version": "0.40.0",
+  "version": "0.41.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/operator-library": "0.40.0",
-    "@graphics/operator-contracts": "0.40.0",
-    "@graphics/incremental-engine": "0.40.0"
+    "@graphics/operator-library": "0.41.0",
+    "@graphics/operator-contracts": "0.41.0",
+    "@graphics/incremental-engine": "0.41.0"
   }
 }

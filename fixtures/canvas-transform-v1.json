@@ -1,0 +1,1895 @@
+{
+  "version": 1,
+  "id": "canvas-transform",
+  "method": "render",
+  "params": {
+    "graph": {
+      "edges": [
+        {
+          "from": {
+            "node": "layer-clear",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-0",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-0",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-1",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-1",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-2",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-2",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-3",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-3",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-4",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-4",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-5",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-5",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-6",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-6",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-1-7",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "layer-clear",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-2-0",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-2-0",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-2-1",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-2-1",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-2-2",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-2-2",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-2-3",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-2-3",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-2-4",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-2-4",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-2-5",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-2-5",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-2-6",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "layer-clear",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-3-0",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-3-0",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-3-1",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-3-1",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-3-2",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-3-2",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-3-3",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-3-3",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-3-4",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-3-4",
+            "port": "image"
+          },
+          "to": {
+            "node": "stroke-3-5",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "paper",
+            "port": "image"
+          },
+          "to": {
+            "node": "layer-over-strokes",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-1-7",
+            "port": "image"
+          },
+          "to": {
+            "node": "layer-over-strokes",
+            "port": "foreground"
+          }
+        },
+        {
+          "from": {
+            "node": "layer-over-strokes",
+            "port": "image"
+          },
+          "to": {
+            "node": "layer-over-swirl",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-2-6",
+            "port": "image"
+          },
+          "to": {
+            "node": "layer-over-swirl",
+            "port": "foreground"
+          }
+        },
+        {
+          "from": {
+            "node": "stroke-3-5",
+            "port": "image"
+          },
+          "to": {
+            "node": "layer-transform-ribbon",
+            "port": "image"
+          }
+        },
+        {
+          "from": {
+            "node": "layer-over-swirl",
+            "port": "image"
+          },
+          "to": {
+            "node": "layer-over-ribbon",
+            "port": "background"
+          }
+        },
+        {
+          "from": {
+            "node": "layer-transform-ribbon",
+            "port": "image"
+          },
+          "to": {
+            "node": "layer-over-ribbon",
+            "port": "foreground"
+          }
+        }
+      ],
+      "extensions": {
+        "photodope.layer-composition": {
+          "bindings": [
+            {
+              "id": "ribbon",
+              "kind": "stroke",
+              "opacity": 65,
+              "source": "ribbon",
+              "transform": {
+                "rotation": 25,
+                "scale": 125,
+                "x": 24,
+                "y": -12
+              },
+              "visible": true
+            },
+            {
+              "id": "swirl",
+              "kind": "stroke",
+              "opacity": 100,
+              "source": "swirl",
+              "visible": true
+            },
+            {
+              "id": "strokes",
+              "kind": "stroke",
+              "opacity": 100,
+              "source": "strokes",
+              "visible": true
+            },
+            {
+              "id": "base",
+              "kind": "background",
+              "opacity": 100,
+              "source": "base",
+              "visible": true
+            }
+          ],
+          "order": "top-first",
+          "sources": {
+            "ribbon": 3,
+            "strokes": 1,
+            "swirl": 2
+          },
+          "version": 1,
+          "visible": [
+            "ribbon",
+            "swirl",
+            "strokes",
+            "base"
+          ]
+        },
+        "photodope.paint": {
+          "strokes": [
+            {
+              "brush": {
+                "color": [
+                  0.035,
+                  0.13,
+                  0.48,
+                  0.95
+                ],
+                "size": 27
+              },
+              "id": 1,
+              "points": [
+                {
+                  "pressure": 0.3,
+                  "x": 15,
+                  "y": 134
+                },
+                {
+                  "pressure": 0.7,
+                  "x": 45,
+                  "y": 90
+                },
+                {
+                  "pressure": 1,
+                  "x": 78,
+                  "y": 48
+                },
+                {
+                  "pressure": 0.9,
+                  "x": 115,
+                  "y": 43
+                },
+                {
+                  "pressure": 0.8,
+                  "x": 150,
+                  "y": 76
+                },
+                {
+                  "pressure": 0.75,
+                  "x": 184,
+                  "y": 112
+                },
+                {
+                  "pressure": 0.65,
+                  "x": 218,
+                  "y": 116
+                },
+                {
+                  "pressure": 0.45,
+                  "x": 253,
+                  "y": 75
+                },
+                {
+                  "pressure": 0.2,
+                  "x": 303,
+                  "y": 35
+                }
+              ]
+            },
+            {
+              "brush": {
+                "color": [
+                  0.08,
+                  0.38,
+                  0.85,
+                  0.95
+                ],
+                "size": 17
+              },
+              "id": 2,
+              "points": [
+                {
+                  "pressure": 0.25,
+                  "x": 18,
+                  "y": 142
+                },
+                {
+                  "pressure": 0.6,
+                  "x": 55,
+                  "y": 119
+                },
+                {
+                  "pressure": 0.9,
+                  "x": 92,
+                  "y": 76
+                },
+                {
+                  "pressure": 1,
+                  "x": 132,
+                  "y": 61
+                },
+                {
+                  "pressure": 0.8,
+                  "x": 173,
+                  "y": 91
+                },
+                {
+                  "pressure": 0.7,
+                  "x": 212,
+                  "y": 132
+                },
+                {
+                  "pressure": 0.5,
+                  "x": 256,
+                  "y": 124
+                },
+                {
+                  "pressure": 0.2,
+                  "x": 303,
+                  "y": 83
+                }
+              ]
+            },
+            {
+              "brush": {
+                "color": [
+                  0.48,
+                  0.77,
+                  1,
+                  0.9
+                ],
+                "size": 7
+              },
+              "id": 3,
+              "points": [
+                {
+                  "pressure": 0.25,
+                  "x": 24,
+                  "y": 152
+                },
+                {
+                  "pressure": 0.65,
+                  "x": 67,
+                  "y": 139
+                },
+                {
+                  "pressure": 0.85,
+                  "x": 108,
+                  "y": 108
+                },
+                {
+                  "pressure": 1,
+                  "x": 147,
+                  "y": 94
+                },
+                {
+                  "pressure": 0.75,
+                  "x": 187,
+                  "y": 113
+                },
+                {
+                  "pressure": 0.55,
+                  "x": 231,
+                  "y": 145
+                },
+                {
+                  "pressure": 0.2,
+                  "x": 287,
+                  "y": 133
+                }
+              ]
+            }
+          ],
+          "version": 1
+        }
+      },
+      "format": "graphics.graph",
+      "id": "canvas-layers",
+      "metadata": {},
+      "nodes": [
+        {
+          "id": "paper",
+          "operator": "cpu.solid",
+          "parameters": {
+            "color": "paper-color"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-0",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-0-color",
+            "endpoints": "stroke-1-0-ends",
+            "radii": "stroke-1-0-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-1",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-1-color",
+            "endpoints": "stroke-1-1-ends",
+            "radii": "stroke-1-1-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-2",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-2-color",
+            "endpoints": "stroke-1-2-ends",
+            "radii": "stroke-1-2-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-3",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-3-color",
+            "endpoints": "stroke-1-3-ends",
+            "radii": "stroke-1-3-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-4",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-4-color",
+            "endpoints": "stroke-1-4-ends",
+            "radii": "stroke-1-4-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-5",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-5-color",
+            "endpoints": "stroke-1-5-ends",
+            "radii": "stroke-1-5-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-6",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-6-color",
+            "endpoints": "stroke-1-6-ends",
+            "radii": "stroke-1-6-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-1-7",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-1-7-color",
+            "endpoints": "stroke-1-7-ends",
+            "radii": "stroke-1-7-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-2-0",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-2-0-color",
+            "endpoints": "stroke-2-0-ends",
+            "radii": "stroke-2-0-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-2-1",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-2-1-color",
+            "endpoints": "stroke-2-1-ends",
+            "radii": "stroke-2-1-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-2-2",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-2-2-color",
+            "endpoints": "stroke-2-2-ends",
+            "radii": "stroke-2-2-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-2-3",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-2-3-color",
+            "endpoints": "stroke-2-3-ends",
+            "radii": "stroke-2-3-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-2-4",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-2-4-color",
+            "endpoints": "stroke-2-4-ends",
+            "radii": "stroke-2-4-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-2-5",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-2-5-color",
+            "endpoints": "stroke-2-5-ends",
+            "radii": "stroke-2-5-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-2-6",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-2-6-color",
+            "endpoints": "stroke-2-6-ends",
+            "radii": "stroke-2-6-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-3-0",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-3-0-color",
+            "endpoints": "stroke-3-0-ends",
+            "radii": "stroke-3-0-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-3-1",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-3-1-color",
+            "endpoints": "stroke-3-1-ends",
+            "radii": "stroke-3-1-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-3-2",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-3-2-color",
+            "endpoints": "stroke-3-2-ends",
+            "radii": "stroke-3-2-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-3-3",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-3-3-color",
+            "endpoints": "stroke-3-3-ends",
+            "radii": "stroke-3-3-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-3-4",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-3-4-color",
+            "endpoints": "stroke-3-4-ends",
+            "radii": "stroke-3-4-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "stroke-3-5",
+          "operator": "stroke.segment",
+          "parameters": {
+            "color": "stroke-3-5-color",
+            "endpoints": "stroke-3-5-ends",
+            "radii": "stroke-3-5-radii"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "layer-clear",
+          "operator": "cpu.solid",
+          "parameters": {
+            "color": "layer-clear-color"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "layer-over-strokes",
+          "operator": "cpu.over",
+          "parameters": {},
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "layer-over-swirl",
+          "operator": "cpu.over",
+          "parameters": {},
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "layer-transform-ribbon",
+          "operator": "composite.affine",
+          "parameters": {
+            "opacity": "layer-alpha-ribbon",
+            "transform": "layer-affine-ribbon"
+          },
+          "resources": {},
+          "version": 1
+        },
+        {
+          "id": "layer-over-ribbon",
+          "operator": "cpu.over",
+          "parameters": {},
+          "resources": {},
+          "version": 1
+        }
+      ],
+      "outputs": {
+        "base": {
+          "node": "paper",
+          "port": "image"
+        },
+        "main": {
+          "node": "layer-over-ribbon",
+          "port": "image"
+        },
+        "ribbon": {
+          "node": "stroke-3-5",
+          "port": "image"
+        },
+        "strokes": {
+          "node": "stroke-1-7",
+          "port": "image"
+        },
+        "swirl": {
+          "node": "stroke-2-6",
+          "port": "image"
+        }
+      },
+      "parameters": [
+        {
+          "id": "paper-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.025,
+              0.032,
+              0.05,
+              1
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-0-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              15,
+              134,
+              45,
+              90
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-0-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              5.94,
+              10.26
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-0-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-1-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              45,
+              90,
+              78,
+              48
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-1-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              10.26,
+              13.5
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-1-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-2-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              78,
+              48,
+              115,
+              43
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-2-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              13.5,
+              12.420000000000002
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-2-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-3-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              115,
+              43,
+              150,
+              76
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-3-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              12.420000000000002,
+              11.340000000000002
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-3-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-4-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              150,
+              76,
+              184,
+              112
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-4-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              11.340000000000002,
+              10.8
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-4-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-5-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              184,
+              112,
+              218,
+              116
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-5-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              10.8,
+              9.719999999999999
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-5-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-6-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              218,
+              116,
+              253,
+              75
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-6-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              9.719999999999999,
+              7.5600000000000005
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-6-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-7-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              253,
+              75,
+              303,
+              35
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-1-7-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              7.5600000000000005,
+              4.86
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-1-7-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.035,
+              0.13,
+              0.48,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-0-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              18,
+              142,
+              55,
+              119
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-0-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              3.4000000000000004,
+              5.779999999999999
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-2-0-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.08,
+              0.38,
+              0.85,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-1-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              55,
+              119,
+              92,
+              76
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-1-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              5.779999999999999,
+              7.820000000000001
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-2-1-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.08,
+              0.38,
+              0.85,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-2-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              92,
+              76,
+              132,
+              61
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-2-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              7.820000000000001,
+              8.5
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-2-2-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.08,
+              0.38,
+              0.85,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-3-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              132,
+              61,
+              173,
+              91
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-3-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              8.5,
+              7.140000000000001
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-2-3-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.08,
+              0.38,
+              0.85,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-4-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              173,
+              91,
+              212,
+              132
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-4-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              7.140000000000001,
+              6.46
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-2-4-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.08,
+              0.38,
+              0.85,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-5-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              212,
+              132,
+              256,
+              124
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-5-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              6.46,
+              5.1000000000000005
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-2-5-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.08,
+              0.38,
+              0.85,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-6-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              256,
+              124,
+              303,
+              83
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-2-6-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              5.1000000000000005,
+              3.0600000000000005
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-2-6-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.08,
+              0.38,
+              0.85,
+              0.95
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-0-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              24,
+              152,
+              67,
+              139
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-0-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              1.4000000000000001,
+              2.52
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-3-0-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.48,
+              0.77,
+              1,
+              0.9
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-1-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              67,
+              139,
+              108,
+              108
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-1-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              2.52,
+              3.0800000000000005
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-3-1-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.48,
+              0.77,
+              1,
+              0.9
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-2-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              108,
+              108,
+              147,
+              94
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-2-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              3.0800000000000005,
+              3.5
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-3-2-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.48,
+              0.77,
+              1,
+              0.9
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-3-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              147,
+              94,
+              187,
+              113
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-3-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              3.5,
+              2.8000000000000003
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-3-3-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.48,
+              0.77,
+              1,
+              0.9
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-4-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              187,
+              113,
+              231,
+              145
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-4-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              2.8000000000000003,
+              2.24
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-3-4-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.48,
+              0.77,
+              1,
+              0.9
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-5-ends",
+          "source": {
+            "kind": "constant",
+            "value": [
+              231,
+              145,
+              287,
+              133
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "stroke-3-5-radii",
+          "source": {
+            "kind": "constant",
+            "value": [
+              2.24,
+              1.2600000000000002
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 2
+          }
+        },
+        {
+          "id": "stroke-3-5-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0.48,
+              0.77,
+              1,
+              0.9
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "layer-clear-color",
+          "source": {
+            "kind": "constant",
+            "value": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "layer-affine-ribbon",
+          "source": {
+            "kind": "constant",
+            "value": [
+              24,
+              -12,
+              25,
+              1.25
+            ]
+          },
+          "type": {
+            "kind": "vector",
+            "size": 4
+          }
+        },
+        {
+          "id": "layer-alpha-ribbon",
+          "source": {
+            "kind": "constant",
+            "value": 0.65
+          },
+          "type": {
+            "kind": "number"
+          }
+        }
+      ],
+      "resources": [],
+      "spatial": {
+        "height": 192,
+        "unit": "pixel",
+        "width": 320,
+        "x": 0,
+        "y": 0
+      },
+      "temporal": {
+        "clock": {
+          "id": "canvas-layers",
+          "kind": "document"
+        },
+        "end": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "start": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "version": 1
+    },
+    "request": {
+      "node": "layer-over-ribbon",
+      "port": "image",
+      "request": {
+        "region": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 192
+        },
+        "time": {
+          "clock": {
+            "kind": "document",
+            "id": "canvas-layers"
+          },
+          "seconds": {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        },
+        "scale": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "quality": "final",
+        "workingColor": "linear-srgb"
+      }
+    }
+  }
+}

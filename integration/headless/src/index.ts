@@ -233,9 +233,9 @@ type PreparedFrame=PreparedSequence['frames'][number];
 import {OperatorLibrary} from '@graphics/operator-library';
 import type {OperatorPackage} from '@graphics/operator-library';
 import {STROKES} from '@graphics/strokes';
-import {OPACITY} from '@graphics/compositing';
+import {OPACITY,AFFINE} from '@graphics/compositing';
 export {REFERENCE_PACKAGES,EXTENDED_PACKAGES};
-export const SHARED_HOST_PACKAGES=Object.freeze([...REFERENCE_PACKAGES,STROKES,OPACITY]);
+export const SHARED_HOST_PACKAGES=Object.freeze([...REFERENCE_PACKAGES,STROKES,OPACITY,AFFINE]);
 export class OperatorPackageSession {
   readonly #library:OperatorLibrary;
   readonly #engine:IncrementalEngine;

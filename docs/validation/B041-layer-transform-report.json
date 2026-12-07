@@ -1,0 +1,140 @@
+{
+  "build": "B041",
+  "status": "pass",
+  "pixelsPerFrame": 61440,
+  "results": {
+    "initial": {
+      "key": "ribbon,swirl,strokes,base",
+      "sha256": "df213386b720ea94c3d497da97e0ac8f2461bc3a2c7d76538c86df9ff35db946",
+      "statistics": {
+        "evaluated": 26,
+        "reused": 0,
+        "retainedBytes": 25559040,
+        "estimatedKeyBytes": 93092
+      },
+      "headlessEqual": true
+    },
+    "translated": {
+      "key": "ribbon:ribbon:100:24:-12:0:100,swirl,strokes,base",
+      "sha256": "87dfac3e84c2085fdaa3e4d64921350816dd225fad72e3c8d8cf235564ea551d",
+      "statistics": {
+        "evaluated": 2,
+        "reused": 25,
+        "retainedBytes": 26542080,
+        "estimatedKeyBytes": 96532
+      },
+      "headlessEqual": true
+    },
+    "rotated": {
+      "key": "ribbon:ribbon:100:24:-12:25:100,swirl,strokes,base",
+      "sha256": "46f6184a55fb9224fbfa0c72301ac5eeea5a1161ed261687c44f563533ecafdb",
+      "statistics": {
+        "evaluated": 2,
+        "reused": 25,
+        "retainedBytes": 26542080,
+        "estimatedKeyBytes": 96534
+      },
+      "headlessEqual": true
+    },
+    "scaled": {
+      "key": "ribbon:ribbon:100:24:-12:25:125,swirl,strokes,base",
+      "sha256": "d14332f4e31313eb997c2b8b0d94af7e387a763e7658f610caba3e9ff1de0259",
+      "statistics": {
+        "evaluated": 2,
+        "reused": 25,
+        "retainedBytes": 26542080,
+        "estimatedKeyBytes": 96540
+      },
+      "headlessEqual": true
+    },
+    "faded": {
+      "key": "ribbon:ribbon:65:24:-12:25:125,swirl,strokes,base",
+      "sha256": "f728c585ce3acfc1769b1ac39f64450740d6cd8d9ec7358956fe27891650e496",
+      "statistics": {
+        "evaluated": 2,
+        "reused": 25,
+        "retainedBytes": 26542080,
+        "estimatedKeyBytes": 96546
+      },
+      "headlessEqual": true
+    },
+    "restored": {
+      "key": "ribbon,swirl,strokes,base",
+      "sha256": "df213386b720ea94c3d497da97e0ac8f2461bc3a2c7d76538c86df9ff35db946",
+      "statistics": {
+        "evaluated": 1,
+        "reused": 25,
+        "retainedBytes": 25559040,
+        "estimatedKeyBytes": 93092
+      },
+      "headlessEqual": true
+    }
+  },
+  "nodeTests": {
+    "passed": 875,
+    "failed": 0,
+    "new": 19
+  },
+  "pythonCases": 26,
+  "strictReferenceTypecheck": true,
+  "boundaries": {
+    "packages": 36,
+    "sourceStyleFiles": 67
+  },
+  "headlessClosure": {
+    "neutral": 26,
+    "cli": 35
+  },
+  "schemaActions": 22,
+  "regressions": {
+    "B024": true,
+    "B036": true,
+    "B040": true
+  },
+  "browser": {
+    "auxiliaryChromium": true,
+    "react": "18.2.0",
+    "translation": true,
+    "rotation": true,
+    "scale": true,
+    "undoRedoExact": true,
+    "resetExact": true,
+    "keyboardRepeat": true,
+    "escapeCancels": true,
+    "pageErrors": []
+  },
+  "cli": {
+    "ok": true,
+    "result": {
+      "version": 1,
+      "id": "canvas-transform",
+      "ok": true,
+      "profile": "studio",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 192
+      },
+      "pixelFormat": "rgba32f-le-premultiplied-linear-srgb",
+      "byteLength": 983040,
+      "statistics": {
+        "evaluated": 27,
+        "reused": 0,
+        "retainedBytes": 26542080,
+        "estimatedKeyBytes": 96546
+      },
+      "output": "/mnt/data/Photodope-v0.41.0-render.png",
+      "pngBytes": 14418
+    }
+  },
+  "pending": [
+    "official Vite/React 19 build and UI typecheck",
+    "Cargo/GPU",
+    "physical pen/touch",
+    "latency",
+    "local acceptance",
+    "full pixel preview during drag",
+    "arbitrary pivot/content bounds"
+  ]
+}

@@ -1,1 +1,9 @@
-{"name":"@graphics/gpu-device","version":"0.40.0","private":true,"type":"module","exports":{".":"./src/index.ts"}}
+{
+  "name": "@graphics/gpu-device",
+  "version": "0.41.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

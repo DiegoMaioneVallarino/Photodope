@@ -488,3 +488,14 @@ Status: layer stack operations delivered. 40 / 216 = 18.52% planned builds deliv
 - [ ] Official Vite/React 19, native Cargo/GPU, touch drag, physical pen, screen-reader hold behavior, persistence, editable layer content, production performance and local acceptance pending. Old journals beyond the new layer cap need migration.
 
 Acceptance: `npm run test:layer-stack`, `npm run demo:layer-stack`; see `ARCHITECTURE_B040.md`.
+
+## v0.41.0 — B041 / 216
+
+Status: layer transforms delivered. 41 / 216 = 18.98% planned builds delivered; phase 4: 5 / 8 (62.5%).
+
+- [x] Reversible affine layer action, 22-action schema, independent duplicate transforms, studio-only premultiplied bilinear operator with opacity, canonical legacy keys.
+- [x] Transform overlay with document-space handles, geometric draft, release commit, keyboard adjustment, Escape and reset. Existing theme and layout retained.
+- [x] 19 new tests, 875 cumulative Node tests, 26 Python cases, strict reference TS, boundary/headless/schema gates, B024/B036/B040 regressions, six fresh API comparisons, auxiliary Chromium smoke.
+- [ ] Full live pixel preview, arbitrary pivot, content bounds, touch, persistent layer documents, official Vite/React 19 and UI typecheck, Cargo/GPU, physical input, latency and local acceptance pending.
+
+Acceptance: `npm run test:layer-transform`, `npm run demo:layer-transform`; see `ARCHITECTURE_B041.md`.

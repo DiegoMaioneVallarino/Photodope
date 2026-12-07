@@ -1,6 +1,6 @@
-# Photodope v0.38.0 — Viewport & Navigation
+# Photodope v0.41.0 — Layer Transform & Spatial Manipulation
 
-B038 / 216 · Canvas & Workspace · cursor-anchored zoom, pan, touch navigation and explicit document/view coordinates; native acceptance pending.
+B041 / 216 · Canvas & Workspace · non-destructive layer translation, rotation and uniform scale; native acceptance pending.
 
 ## Update
 
@@ -250,3 +250,15 @@ npm run demo:layer-stack
 ```
 
 See `docs/ARCHITECTURE_B040.md` and `docs/validation/B040-layer-stack-report.json`. The original layer contents are still fixed demo sources. Official Vite/React 19 and native acceptance remain pending.
+
+## Layer transform (B041)
+
+Switch to Live Graph, select a visible non-Base stroke layer, and select Transform. Drag the center, upper rotation handle or diagonal scale handle. The outline previews geometry; releasing commits one action and recomposes the real pixels. Escape cancels. Focus a handle for arrow keys (Shift: 10 units); Home or Reset transform restores identity. The pivot is the center of the full document, not the content bounds.
+
+```cmd
+npm run test:layer-transform
+npm run demo:layer-transform
+npm run headless -- render-exchange fixtures/canvas-transform-v1.json transformed.png
+```
+
+See `docs/ARCHITECTURE_B041.md` and `docs/validation/B041-layer-transform-report.json`. The new studio-only affine operator uses premultiplied bilinear sampling and a conservative full-input dependency. Existing reference/extended profiles and identity render keys remain unchanged. No arbitrary pivot, nonuniform scale, GPU execution, touch transform, live pixel preview while dragging or persistent layer documents yet.

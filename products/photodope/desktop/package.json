@@ -1,6 +1,6 @@
 {
   "name": "@photodope/desktop",
-  "version": "0.40.0",
+  "version": "0.41.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -11,15 +11,15 @@
     "./canvas-layers": "./src/core/canvas-layers.ts"
   },
   "dependencies": {
-    "@graphics/flowfeel": "0.40.0",
-    "@graphics/engine-bridge": "0.40.0",
+    "@graphics/flowfeel": "0.41.0",
+    "@graphics/engine-bridge": "0.41.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@graphics/action-registry": "0.40.0",
-    "@graphics/operation-engine": "0.40.0",
-    "@graphics/recovery": "0.40.0",
-    "@graphics/headless": "0.40.0",
-    "@graphics/graph-document": "0.40.0",
-    "@graphics/pixel-core": "0.40.0"
+    "@graphics/action-registry": "0.41.0",
+    "@graphics/operation-engine": "0.41.0",
+    "@graphics/recovery": "0.41.0",
+    "@graphics/headless": "0.41.0",
+    "@graphics/graph-document": "0.41.0",
+    "@graphics/pixel-core": "0.41.0"
   }
 }

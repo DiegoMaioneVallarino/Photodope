@@ -6,8 +6,8 @@ import {objectSchema,validatePayload} from '../shared/action-registry/src/index.
 const ds=registry.list();
 const request=(overrides={})=>({protocolVersion:1,requestId:'demo-1',action:'preview.parameter.flow.set',actionVersion:1,payload:{value:45},...overrides});
 const check=r=>validateRequest(ds,r);
-test('catalog derives all 21 actions and is independent of registration order',()=>{
- const c=generateContracts('photodope',ds);assert.equal(c.manifest.actions.length,21);assert.equal(c.manifest.transport,'none');assert.equal(c.manifest.protocolVersion,PROTOCOL_VERSION);assert.deepEqual(c,generateContracts('photodope',[...ds].reverse()));assert.equal(c.requestSchema.oneOf.length,21);
+test('catalog derives all 22 actions and is independent of registration order',()=>{
+ const c=generateContracts('photodope',ds);assert.equal(c.manifest.actions.length,22);assert.equal(c.manifest.transport,'none');assert.equal(c.manifest.protocolVersion,PROTOCOL_VERSION);assert.deepEqual(c,generateContracts('photodope',[...ds].reverse()));assert.equal(c.requestSchema.oneOf.length,22);
  for(const d of ds){const branch=c.requestSchema.oneOf.find(b=>b.properties.action.const===d.id);assert.deepEqual(branch.properties.payload,d.input);}
 });
 test('manifest excludes handlers, shortcuts and command presentation presets',()=>{

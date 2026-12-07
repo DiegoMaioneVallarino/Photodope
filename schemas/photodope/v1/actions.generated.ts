@@ -9,6 +9,7 @@ export type ActionRequest = { protocolVersion: 1; requestId: string } & (
   | { action: "preview.layer.move"; actionVersion: 1; payload: { "id": string; "index": number } }
   | { action: "preview.layer.opacity.set"; actionVersion: 1; payload: { "id": string; "value": number } }
   | { action: "preview.layer.select"; actionVersion: 1; payload: { "id": string } }
+  | { action: "preview.layer.transform.set"; actionVersion: 1; payload: { "id": string; "x": number; "y": number; "rotation": number; "scale": number } }
   | { action: "preview.layer.visibility.toggle"; actionVersion: 1; payload: { "id": string } }
   | { action: "preview.parameter.blend.set"; actionVersion: 1; payload: { "value": "Add" | "Normal" | "Multiply" | "Screen" } }
   | { action: "preview.parameter.detail.set"; actionVersion: 1; payload: { "value": number } }

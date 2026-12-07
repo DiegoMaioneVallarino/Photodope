@@ -321,6 +321,70 @@
           "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
         },
         "action": {
+          "const": "preview.layer.transform.set"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "x": {
+              "type": "number",
+              "minimum": -640,
+              "maximum": 640
+            },
+            "y": {
+              "type": "number",
+              "minimum": -640,
+              "maximum": 640
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 25,
+              "maximum": 200
+            }
+          },
+          "required": [
+            "id",
+            "x",
+            "y",
+            "rotation",
+            "scale"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "requestId",
+        "action",
+        "actionVersion",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "const": 1
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\\s\\S])"
+        },
+        "action": {
           "const": "preview.layer.visibility.toggle"
         },
         "actionVersion": {
