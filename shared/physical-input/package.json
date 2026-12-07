@@ -1,6 +1,6 @@
 {
   "name": "@graphics/physical-input",
-  "version": "0.52.0",
+  "version": "0.54.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -11,6 +11,8 @@
     "./resampling": "./src/resampling.ts",
     "./stabilization": "./src/stabilization.ts",
     "./telemetry": "./src/telemetry.ts",
-    "./pipeline": "./src/pipeline.ts"
+    "./pipeline": "./src/pipeline.ts",
+    "./brush": "./src/brush.ts",
+    "./deposition": "./src/deposition.ts"
   }
 }

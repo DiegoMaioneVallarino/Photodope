@@ -621,3 +621,17 @@ Status: integrated physical-input implementation delivered. 52 / 216 = 24.07%; p
 - [ ] Physical Wacom acceptance, latency, official Vite/React 19/full UI typecheck, Cargo/GPU and local acceptance pending. Preview raw, commit processed, default profile independent of Pen Lab, 48 total segments, orientation/motion not yet brush parameters, CSS-space spacing, no trace persistence in paint document. No claim of production brush readiness.
 
 Acceptance: `npm run gate:physical-input`, `npm run demo:input-pipeline`; see `ARCHITECTURE_B052.md` and `PHYSICAL_INPUT_ACCEPTANCE.md`. Next B053: Parametric Painting phase begins.
+
+## B053 — Parametric Brush Foundation
+Added versioned scalar brush mappings, explicit fallbacks and immutable validation. 15 focused tests and standalone strict TypeScript passed. Full regression gate pending.
+
+
+## v0.54.0 — B054 / 216
+
+Status: recovered B053 and B054, completed reference regression validation. 54 / 216 = 25%; phase 6: 2 / 12 (16.67%).
+
+- [x] B053 immutable declarative scalar brush mappings and explicit fallbacks; B054 physical input to geometric deposits, fixed spatial lattice, area-preserving ellipse aspect, per-deposit opacity and angle, source lineage and separate terminal. Added example definition and deterministic demo.
+- [x] 16 B053 and 16 B054 tests; 1118 cumulative Node tests and 26 Python schema cases passed. Sequential gate exceeded tool timeout; all constituent Node tests rerun/completed in split batches (580 + 517 + 21), reference TS, boundary/headless/schema checks and all six gate demos passed separately. Synthetic 5 samples -> 41 regular deposits, 8 CSS px spacing, 7.77 CSS px residual.
+- [ ] No rasterization or new UI, no adaptive spacing, no document-space mapping, no native/GPU, official Vite/React 19, browser or physical Wacom acceptance. Fixed spacing and terminal policy provisional.
+
+Acceptance: `npm run gate:brush`, `npm run demo:deposition`; see `ARCHITECTURE_B054.md` and validation report. Next proposed B055: elliptical brush rasterization and compositing.

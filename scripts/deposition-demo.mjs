@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {InputCapture} from '@graphics/physical-input';
+import {DEFAULT_PIPELINE_SETTINGS as defaults} from '@graphics/physical-input/pipeline';
+import {planDeposits} from '@graphics/physical-input/deposition';
+const read=name=>JSON.parse(readFileSync(new URL('../fixtures/'+name,import.meta.url),'utf8'));
+const f=read('physical-input-pen-v1.json'),brush=read('parametric-brush-v1.json');
+const c=new InputCapture(f.events[0],f.surface);for(const e of f.events.slice(1))c.append(e,e.phase);
+const trace=c.snapshot(),settings={...defaults,spacing:8,pressure:{version:1,low:.1,high:.9,gamma:1.5}};
+const result=planDeposits(trace,brush,settings);assert.deepEqual(result,planDeposits(trace,brush,settings));
+const range=key=>[Math.min(...result.deposits.map(d=>d[key])),Math.max(...result.deposits.map(d=>d[key]))];
+console.log(JSON.stringify({synthetic:true,rawSamples:trace.samples.length,depositCount:result.deposits.length,rxRange:range('rx'),ryRange:range('ry'),opacityRange:range('opacity'),angleRange:range('angle'),deterministic:true,trace,...result},null,2));

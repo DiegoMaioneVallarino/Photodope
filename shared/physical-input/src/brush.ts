@@ -1,0 +1,14 @@
+/** B053: declarative scalar modulation, independent of rendering and UI. */
+export const SIGNALS=Object.freeze(['pressure','speed','inclination','twist'] as const);
+export type Signal=typeof SIGNALS[number];
+export type BrushSignals=Readonly<Record<Signal,number|null>>;
+export type Mapping=Readonly<{signal:Signal;input:readonly [number,number];output:readonly [number,number];gamma:number;fallback:number}>;
+export type Channel=number|Mapping;
+export type BrushDefinition=Readonly<{version:1;size:Channel;opacity:Channel;aspect:Channel;angle:Channel}>;
+const bounds={size:[.1,256],opacity:[0,1],aspect:[1,8],angle:[-360,360]} as const;
+function number(v:unknown,min:number,max:number):number{if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max)throw new RangeError('Invalid brush number');return v;}
+function exact(v:unknown,keys:string[]):Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length!==keys.length||!keys.every(k=>Object.hasOwn(v,k)))throw new RangeError('Invalid brush object');return v as Record<string,unknown>;}
+function pair(v:unknown,min:number,max:number):readonly [number,number]{if(!Array.isArray(v)||v.length!==2)throw new RangeError('Invalid range');return Object.freeze([number(v[0],min,max),number(v[1],min,max)]);}
+function channel(v:unknown,min:number,max:number):Channel{if(typeof v==='number')return number(v,min,max);const m=exact(v,['signal','input','output','gamma','fallback']);if(!SIGNALS.includes(m.signal as Signal))throw new RangeError('Unknown signal');const signal=m.signal as Signal;const input=pair(m.input,0,signal==='speed'?1e12:signal==='twist'?360:signal==='inclination'?90:1);if(input[0]>=input[1])throw new RangeError('Invalid input interval');return Object.freeze({signal,input,output:pair(m.output,min,max),gamma:number(m.gamma,.1,8),fallback:number(m.fallback,min,max)});}
+export function validateBrush(raw:unknown):BrushDefinition{const b=exact(raw,['version','size','opacity','aspect','angle']);if(b.version!==1)throw new RangeError('Unsupported brush version');return Object.freeze({version:1,size:channel(b.size,...bounds.size),opacity:channel(b.opacity,...bounds.opacity),aspect:channel(b.aspect,...bounds.aspect),angle:channel(b.angle,...bounds.angle)});}
+export function evaluateBrush(raw:unknown,signals:BrushSignals){const b=validateBrush(raw);const s=exact(signals,[...SIGNALS]);for(const k of SIGNALS)if(s[k]!==null)number(s[k],0,k==='speed'?1e12:k==='twist'?360:k==='inclination'?90:1);const resolve=(c:Channel)=>{if(typeof c==='number')return c;const v=s[c.signal] as number|null;if(v===null)return c.fallback;const t=Math.max(0,Math.min(1,(v-c.input[0])/(c.input[1]-c.input[0])));return c.output[0]+(c.output[1]-c.output[0])*Math.pow(t,c.gamma);};return Object.freeze({size:resolve(b.size),opacity:resolve(b.opacity),aspect:resolve(b.aspect),angle:resolve(b.angle)});}

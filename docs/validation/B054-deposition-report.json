@@ -1,0 +1,59 @@
+{
+  "build": "B054",
+  "version": "0.54.0",
+  "node": {
+    "passed": 1118,
+    "failed": 0,
+    "B053": 16,
+    "B054": 16,
+    "splitBatches": [
+      580,
+      517,
+      21
+    ]
+  },
+  "pythonSchemaCases": 26,
+  "referenceTypeScript": "passed",
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 86
+  },
+  "headlessClosure": "passed",
+  "schemaCheck": "passed",
+  "fullRegression": "all constituent tests and demos passed in split execution; original sequential gate timed out before completion",
+  "demos": {
+    "recovery": "passed",
+    "graph-conformance": "passed",
+    "cross-product": "passed",
+    "workspace-integration": "passed",
+    "input-pipeline": "passed",
+    "deposition": "passed"
+  },
+  "syntheticExample": {
+    "rawSamples": 5,
+    "depositCount": 41,
+    "rxRange": [
+      2.5241300435747096,
+      26.85095855499964
+    ],
+    "ryRange": [
+      1.5847044054573123,
+      11.562034337213209
+    ],
+    "opacityRange": [
+      0.25,
+      0.81875
+    ],
+    "angleRange": [
+      25,
+      44.02037712149803
+    ],
+    "pathLength": 327.76997342502415,
+    "tailDistance": 7.769973425024148,
+    "deterministic": true
+  },
+  "native": "not-run",
+  "hardware": "not-run",
+  "officialViteBuild": "not-run",
+  "browser": "not-run"
+}

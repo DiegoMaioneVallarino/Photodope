@@ -1,26 +1,26 @@
 {
   "name": "@graphics/headless",
-  "version": "0.52.0",
+  "version": "0.54.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/graph-document": "0.52.0",
-    "@graphics/parameters": "0.52.0",
-    "@graphics/temporal": "0.52.0",
-    "@graphics/component-contracts": "0.52.0",
-    "@graphics/recovery": "0.52.0",
-    "@graphics/graph-compiler": "0.52.0",
-    "@graphics/incremental-engine": "0.52.0",
-    "@graphics/cpu-reference": "0.52.0",
-    "@graphics/evaluation-scheduler": "0.52.0",
-    "@graphics/operator-contracts": "0.52.0",
-    "@graphics/operator-library": "0.52.0",
-    "@graphics/component-runtime": "0.52.0",
-    "@graphics/pixel-core": "0.52.0",
-    "@graphics/strokes": "0.52.0",
-    "@graphics/compositing": "0.52.0"
+    "@graphics/graph-document": "0.54.0",
+    "@graphics/parameters": "0.54.0",
+    "@graphics/temporal": "0.54.0",
+    "@graphics/component-contracts": "0.54.0",
+    "@graphics/recovery": "0.54.0",
+    "@graphics/graph-compiler": "0.54.0",
+    "@graphics/incremental-engine": "0.54.0",
+    "@graphics/cpu-reference": "0.54.0",
+    "@graphics/evaluation-scheduler": "0.54.0",
+    "@graphics/operator-contracts": "0.54.0",
+    "@graphics/operator-library": "0.54.0",
+    "@graphics/component-runtime": "0.54.0",
+    "@graphics/pixel-core": "0.54.0",
+    "@graphics/strokes": "0.54.0",
+    "@graphics/compositing": "0.54.0"
   }
 }

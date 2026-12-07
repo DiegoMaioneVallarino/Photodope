@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validateBrush,evaluateBrush} from '../shared/physical-input/src/brush.ts';
+const mapping={signal:'pressure',input:[0,1],output:[2,20],gamma:1,fallback:5};const brush={version:1,size:mapping,opacity:1,aspect:1,angle:0};const signals={pressure:.5,speed:null,inclination:null,twist:null};
+test('linear mapping',()=>assert.equal(evaluateBrush(brush,signals).size,11));
+test('missing signal uses explicit fallback',()=>assert.equal(evaluateBrush(brush,{...signals,pressure:null}).size,5));
+test('gamma',()=>assert.equal(evaluateBrush({...brush,size:{...mapping,gamma:2}},signals).size,6.5));
+test('descending output',()=>assert.equal(evaluateBrush({...brush,size:{...mapping,output:[20,2]}},{...signals,pressure:1}).size,2));
+test('clamping',()=>assert.equal(evaluateBrush({...brush,size:{...mapping,input:[.2,.8]}},{...signals,pressure:0}).size,2));
+test('immutable detached',()=>{const b=validateBrush(brush);assert.ok(Object.isFrozen(b.size.output));assert.notEqual(b.size.output,mapping.output);});
+for(const size of [NaN,0,257,{...mapping,input:[1,0]},{...mapping,gamma:0},{...mapping,signal:'unknown'},{...mapping,fallback:0}])test('reject invalid channel '+JSON.stringify(size),()=>assert.throws(()=>validateBrush({...brush,size})));
+test('invalid signal',()=>assert.throws(()=>evaluateBrush(brush,{...signals,pressure:2})));
+test('independent channels',()=>assert.deepEqual(evaluateBrush({...brush,opacity:{...mapping,output:[0,1],fallback:0},angle:{...mapping,signal:'twist',input:[0,360],output:[0,360],fallback:0}}, {...signals,twist:90}),{size:11,opacity:.5,aspect:1,angle:90}));
+test('public signal vocabulary is immutable',async()=>{const {SIGNALS}=await import('../shared/physical-input/src/brush.ts');assert.ok(Object.isFrozen(SIGNALS));assert.throws(()=>SIGNALS.push('invalid'));});

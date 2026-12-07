@@ -1,13 +1,13 @@
-# Photodope v0.52.0 — Physical Input Integration Gate
+# Photodope v0.54.0 — Parametric Stroke Sampling
 
-B052 / 216 · Physical Input & Pen Lab implementation gate: deterministic integrated input pipeline and actual CPU paint-host commits. Physical Wacom, native and local acceptance pending.
+B054 / 216 · Parametric Painting: deterministic brush footprint planning from physical input. Existing CPU paint host unchanged; physical Wacom, native and local acceptance pending.
 
 ## Update
 
 Back up local work and preserve `.git/`. Copy the entire ZIP into the existing project root, comparing local modifications before replacing files. If upgrading directly from B001, move the old `src/` outside the repository first; canonical UI is in `products/photodope/desktop/src/`. Alternatively extract to a new folder. Node 22.16+ recommended.
 
 ```cmd
-npm install && npm run gate:physical-input && npm run build && npm run dev
+npm install && npm run gate:brush && npm run build && npm run dev
 ```
 
 No new third-party runtime dependencies. Rust is optional for web preview. Native checks pending:
@@ -365,3 +365,9 @@ Inspect a saved record without UI: `npm run inspect:telemetry -- fixtures/teleme
 ## B052 integrated physical input
 
 Run `npm run gate:physical-input` or `npm run demo:input-pipeline`. Open the opt-in `?paint-host=1` route to test default-profile physical gestures on the CPU paint host. Pen Lab still exports diagnostic JSON separately. See `docs/ARCHITECTURE_B052.md` and `docs/PHYSICAL_INPUT_ACCEPTANCE.md`.
+
+### B053
+Declarative brush evaluator: `npm run test:brush`. See `docs/ARCHITECTURE_B053.md`.
+
+## B054 — Parametric Stroke Sampling
+`npm run test:deposition` and `npm run demo:deposition`: immutable geometric brush deposits from completed physical traces. Example definition: `fixtures/parametric-brush-v1.json`. The `size` channel is an area-equivalent radius in surface-local CSS pixels. The regular spatial lattice does not append a residual terminal deposit; the terminal is retained separately. This is geometry, not rasterized paint. See `docs/ARCHITECTURE_B054.md`.
