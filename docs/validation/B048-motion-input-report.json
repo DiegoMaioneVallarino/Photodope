@@ -1,0 +1,74 @@
+{
+  "build": "B048",
+  "version": "0.48.0",
+  "nodeTests": {
+    "passed": 996,
+    "failed": 0,
+    "new": 18
+  },
+  "pythonSchemaCases": 26,
+  "gateWorkspaceExit": 0,
+  "referenceTypecheck": true,
+  "boundaries": {
+    "packages": 37,
+    "sourceStyleFiles": 78
+  },
+  "graphConformance": {
+    "cases": 48,
+    "maxAbsoluteChannelError": 0
+  },
+  "motion": {
+    "minIntervalMs": 1,
+    "maximumTraceSamples": 4096,
+    "rawUnchanged": true,
+    "streamEqualsReplay": true,
+    "constantSpeedTurn": {
+      "sequence": 3,
+      "elapsedMs": 300,
+      "status": "measured",
+      "intervalMs": 100,
+      "distance": 20,
+      "pathLength": 50,
+      "velocity": [
+        0,
+        200
+      ],
+      "speed": 200,
+      "heading": 90,
+      "acceleration": [
+        -2000,
+        2000
+      ],
+      "accelerationMagnitude": 2828.42712474619,
+      "speedRate": 0
+    }
+  },
+  "browser": {
+    "browser": "Chromium auxiliary React 18.2",
+    "pen": "CDP emulated",
+    "turn": {
+      "intervalsMs": [
+        129.79999999981374,
+        196.20000000018626
+      ],
+      "speeds": [
+        154.08320493088368,
+        101.93679918440884
+      ],
+      "acceleration": 1133.4386141028094,
+      "speedRate": -319.9165996716248,
+      "path": 40.0
+    },
+    "releaseZeroSpeed": true,
+    "newGestureReset": true,
+    "mouseCapture": true,
+    "blurCancellation": true,
+    "pageErrors": []
+  },
+  "officialViteBuild": false,
+  "fullUITypecheck": false,
+  "nativeGpuValidated": false,
+  "physicalHardwareValidated": false,
+  "localAcceptance": false,
+  "stylesheetAndArtworkUnchanged": true
+}

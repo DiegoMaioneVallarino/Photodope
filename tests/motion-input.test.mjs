@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {InputCapture} from '@graphics/physical-input';
+import {MotionTracker,deriveMotionTrace,MOTION_LIMITS} from '@graphics/physical-input/motion';
+const raw=(t,x,y,device='pen')=>({pointerId:1,pointerType:device,timeStamp:t,clientX:x,clientY:y,buttons:1,pressure:.5});
+const surface={left:0,top:0,width:320,height:192};
+function trace(points,device='pen',terminal='end'){
+ const [first,...rest]=points,c=new InputCapture(raw(...first,device),surface);
+ rest.forEach((p,i)=>c.append(raw(...p,device),i===rest.length-1?terminal:'move'));return c.snapshot();
+}
+const run=(points,device,terminal)=>deriveMotionTrace(trace(points,device,terminal));
+const near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol,`${a} != ${b}`);
+test('first sample unavailable not zero',()=>{const [a]=run([[0,0,0]]);assert.equal(a.status,'initial');assert.equal(a.speed,null);assert.equal(a.acceleration,null);assert.equal(a.pathLength,0);});
+test('constant speed with irregular intervals',()=>{const a=run([[0,0,0],[10,3,4],[35,10.5,14],[100,30,40]]);for(const v of a.slice(1)){near(v.speed,500);near(v.velocity[0],300);near(v.velocity[1],400);}for(const v of a.slice(2))near(v.accelerationMagnitude,0);near(a.at(-1).pathLength,50);});
+test('quadratic position yields constant acceleration with irregular sampling',()=>{for(const times of [[0,10,20,30],[0,5,17,81,120],[0,100,101,180,350]]){const a=run(times.map(t=>[t,2+3*t/1000+200*(t/1000)**2,-4-100*(t/1000)**2]));for(const v of a.slice(2)){near(v.acceleration[0],400,1e-7);near(v.acceleration[1],-200,1e-7);}}});
+test('turn at constant speed distinguishes vector acceleration from speed rate',()=>{const a=run([[0,0,0],[100,10,0],[200,10,10]]).at(-1);assert.deepEqual(a.acceleration,[-1000,1000]);assert.equal(a.speedRate,0);near(a.accelerationMagnitude,Math.sqrt(2)*1000);assert.equal(a.heading,90);});
+test('stationary sample is measured zero, no heading',()=>{const a=run([[0,0,0],[10,10,0],[20,10,0]]).at(-1);assert.equal(a.speed,0);assert.equal(a.heading,null);assert.equal(a.speedRate,-100000);});
+test('cardinal headings screen convention',()=>{for(const [x,y,h] of [[1,0,0],[0,1,90],[-1,0,180],[0,-1,270]])assert.equal(run([[0,0,0],[10,x,y]]).at(-1).heading,h);});
+test('equal timestamps preserve distance but reset derivatives',()=>{const a=run([[0,0,0],[10,10,0],[10,20,0],[20,30,0],[30,40,0]]);assert.equal(a[2].status,'short-interval');assert.equal(a[2].speed,null);assert.equal(a[2].pathLength,20);assert.equal(a[3].speed,1000);assert.equal(a[3].acceleration,null);assert.equal(a[4].accelerationMagnitude,0);});
+test('sub-millisecond interval unavailable; exact threshold accepted',()=>{assert.equal(MOTION_LIMITS.minIntervalMs,1);const a=run([[0,0,0],[.5,1,0],[1.5,2,0]]);assert.equal(a[1].speed,null);assert.equal(a[2].speed,1000);assert.equal(a[2].acceleration,null);});
+test('cancellation excludes terminal coordinate',()=>{const a=run([[0,0,0],[10,10,0],[20,100,0]],'pen','cancel').at(-1);assert.equal(a.status,'cancelled');assert.equal(a.speed,null);assert.equal(a.distance,0);assert.equal(a.pathLength,10);});
+test('release includes measured displacement',()=>{const a=run([[0,0,0],[10,10,0],[20,20,0]]).at(-1);assert.equal(a.speed,1000);assert.equal(a.pathLength,20);});
+test('aborted capture preserves measured prefix',()=>{const c=new InputCapture(raw(0,0,0),surface);c.append(raw(10,10,0),'move');c.abort('blur');assert.equal(deriveMotionTrace(c.snapshot()).at(-1).speed,1000);});
+test('all device kinds use same kinematics',()=>{const p=[[0,0,0],[10,1,2],[20,3,4]];assert.deepEqual(run(p,'mouse'),run(p,'pen'));assert.deepEqual(run(p,'touch'),run(p,'pen'));});
+test('stream and replay match and preserve raw samples',()=>{const t=trace([[0,0,0],[10,1,2],[20,3,4]]),before=JSON.stringify(t),tracker=new MotionTracker();assert.deepEqual(t.samples.map(s=>tracker.append(s)),deriveMotionTrace(t));assert.equal(JSON.stringify(t),before);});
+test('detached immutable results',()=>{const t=trace([[0,0,0],[10,1,2],[20,3,4]]),a=deriveMotionTrace(t);assert.throws(()=>a.push(a[0]));assert.throws(()=>a[1].speed=0);assert.throws(()=>a[1].velocity[0]=0);assert.throws(()=>a[2].acceleration[0]=0);const tracker=new MotionTracker(),s={...t.samples[0]};tracker.append(s);s.x=100;assert.equal(tracker.append(t.samples[1]).velocity[0],100);});
+test('reject invalid first sample and nonfinite coordinates',()=>{const [s]=trace([[0,0,0]]).samples;for(const patch of [{sequence:1},{phase:'move'},{elapsedMs:1},{x:Infinity},{y:NaN},{device:'unknown'},{pointerId:-1},{version:2}])assert.throws(()=>new MotionTracker().append({...s,...patch}));});
+test('invalid continuation is atomic',()=>{const [a,b]=trace([[0,0,0],[10,1,2]]).samples,t=new MotionTracker();t.append(a);for(const patch of [{sequence:2},{pointerId:2},{device:'mouse'},{elapsedMs:-1},{phase:'begin'}]){assert.throws(()=>t.append({...b,...patch}));assert.equal(t.last.sequence,0);}assert.equal(t.append(b).sequence,1);assert.throws(()=>t.append({...b,sequence:2}));});
+test('reject reversed time and inconsistent trace state',()=>{const t=trace([[0,0,0],[10,1,2],[20,3,4]]);assert.throws(()=>deriveMotionTrace({...t,state:'active'}));assert.throws(()=>deriveMotionTrace({...t,samples:[...t.samples.slice(0,2),{...t.samples[2],elapsedMs:5}]}));assert.throws(()=>deriveMotionTrace({...t,samples:[]}));assert.throws(()=>deriveMotionTrace({...t,samples:Array(4097).fill(t.samples[0])}));});
+test('bounded maximum trace and finite derivatives',()=>{const points=Array.from({length:4096},(_,i)=>[i,i%2?1e7:-1e7,i%2?-1e7:1e7]);const a=run(points);assert.equal(a.length,4096);assert.ok(a.slice(2).every(s=>Number.isFinite(s.accelerationMagnitude)&&Number.isFinite(s.pathLength)));});

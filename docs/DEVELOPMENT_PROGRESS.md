@@ -563,3 +563,14 @@ Status: derived pen orientation delivered. 47 / 216 = 21.76% planned builds deli
 - [ ] Native and physical hardware validation, device capability discovery, angle calibration, actual brush footprint, hover, velocity, official Vite/React 19 and full UI typecheck, Cargo/GPU, latency and local acceptance pending.
 
 Acceptance: `npm run test:orientation`, `npm run demo:orientation`; see `ARCHITECTURE_B047.md` and validation report. Next B048: Velocity & Acceleration.
+
+## v0.48.0 — B048 / 216
+
+Status: causal gesture dynamics delivered. 48 / 216 = 22.22% planned builds delivered; phase 5: 4 / 8 (50%).
+
+- [x] Product-neutral constant-memory motion estimator, interval velocity, speed, heading, midpoint acceleration, signed speed rate, observed path length, deterministic replay and explicit missing derivatives. B045 raw contract unchanged.
+- [x] Existing Pen Lab Response Monitor wired to live motion signals alongside pressure and orientation. No stylesheet, artwork, document format or action schema changes.
+- [x] 18 new Node tests, 996 cumulative passed, 26 Python schema cases, gate:workspace exit 0, strict reference TS, 37-package/78-source boundaries, graph conformance and previous integration regressions. Auxiliary Chromium/React 18.2 emulated pen verifies two-axis movement, measured interval arithmetic, release, reset, mouse capture and blur cancellation.
+- [ ] Provisional 1 ms minimum interval; physical calibration, coalesced events, resampling, smoothing, brush mapping, actual hardware, latency, official Vite/React 19 and full UI typecheck, Cargo/GPU and local acceptance pending.
+
+Acceptance: `npm run test:motion-input`, `npm run demo:motion-input`; see `ARCHITECTURE_B048.md` and validation report. Next B049: Stroke Sampling & Resampling.

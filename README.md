@@ -1,6 +1,6 @@
-# Photodope v0.47.0 — Tilt, Azimuth & Orientation
+# Photodope v0.48.0 — Velocity & Acceleration
 
-B047 / 216 · Physical Input & Pen Lab adds derived pen orientation and diagnostic footprint; native and local acceptance pending.
+B048 / 216 · Physical Input & Pen Lab adds causal gesture dynamics and live diagnostics; native and local acceptance pending.
 
 ## Update
 
@@ -328,3 +328,14 @@ npm run demo:orientation
 ```
 
 See `docs/ARCHITECTURE_B047.md` and `docs/validation/B047-orientation-report.json`. Next B048: Velocity & Acceleration.
+
+## Gesture dynamics (B048)
+
+`@graphics/physical-input/motion` estimates interval velocity, speed, heading, midpoint-based acceleration, signed speed rate and observed path length from B045 samples. Constant-memory streaming and deterministic replay use the same algorithm. Minimum interval 1 ms; missing derivatives are null, not zero. Units are surface-local CSS pixels and seconds, not physical distance. Pen Lab Response Monitor displays derived signals without changing the raw trace, artwork or document.
+
+```cmd
+npm run test:motion-input
+npm run demo:motion-input --silent
+```
+
+See `docs/ARCHITECTURE_B048.md` and `docs/validation/B048-motion-input-report.json`. Next B049: Stroke Sampling & Resampling.

@@ -1,12 +1,12 @@
 {
   "name": "@graphics/evaluation-scheduler",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@graphics/dependency-planner": "0.47.0"
+    "@graphics/dependency-planner": "0.48.0"
   }
 }
